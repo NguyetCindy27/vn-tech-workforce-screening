@@ -1,0 +1,54 @@
+tech_segment,skill_group,postings,share_of_segment
+Data & AI,SQL & relational databases,67,0.6505
+Data & AI,Python,63,0.6117
+Data & AI,BI & Excel,34,0.3301
+Data & AI,Machine learning,31,0.301
+Data & AI,Cloud (AWS / Azure / GCP),15,0.1456
+Data & AI,Java,7,0.068
+Data & AI,"Docker, Kubernetes & CI/CD",5,0.0485
+Data & AI,JavaScript / TypeScript,3,0.0291
+Data & AI,Linux & scripting,3,0.0291
+Data & AI,Requirements & modelling,1,0.0097
+Data & AI,C# / .NET,1,0.0097
+Data & AI,Networking & security,1,0.0097
+IT Business & Product,Agile / Scrum & Jira,51,0.2881
+IT Business & Product,Requirements & modelling,43,0.2429
+IT Business & Product,SQL & relational databases,20,0.113
+IT Business & Product,BI & Excel,17,0.096
+IT Business & Product,Java,11,0.0621
+IT Business & Product,Cloud (AWS / Azure / GCP),10,0.0565
+IT Business & Product,"Docker, Kubernetes & CI/CD",8,0.0452
+IT Business & Product,JavaScript / TypeScript,7,0.0395
+IT Business & Product,Software testing,7,0.0395
+IT Business & Product,C# / .NET,6,0.0339
+IT Business & Product,Python,4,0.0226
+IT Business & Product,Machine learning,1,0.0056
+IT Business & Product,Networking & security,1,0.0056
+"Infrastructure, Cloud & Security",Networking & security,92,0.377
+"Infrastructure, Cloud & Security",Linux & scripting,60,0.2459
+"Infrastructure, Cloud & Security",Cloud (AWS / Azure / GCP),54,0.2213
+"Infrastructure, Cloud & Security","Docker, Kubernetes & CI/CD",53,0.2172
+"Infrastructure, Cloud & Security",Python,37,0.1516
+"Infrastructure, Cloud & Security",SQL & relational databases,35,0.1434
+"Infrastructure, Cloud & Security",C# / .NET,16,0.0656
+"Infrastructure, Cloud & Security",Java,14,0.0574
+"Infrastructure, Cloud & Security",JavaScript / TypeScript,13,0.0533
+"Infrastructure, Cloud & Security",Requirements & modelling,6,0.0246
+"Infrastructure, Cloud & Security",BI & Excel,5,0.0205
+"Infrastructure, Cloud & Security",Software testing,4,0.0164
+"Infrastructure, Cloud & Security",Agile / Scrum & Jira,2,0.0082
+"Infrastructure, Cloud & Security",Machine learning,1,0.0041
+Software Engineering,SQL & relational databases,298,0.5138
+Software Engineering,JavaScript / TypeScript,200,0.3448
+Software Engineering,Java,200,0.3448
+Software Engineering,Python,146,0.2517
+Software Engineering,"Docker, Kubernetes & CI/CD",87,0.15
+Software Engineering,C# / .NET,87,0.15
+Software Engineering,Software testing,74,0.1276
+Software Engineering,Cloud (AWS / Azure / GCP),68,0.1172
+Software Engineering,Agile / Scrum & Jira,47,0.081
+Software Engineering,Linux & scripting,32,0.0552
+Software Engineering,Networking & security,12,0.0207
+Software Engineering,Requirements & modelling,10,0.0172
+Software Engineering,BI & Excel,9,0.0155
+Software Engineering,Machine learning,4,0.0069

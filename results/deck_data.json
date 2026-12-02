@@ -1,0 +1,553 @@
+{
+  "metrics": {
+    "raw_postings": 48092,
+    "duplicates_removed": 11507,
+    "clean_postings": 36585,
+    "negotiable_salary_share": 0.2937,
+    "tech_postings": 1104,
+    "tech_share_of_all": 0.0302,
+    "tech_entry_level_share": 0.2926,
+    "market_entry_level_share": 0.6106,
+    "tech_salary_entry": 12.0,
+    "tech_salary_mid": 24.0,
+    "market_salary_entry": 12.0,
+    "market_salary_mid": 16.0,
+    "tech_mid_premium": 1.0,
+    "market_mid_premium": 0.3333,
+    "data_ai_share_of_tech": 0.0933,
+    "hanoi_share_of_tech": 0.5933,
+    "sql_share": 0.3804,
+    "cloud_share": 0.1332,
+    "devops_share": 0.1386,
+    "tech_internship_postings": 19
+  },
+  "summary": [
+    {
+      "model": "B2B Corporate Upskilling",
+      "scenario": "Conservative",
+      "rev_y3": 3021.3,
+      "gm_y3": 0.45,
+      "ocf_y3": -1361.29,
+      "cum_ncf": -5449.39,
+      "peak_need": 5449.39,
+      "fits": "No - needs more capital",
+      "payback": "> 3 yrs",
+      "exit": 2417.04,
+      "roi_exit": -0.60647,
+      "roi_cash": -1.089878
+    },
+    {
+      "model": "B2B Corporate Upskilling",
+      "scenario": "Base",
+      "rev_y3": 11432,
+      "gm_y3": 0.5,
+      "ocf_y3": 2930.48,
+      "cum_ncf": 2586.48,
+      "peak_need": 1350,
+      "fits": "Yes",
+      "payback": 2.1173869127242,
+      "exit": 11432,
+      "roi_exit": 2.803696,
+      "roi_cash": 0.517296
+    },
+    {
+      "model": "B2B Corporate Upskilling",
+      "scenario": "Optimistic",
+      "rev_y3": 31097.5,
+      "gm_y3": 0.55,
+      "ocf_y3": 14251.725,
+      "cum_ncf": 22140.125,
+      "peak_need": 0,
+      "fits": "Yes",
+      "payback": 0,
+      "exit": 37317,
+      "roi_exit": 11.891425,
+      "roi_cash": 4.428025
+    },
+    {
+      "model": "B2C Career Bootcamp",
+      "scenario": "Conservative",
+      "rev_y3": 2737.5,
+      "gm_y3": 0.424657534246575,
+      "ocf_y3": -1648.5,
+      "cum_ncf": -5394.5,
+      "peak_need": 5394.5,
+      "fits": "No - needs more capital",
+      "payback": "> 3 yrs",
+      "exit": 1368.75,
+      "roi_exit": -0.80515,
+      "roi_cash": -1.0789
+    },
+    {
+      "model": "B2C Career Bootcamp",
+      "scenario": "Base",
+      "rev_y3": 6997.2,
+      "gm_y3": 0.576470588235294,
+      "ocf_y3": 990.48,
+      "cum_ncf": 525.68,
+      "peak_need": 802,
+      "fits": "Yes",
+      "payback": 2.46926742589452,
+      "exit": 4898.04,
+      "roi_exit": 1.084744,
+      "roi_cash": 0.105136
+    },
+    {
+      "model": "B2C Career Bootcamp",
+      "scenario": "Optimistic",
+      "rev_y3": 15030.04,
+      "gm_y3": 0.652173913043478,
+      "ocf_y3": 6391.2475,
+      "cum_ncf": 11360.4975,
+      "peak_need": 0,
+      "fits": "Yes",
+      "payback": 0,
+      "exit": 13527.036,
+      "roi_exit": 4.9775067,
+      "roi_cash": 2.2720995
+    },
+    {
+      "model": "B2B2C Assessment & Micro-learning SaaS",
+      "scenario": "Conservative",
+      "rev_y3": 1227,
+      "gm_y3": 0.68,
+      "ocf_y3": -1973.64,
+      "cum_ncf": -7980.44,
+      "peak_need": 7980.44,
+      "fits": "No - needs more capital",
+      "payback": "> 3 yrs",
+      "exit": 1840.5,
+      "roi_exit": -1.227988,
+      "roi_cash": -1.596088
+    },
+    {
+      "model": "B2B2C Assessment & Micro-learning SaaS",
+      "scenario": "Base",
+      "rev_y3": 5161.824,
+      "gm_y3": 0.75,
+      "ocf_y3": 657.628,
+      "cum_ncf": -3066.772,
+      "peak_need": 3724.4,
+      "fits": "Yes",
+      "payback": "> 3 yrs",
+      "exit": 12904.56,
+      "roi_exit": 1.9675576,
+      "roi_cash": -0.6133544
+    },
+    {
+      "model": "B2B2C Assessment & Micro-learning SaaS",
+      "scenario": "Optimistic",
+      "rev_y3": 16139.76,
+      "gm_y3": 0.8,
+      "ocf_y3": 9066.408,
+      "cum_ncf": 10402.008,
+      "peak_need": 1620,
+      "fits": "Yes",
+      "payback": 1.54811205846529,
+      "exit": 56489.16,
+      "roi_exit": 13.3782336,
+      "roi_cash": 2.0804016
+    }
+  ],
+  "cum": {
+    "A": {
+      "Conservative": [
+        -2584,
+        -4088.1,
+        -5449.39
+      ],
+      "Base": [
+        -1350,
+        -344,
+        2586.48
+      ],
+      "Optimistic": [
+        1058,
+        7888.4,
+        22140.125
+      ]
+    },
+    "B": {
+      "Conservative": [
+        -2216,
+        -3746,
+        -5394.5
+      ],
+      "Base": [
+        -802,
+        -464.8,
+        525.68
+      ],
+      "Optimistic": [
+        1315,
+        4969.25,
+        11360.4975
+      ]
+    },
+    "C": {
+      "Conservative": [
+        -4076,
+        -6006.8,
+        -7980.44
+      ],
+      "Base": [
+        -3120,
+        -3724.4,
+        -3066.772
+      ],
+      "Optimistic": [
+        -1620,
+        1335.6,
+        10402.008
+      ]
+    }
+  },
+  "score": {
+    "Market size & growth": [
+      0.25,
+      4,
+      3,
+      3
+    ],
+    "Margin & recurring cash flow": [
+      0.25,
+      3,
+      3,
+      5
+    ],
+    "Leverage of a tech group's ecosystem": [
+      0.2,
+      5,
+      2,
+      4
+    ],
+    "Price competition & marketing risk": [
+      0.15,
+      4,
+      2,
+      3
+    ],
+    "Scalability": [
+      0.15,
+      3,
+      2,
+      5
+    ],
+    "Weight check": [
+      1,
+      null,
+      null,
+      null
+    ],
+    "Weighted score (out of 5)": [
+      null,
+      3.8,
+      2.5,
+      4
+    ],
+    "Rank": [
+      null,
+      2,
+      3,
+      1
+    ]
+  },
+  "salary": [
+    {
+      "segment": "All postings (market)",
+      "experience_band": "0-1 yr",
+      "postings": 22340,
+      "postings_with_salary": 16743,
+      "median_salary_m_vnd": 12.0,
+      "p25_salary_m_vnd": 9.0,
+      "p75_salary_m_vnd": 15.0
+    },
+    {
+      "segment": "All postings (market)",
+      "experience_band": "2-4 yrs",
+      "postings": 12503,
+      "postings_with_salary": 8261,
+      "median_salary_m_vnd": 16.0,
+      "p25_salary_m_vnd": 13.0,
+      "p75_salary_m_vnd": 20.0
+    },
+    {
+      "segment": "All postings (market)",
+      "experience_band": "5+ yrs",
+      "postings": 1742,
+      "postings_with_salary": 837,
+      "median_salary_m_vnd": 25.0,
+      "p25_salary_m_vnd": 19.0,
+      "p75_salary_m_vnd": 35.0
+    },
+    {
+      "segment": "All tech roles",
+      "experience_band": "0-1 yr",
+      "postings": 323,
+      "postings_with_salary": 191,
+      "median_salary_m_vnd": 12.0,
+      "p25_salary_m_vnd": 9.0,
+      "p75_salary_m_vnd": 17.0
+    },
+    {
+      "segment": "All tech roles",
+      "experience_band": "2-4 yrs",
+      "postings": 665,
+      "postings_with_salary": 322,
+      "median_salary_m_vnd": 24.0,
+      "p25_salary_m_vnd": 20.0,
+      "p75_salary_m_vnd": 30.75
+    },
+    {
+      "segment": "All tech roles",
+      "experience_band": "5+ yrs",
+      "postings": 116,
+      "postings_with_salary": 35,
+      "median_salary_m_vnd": 40.0,
+      "p25_salary_m_vnd": 31.0,
+      "p75_salary_m_vnd": 45.0
+    },
+    {
+      "segment": "Data & AI",
+      "experience_band": "0-1 yr",
+      "postings": 30,
+      "postings_with_salary": 17,
+      "median_salary_m_vnd": 13.0,
+      "p25_salary_m_vnd": 10.0,
+      "p75_salary_m_vnd": 22.0
+    },
+    {
+      "segment": "Data & AI",
+      "experience_band": "2-4 yrs",
+      "postings": 63,
+      "postings_with_salary": 24,
+      "median_salary_m_vnd": 27.0,
+      "p25_salary_m_vnd": 20.0,
+      "p75_salary_m_vnd": 37.0
+    },
+    {
+      "segment": "Data & AI",
+      "experience_band": "5+ yrs",
+      "postings": 10,
+      "postings_with_salary": 3,
+      "median_salary_m_vnd": 80.0,
+      "p25_salary_m_vnd": 51.0,
+      "p75_salary_m_vnd": 80.0
+    },
+    {
+      "segment": "IT Business & Product",
+      "experience_band": "0-1 yr",
+      "postings": 31,
+      "postings_with_salary": 17,
+      "median_salary_m_vnd": 16.0,
+      "p25_salary_m_vnd": 12.0,
+      "p75_salary_m_vnd": 22.0
+    },
+    {
+      "segment": "IT Business & Product",
+      "experience_band": "2-4 yrs",
+      "postings": 120,
+      "postings_with_salary": 74,
+      "median_salary_m_vnd": 25.0,
+      "p25_salary_m_vnd": 20.0,
+      "p75_salary_m_vnd": 31.5
+    },
+    {
+      "segment": "IT Business & Product",
+      "experience_band": "5+ yrs",
+      "postings": 26,
+      "postings_with_salary": 6,
+      "median_salary_m_vnd": 37.5,
+      "p25_salary_m_vnd": 32.75,
+      "p75_salary_m_vnd": 45.25
+    },
+    {
+      "segment": "Infrastructure, Cloud & Security",
+      "experience_band": "0-1 yr",
+      "postings": 102,
+      "postings_with_salary": 61,
+      "median_salary_m_vnd": 12.0,
+      "p25_salary_m_vnd": 10.0,
+      "p75_salary_m_vnd": 17.0
+    },
+    {
+      "segment": "Infrastructure, Cloud & Security",
+      "experience_band": "2-4 yrs",
+      "postings": 129,
+      "postings_with_salary": 67,
+      "median_salary_m_vnd": 20.0,
+      "p25_salary_m_vnd": 17.0,
+      "p75_salary_m_vnd": 32.0
+    },
+    {
+      "segment": "Infrastructure, Cloud & Security",
+      "experience_band": "5+ yrs",
+      "postings": 13,
+      "postings_with_salary": 6,
+      "median_salary_m_vnd": 41.5,
+      "p25_salary_m_vnd": 32.75,
+      "p75_salary_m_vnd": 51.75
+    },
+    {
+      "segment": "Software Engineering",
+      "experience_band": "0-1 yr",
+      "postings": 160,
+      "postings_with_salary": 96,
+      "median_salary_m_vnd": 12.0,
+      "p25_salary_m_vnd": 8.0,
+      "p75_salary_m_vnd": 15.0
+    },
+    {
+      "segment": "Software Engineering",
+      "experience_band": "2-4 yrs",
+      "postings": 353,
+      "postings_with_salary": 157,
+      "median_salary_m_vnd": 24.0,
+      "p25_salary_m_vnd": 20.0,
+      "p75_salary_m_vnd": 30.0
+    },
+    {
+      "segment": "Software Engineering",
+      "experience_band": "5+ yrs",
+      "postings": 67,
+      "postings_with_salary": 20,
+      "median_salary_m_vnd": 38.5,
+      "p25_salary_m_vnd": 31.5,
+      "p75_salary_m_vnd": 40.5
+    }
+  ],
+  "skills": [
+    {
+      "skill_group": "SQL & relational databases",
+      "postings": 420,
+      "share_of_tech_postings": 0.3804
+    },
+    {
+      "skill_group": "Python",
+      "postings": 250,
+      "share_of_tech_postings": 0.2264
+    },
+    {
+      "skill_group": "Java",
+      "postings": 232,
+      "share_of_tech_postings": 0.2101
+    },
+    {
+      "skill_group": "JavaScript / TypeScript",
+      "postings": 223,
+      "share_of_tech_postings": 0.202
+    },
+    {
+      "skill_group": "Docker, Kubernetes & CI/CD",
+      "postings": 153,
+      "share_of_tech_postings": 0.1386
+    },
+    {
+      "skill_group": "Cloud (AWS / Azure / GCP)",
+      "postings": 147,
+      "share_of_tech_postings": 0.1332
+    },
+    {
+      "skill_group": "C# / .NET",
+      "postings": 110,
+      "share_of_tech_postings": 0.0996
+    },
+    {
+      "skill_group": "Networking & security",
+      "postings": 106,
+      "share_of_tech_postings": 0.096
+    },
+    {
+      "skill_group": "Agile / Scrum & Jira",
+      "postings": 100,
+      "share_of_tech_postings": 0.0906
+    },
+    {
+      "skill_group": "Linux & scripting",
+      "postings": 95,
+      "share_of_tech_postings": 0.0861
+    },
+    {
+      "skill_group": "Software testing",
+      "postings": 85,
+      "share_of_tech_postings": 0.077
+    },
+    {
+      "skill_group": "BI & Excel",
+      "postings": 65,
+      "share_of_tech_postings": 0.0589
+    },
+    {
+      "skill_group": "Requirements & modelling",
+      "postings": 60,
+      "share_of_tech_postings": 0.0543
+    },
+    {
+      "skill_group": "Machine learning",
+      "postings": 37,
+      "share_of_tech_postings": 0.0335
+    }
+  ],
+  "segments": [
+    {
+      "tech_segment": "All postings (market)",
+      "postings": 36585,
+      "share_of_tech": 0.0,
+      "share_of_all_postings": 1.0,
+      "salary_disclosed_share": 0.7063,
+      "median_salary_m_vnd": 13.0,
+      "entry_level_share": 0.6106,
+      "internship_postings": 660
+    },
+    {
+      "tech_segment": "All tech roles",
+      "postings": 1104,
+      "share_of_tech": 1.0,
+      "share_of_all_postings": 0.0302,
+      "salary_disclosed_share": 0.4964,
+      "median_salary_m_vnd": 20.0,
+      "entry_level_share": 0.2926,
+      "internship_postings": 19
+    },
+    {
+      "tech_segment": "Software Engineering",
+      "postings": 580,
+      "share_of_tech": 0.5254,
+      "share_of_all_postings": 0.0159,
+      "salary_disclosed_share": 0.4707,
+      "median_salary_m_vnd": 20.0,
+      "entry_level_share": 0.2759,
+      "internship_postings": 9
+    },
+    {
+      "tech_segment": "Infrastructure, Cloud & Security",
+      "postings": 244,
+      "share_of_tech": 0.221,
+      "share_of_all_postings": 0.0067,
+      "salary_disclosed_share": 0.5492,
+      "median_salary_m_vnd": 17.0,
+      "entry_level_share": 0.418,
+      "internship_postings": 7
+    },
+    {
+      "tech_segment": "IT Business & Product",
+      "postings": 177,
+      "share_of_tech": 0.1603,
+      "share_of_all_postings": 0.0048,
+      "salary_disclosed_share": 0.548,
+      "median_salary_m_vnd": 25.0,
+      "entry_level_share": 0.1751,
+      "internship_postings": 1
+    },
+    {
+      "tech_segment": "Data & AI",
+      "postings": 103,
+      "share_of_tech": 0.0933,
+      "share_of_all_postings": 0.0028,
+      "salary_disclosed_share": 0.4272,
+      "median_salary_m_vnd": 22.0,
+      "entry_level_share": 0.2913,
+      "internship_postings": 2
+    }
+  ]
+}
