@@ -8,6 +8,7 @@ It combines SQL analysis of 48,092 Vietnamese job postings, a 3-year financial m
 | File | What it is |
 |---|---|
 | [`deck/Tech_Investment_Screening_Deck.pdf`](deck/Tech_Investment_Screening_Deck.pdf) | 10-slide investment deck (also as `.pptx`) |
+| [`deck/Tech_Investment_Screening_Deck_VI.pdf`](deck/Tech_Investment_Screening_Deck_VI.pdf) | Vietnamese version of the deck (Bản tiếng Việt) |
 | [`model/EdTech_Investment_Model.xlsx`](model/EdTech_Investment_Model.xlsx) | Financial model: market data, assumptions, projections, scenarios, scorecard |
 | [`sql/`](sql) | DuckDB SQL: cleaning, tech-role classification, salary, skills, geography |
 | [`results/`](results) and [`charts/`](charts) | Query outputs and charts |
@@ -72,6 +73,7 @@ python src/run_analysis.py data/raw/VietJobs.csv   # SQL pipeline -> results/*.c
 python src/build_model.py                          # Excel model with live formulas
 python src/export_deck_data.py                     # needs the workbook recalculated (open and save in Excel)
 node src/build_deck.js                             # needs pptxgenjs
+node src/build_deck_vi.js                          # Vietnamese deck
 ```
 
 The raw CSV (103 MB) is not committed because of GitHub's file size limit.
@@ -87,11 +89,11 @@ The raw CSV (103 MB) is not committed because of GitHub's file size limit.
 
 ```
 sql/        01_clean → 06_geography (DuckDB)
-src/        run_analysis.py, build_model.py, export_deck_data.py, build_deck.js
+src/        run_analysis.py, build_model.py, export_deck_data.py, build_deck.js, build_deck_vi.js
 results/    query outputs (CSV, JSON)
 charts/     PNG charts
 model/      EdTech_Investment_Model.xlsx
-deck/       Tech_Investment_Screening_Deck.pdf / .pptx
+deck/       Tech_Investment_Screening_Deck(.pdf/.pptx), _VI version in Vietnamese
 data/raw/   VietJobs.csv (not committed)
 ```
 
