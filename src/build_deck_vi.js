@@ -127,7 +127,7 @@ pres.addSection({ title: "Phân tích thị trường" });
     showLegend: true, legendPos: "b", legendFontSize: 9, valAxisLabelFormatCode: "0%", valAxisMaxVal: 0.4, valAxisMinVal: 0,
     showValue: false, objectName: "helpdesk-chart",
   }));
-  T(s, "Năm 2026 có thêm nguồn mới dùng nhãn ngành tương tự. Khi gộp chung, Helpdesk giảm từ 22% xuống 1% do đổi nguồn, không do thị trường.", { x: 4.8, y: 4.32, w: 4.7, h: 0.55, fontSize: 10.5, italic: true, color: C.accent2, objectName: "helpdesk-note" });
+  T(s, "Năm 2026 có thêm một nguồn mới gần như không đăng tin Helpdesk. Gộp chung, tỷ trọng giảm từ 22% xuống 1%; trong nguồn cũ chỉ giảm xuống 9% (khoảng 180 tin).", { x: 4.8, y: 4.32, w: 4.7, h: 0.55, fontSize: 10.5, italic: true, color: C.accent2, objectName: "helpdesk-note" });
   source(s, "Nguồn: Tinix Vietnamese Job Descriptions. Kiểm tra thủ công 100 tin ngẫu nhiên: 96% đúng tin công nghệ, 93% đúng nhóm nghề.");
   s.addNotes("Các bước làm sạch: loại tin trùng hai bước, xác định nguồn từ cách đặt nhãn ngành, kiểm tra thủ công. Trường hợp Helpdesk cho thấy cần tách nguồn trước khi so sánh số liệu giữa các năm.");
 }

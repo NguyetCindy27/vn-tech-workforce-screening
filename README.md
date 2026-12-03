@@ -62,7 +62,7 @@ The raw parquet file (293 MB) is not committed. Download it and run the pipeline
 
 **The dataset mixes several job sites, and the mix changes by year.** There is no source column. The category label style (comma multi-tag, slash, dash, single label) is used as a proxy for the site.
 
-In 2026 a new site appears whose single labels look almost identical to an older site's (for example "IT phần mềm" vs "IT Phần mềm"). A data-driven rule splits it out: labels used mostly in 2026 belong to the new site. Without that split, Helpdesk appears to "fall" from 22% to 1% of tech postings, which is a source artefact rather than a market change. Trends are therefore measured inside one consistent source only.
+In 2026 a new site appears whose single labels look almost identical to an older site's (for example "IT phần mềm" vs "IT Phần mềm"). A data-driven rule splits it out: labels used mostly in 2026 belong to the new site. Without that split, Helpdesk appears to "fall" from 22% to 1% of tech postings. Most of that drop is a source artefact: the new site posts almost no Helpdesk jobs. Inside the older source the share still falls, to about 9%, but on only about 180 tech postings in 2026. Trends are therefore measured inside one consistent source only.
 
 **Parsing.**
 - Salary becomes a monthly midpoint in million VND:
