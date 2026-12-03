@@ -53,12 +53,12 @@ const n0 = (x) => Math.round(x).toLocaleString("de-DE");
 const pct = (v) => Math.round(v * 100) + "%";
 const fam = (name) => D.families.find((f) => f.name === name);
 const VI = {
-  "Backend & full-stack development": "Backend & full-stack", "Frontend web development": "Frontend", "Mobile development": "Mobile",
-  "AI application engineering": "Kỹ sư ứng dụng AI", "Software testing": "Kiểm thử phần mềm", "Data analysis & BI": "Phân tích dữ liệu & BI",
-  "Data science & ML research": "Data science & nghiên cứu ML", "Data engineering & databases": "Kỹ sư dữ liệu & CSDL",
-  "Business analysis": "Phân tích nghiệp vụ (BA)", "Game development": "Phát triển game", "Software implementation & ERP": "Triển khai phần mềm & ERP",
-  "DevOps & cloud": "DevOps & cloud", "IT bridge (BrSE / Comtor)": "Cầu nối IT (BrSE/Comtor)", "System & network administration": "Quản trị hệ thống & mạng",
-  "Helpdesk & IT support": "Helpdesk & hỗ trợ IT", "Project & product management": "Quản lý dự án & sản phẩm", "Cybersecurity": "An ninh mạng", "Embedded & IoT": "Nhúng & IoT",
+  "Backend & full-stack development": "Backend & Full-stack", "Frontend web development": "Frontend", "Mobile development": "Mobile",
+  "AI application engineering": "Kỹ sư AI", "Software testing": "Kiểm thử phần mềm (Tester/QA)", "Data analysis & BI": "Phân tích dữ liệu & BI",
+  "Data science & ML research": "Data Science & Machine Learning", "Data engineering & databases": "Data Engineer & DBA",
+  "Business analysis": "Phân tích nghiệp vụ (BA)", "Game development": "Lập trình game", "Software implementation & ERP": "Triển khai phần mềm & ERP",
+  "DevOps & cloud": "DevOps & Cloud", "IT bridge (BrSE / Comtor)": "Kỹ sư cầu nối (BrSE) & Comtor", "System & network administration": "Quản trị hệ thống & mạng",
+  "Helpdesk & IT support": "IT Helpdesk & hỗ trợ kỹ thuật", "Project & product management": "Quản lý dự án & sản phẩm (PM/PO)", "Cybersecurity": "An toàn thông tin", "Embedded & IoT": "Lập trình nhúng & IoT",
 };
 const TRK = Object.keys(D.tracks);
 const B = D.tracks[TRK[0]], TS = D.tracks[TRK[1]];
@@ -195,11 +195,11 @@ pres.addSection({ title: "Phân tích thị trường" });
   const fams = D.families.slice().sort((a, b) => a.postings - b.postings);
   s.addChart(pres.charts.BAR, [{ name: "Số tin", labels: fams.map((f) => VI[f.name]), values: fams.map((f) => f.postings) }], chartBase({
     x: 4.9, y: 1.15, w: 4.6, h: 3.75, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 7.5,
-    valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, catAxisLabelFontSize: 8, barGapWidthPct: 35,
+    valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, catAxisLabelFontSize: 7.5, catAxisLabelFrequency: 1, barGapWidthPct: 35,
     showTitle: true, title: "Số tin theo nhóm nghề, 2025–2026", titleFontSize: 10.5, titleColor: "262626", objectName: "family-chart",
   }));
   source(s, "Nguồn: Tinix Vietnamese Job Descriptions, sau xử lý. Số tin nhóm nghề không gồm tin đăng lại.");
-  s.addNotes("Kết quả các bước làm sạch: từ 606.878 tin ban đầu còn 519.297 tin sau khi loại tin trùng và tin đăng lại. Tập dùng để phân tích là 5.838 tin ngành công nghệ năm 2025–2026. Backend & full-stack có nhiều tin nhất.");
+  s.addNotes("Kết quả các bước làm sạch: từ 606.878 tin ban đầu còn 519.297 tin sau khi loại tin trùng và tin đăng lại. Tập dùng để phân tích là 5.838 tin ngành công nghệ năm 2025–2026. Backend & Full-stack có nhiều tin nhất.");
 }
 
 // 4. Ranking -----------------------------------------------------------------------------------------
@@ -231,11 +231,11 @@ pres.addSection({ title: "Phân tích thị trường" });
   const fb = fam("Business analysis"), fd = fam("Data science & ML research"), fh = fam("Helpdesk & IT support");
   s.addTable([
     [H("Nhóm nghề"), H("Số liệu"), H("Đánh giá"), H("Lý do")],
-    r("Backend & full-stack + mô-đun AI", `Hạng 1. Tin kỹ sư ứng dụng AI yêu cầu Python ${pct(ai["Python"])}, ML/LLM ${pct(ai["Machine learning"])}. Tin backend yêu cầu SQL ${pct(be["SQL & relational databases"])}`, "Chọn", "Kỹ sư ứng dụng AI cần nền backend cộng thêm ML/LLM, nên AI được dạy thành một mô-đun trong chương trình backend", true),
+    r("Backend & Full-stack + mô-đun AI", `Hạng 1. Tin Kỹ sư AI yêu cầu Python ${pct(ai["Python"])}, ML/LLM ${pct(ai["Machine learning"])}. Tin backend yêu cầu SQL ${pct(be["SQL & relational databases"])}`, "Chọn", "Kỹ sư AI cần nền backend cộng thêm ML/LLM, nên AI được dạy thành một mô-đun trong chương trình backend", true),
     r("Kiểm thử + lộ trình BA", `Hạng 5, ${pct(fam("Software testing").entry)} số tin nhận người mới. Kỹ năng phân tích yêu cầu xuất hiện ở ${pct(te["Requirements & modelling"])} tin kiểm thử và ${pct(ba["Requirements & modelling"])} tin BA`, "Chọn", "Thời gian đào tạo ngắn, chi phí thấp, dễ đánh giá đầu ra. Kỹ năng gần với BA nên có thể làm bước đệm sang BA", true),
     r("Phân tích nghiệp vụ (BA)", `${n0(fb.postings)} tin, nhiều thứ hai. Tỷ trọng tăng trong giai đoạn 2022–2025`, "Không mở riêng", `Khó đào tạo ngắn hạn (${vn(fb.build, 1)}/5) do cần hiểu quy trình phát triển phần mềm và quản lý. Đào tạo qua lộ trình từ kiểm thử`),
-    r("Data science & nghiên cứu ML", `${n0(fd.postings)} tin. Lương 2–4 năm kinh nghiệm ${vn(fd.pay_mid)} triệu, cao nhất`, "Chưa chọn", "Cần nền tảng toán và nghiên cứu nhiều năm, phù hợp với đào tạo đại học hơn khóa ngắn hạn của doanh nghiệp"),
-    r("Helpdesk & hỗ trợ IT", `${n0(fh.postings)} tin, nhiều cơ hội cho người mới`, "Loại", "Không thuộc lĩnh vực kinh doanh cốt lõi của chủ đầu tư"),
+    r("Data Science & Machine Learning", `${n0(fd.postings)} tin. Lương 2–4 năm kinh nghiệm ${vn(fd.pay_mid)} triệu, cao nhất`, "Chưa chọn", "Cần nền tảng toán và nghiên cứu nhiều năm, phù hợp với đào tạo đại học hơn khóa ngắn hạn của doanh nghiệp"),
+    r("IT Helpdesk & hỗ trợ kỹ thuật", `${n0(fh.postings)} tin, nhiều cơ hội cho người mới`, "Loại", "Không thuộc lĩnh vực kinh doanh cốt lõi của chủ đầu tư"),
   ], { x: 0.5, y: 1.3, w: 9.0, colW: [1.85, 2.75, 1.05, 3.35], rowH: [0.32, 0.62, 0.62, 0.55, 0.55, 0.45], border: { type: "solid", pt: 0.5, color: "D9D9D9" }, fontFace: "Arial", valign: "middle", objectName: "gate-table" });
   source(s, "Tỷ lệ kỹ năng: phần trăm số tin trong nhóm nghề có nhắc đến kỹ năng đó trong mô tả và yêu cầu công việc, giai đoạn 2025–2026.");
   s.addNotes("Xếp hạng thị trường là điều kiện cần. Điều kiện đủ là đào tạo được trong khoảng 3 tháng và phù hợp với lĩnh vực kinh doanh cốt lõi của chủ đầu tư.");
@@ -305,7 +305,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
   const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: col, objectName: "big-" + x });
   card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
-    `Backend & full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
+    `Backend & Full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
   card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
     `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên, không phải nhu cầu thị trường.`, { headColor: C.accent2 });
   card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Mức độ rủi ro",
