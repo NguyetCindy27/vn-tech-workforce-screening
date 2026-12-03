@@ -32,7 +32,7 @@ INPUTS = {
     "absorption": ("share", (0.5, 1.0, 1.0), (0.5, 1.0, 1.0), "Design", "Share of pilot hires that fill junior openings the group would otherwise fill externally; 1.0 = cohort sized to the hiring plan"),
     "entry_salary": ("M VND / month", (12.5, 15.0, 17.5), (10.0, 12.5, 15.0), "Data", "Part 1: median advertised salary at <=1 year experience (backend n=290, testing n=90)"),
     "cph_months": ("months of salary", (0.5, 1.0, 2.6), (0.5, 1.0, 2.6), "Benchmark", "External cost per hire only (ads, agency, recruiter time; excludes lost productivity). High = agency fee 20% x 13-month salary"),
-    "ramp_external": ("months", (3, 4, 6), (2, 3, 4), "Benchmark", "Time to full productivity for a normal external hire; engineering leaders commonly cite 3-6 months"),
+    "ramp_external": ("months", (3, 4, 6), (2, 3, 4), "Benchmark", "Time to full productivity for a normal external hire; engineering leaders commonly cite 3-6 months; TopDev (2023) reports that 65% of Vietnamese IT graduates need 3-6 months of in-company training"),
     "ramp_pilot": ("months", (1, 2, 3), (1, 1.5, 2.5), "Assumption", "KEY: ramp-up of a pilot graduate who already worked on the group's stack"),
     "ramp_gap": ("share", (0.4, 0.5, 0.6), (0.4, 0.5, 0.6), "Assumption", "Average productivity shortfall during ramp-up (linear ramp = 50%)"),
     "attrition_external": ("share", (0.15, 0.20, 0.25), (0.15, 0.20, 0.25), "Benchmark", "First-year attrition of external junior hires; Vietnam IT annual attrition cited at 18-24%"),

@@ -43,6 +43,25 @@ Deliverables: [Vietnamese deck (PDF)](deck/VN_Tech_Workforce_Screening_Deck_VI.p
    - It had a milder fall in entry-level openings in the data (−11% vs −40% in the entry-level share, 2022–2025).
    - Backend needs fewer hires to break even (62 vs 75 per 100 participants).
 
+## Why train in-house: the supply side
+
+The case for a training programme rests on a supply problem, not only on demand. Market reports point to many new entrants but few who can work independently on day one:
+
+| Indicator | Figure | Source |
+|---|---|---|
+| New students entering IT majors each year | about 50,000–57,000 | TopDev, Vietnam IT Market Report 2023 |
+| IT students meeting employer requirements right after graduation | 35%; the rest need 3–6 months of extra training | TopDev, 2023 |
+| Employers whose biggest IT hiring difficulty is candidate quality below expectations | 55.8% (H1 2024; 86.1% in 2023) | ITviec, IT Salary & Recruitment Market Report 2024–2025 |
+| Average time to fill an IT position | 38 days (51 in 2022) | TopDev, 2023 |
+
+These are recruitment-platform surveys, not official statistics, so they set context rather than model inputs. The 3–6 month figure does inform the external ramp-up assumption (4 months for backend, 3 for testing).
+
+**How the posting data is used.** The investor is hypothetical and has no internal hiring data, so other firms' postings are used for two things only:
+1. To choose skill segments with broad demand, so that a graduate who is not hired by the group can still find work elsewhere.
+2. To price the alternative of hiring externally (entry salary, cost per hire).
+
+How many people to train is an internal decision. It is the `absorption` input in the model, and the first step of the recommendation is to collect the internal data that sets it.
+
 ## Data
 
 **Source.** [Tinix Vietnamese Job Descriptions](https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions) (Hugging Face, 2026, CC BY-NC 4.0): 606,878 postings from 2022 to 2026, with title, company, salary text, experience, category, requirements and description.
@@ -148,7 +167,13 @@ Hurdle = company cost / hires        BCR = value per hire / hurdle
 
 ## Recommendation and KPIs
 
-Run one validation cohort for the testing track only if all four conditions hold:
+First, collect the internal data the market screen cannot provide:
+- Approved openings by job family for the next 12 months.
+- Time to fill a position.
+- Actual cost per hire.
+- Ramp-up time and first-year attrition of recent junior hires.
+
+Then run one validation cohort for the testing track only if all four conditions hold:
 1. Junior openings are approved before intake.
 2. The allowance is co-funded.
 3. There is a skills assessment at the start and at the end.
@@ -164,7 +189,8 @@ The KPIs sheet in the workbook links every threshold to the model.
 
 ## Limitations
 
-- **Postings are not vacancies.** They measure market opportunity, not a specific group's internal hiring need. That is why the next step is a validation cohort with internal data.
+- **Postings are not vacancies.** They measure market opportunity, not a specific group's internal hiring need. That is why the first step is to collect internal hiring data, then run a validation cohort.
+- **Supply figures are secondary.** Graduate readiness and hiring difficulty come from recruitment-platform reports (TopDev, ITviec), not official statistics.
 - **Time and source mix.** 2025–2026 is a snapshot from mixed sources. The 2026 data covers only part of the year, and only 52% of its tech postings disclose a usable salary.
 - **Key assumptions are not yet measured.** Ramp-up time, attrition and conversion are assumptions until the first cohort measures them.
 - **Selection bias.** Pilot graduates may differ from average external hires. Hence the intake assessment and the matched comparison group.
@@ -190,9 +216,11 @@ model/           Excel workbook        deck/  Vietnamese deck (PPTX, PDF)
 
 ## Sources for benchmarks
 
+- Annual IT enrolment, graduate readiness (35% job-ready, 3–6 months of extra training) and average time to hire: [TopDev, Vietnam IT Market Report 2023](https://topdev.vn/TopDev_Vie_VietnamITMarketReport2023_VietnamTechTalentsReport.pdf)
+- Employers' main IT hiring difficulty (candidate quality, 55.8% in H1 2024): [ITviec, IT Salary & Recruitment Market Report 2024–2025](https://itviec.com/report/vietnam-it-salary-and-recruitment-market-2024-2025)
 - Recruitment agency fees in Vietnam, typically 15–25% of first-year salary: [9cv9, 2026](https://blog.9cv9.com/how-much-do-recruitment-agencies-charge-in-vietnam-in-2026/)
 - Employer mandatory insurance of 21.5% on gross salary: [9cv9 Vietnam talent market briefing, 2026](https://blog.9cv9.com/wp-content/uploads/2026/08/vietnam_infographic.html)
-- New engineers take 3–6 months to fully ramp up: [The Engineering Executive's Primer, ch. 21 (O'Reilly)](https://www.oreilly.com/library/view/the-engineering-executives/9781098149475/ch21.html)
+- New engineers take 3–6 months to fully ramp up (also TopDev 2023 for Vietnamese graduates, above): [The Engineering Executive's Primer, ch. 21 (O'Reilly)](https://www.oreilly.com/library/view/the-engineering-executives/9781098149475/ch21.html)
 - Vietnam IT annual attrition of 18–24%: [Aniday](https://aniday.com/en/blog/hiring-tech-talent-in-vietnam-salaries-skills-universities-and-strategies-3390)
 - Corporate fresher programmes of 1–3 months for developers and testers: [FPT Software recruitment notice](https://www.cit.ctu.edu.vn/doc/fpt-CT.pdf); training allowance up to 8.4 M VND/month: [FPT Software, 2021](https://feee.utc.edu.vn/sites/feee.utc.edu.vn/files/fpt_software_thong_tin_tuyen_dung_2021.pdf)
 - Labour Code 2019, Art. 61 (apprenticeship and practice periods): [LuatVietnam summary](https://luatvietnam.vn/lao-dong-tien-luong/hoc-nghe-la-gi-tap-nghe-la-gi-562-91856-article.html)
