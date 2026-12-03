@@ -31,7 +31,7 @@ INPUTS = {
     "junior_shock": ("share", (0.0, 0.0, 0.40), (0.0, 0.0, 0.11), "Data", "Entry-level accessibility shock: relative fall in the entry-level share of postings in one consistent source, 2022-2025 (backend 25.0%->15.1%, count 80->35; testing 28.6%->25.4%, count 20->15). The share is used because the source itself shrank 31%"),
     "absorption": ("share", (0.5, 1.0, 1.0), (0.5, 1.0, 1.0), "Design", "Share of pilot hires that fill junior openings the group would otherwise fill externally; 1.0 = cohort sized to the hiring plan"),
     "entry_salary": ("M VND / month", (12.5, 15.0, 17.5), (10.0, 12.5, 15.0), "Data", "Part 1: median advertised salary at <=1 year experience (backend n=290, testing n=90)"),
-    "cph_months": ("months of salary", (0.5, 1.0, 2.6), (0.5, 1.0, 2.6), "Benchmark", "External cost per hire only (ads, agency, recruiter time; excludes lost productivity). High = agency fee 20% x 13-month salary"),
+    "cph_months": ("months of salary", (0.5, 1.0, 2.6), (0.5, 1.0, 2.6), "Assumption", "External cost per hire only (job ads, recruiter and interview time; excludes lost productivity). Base 1 month is a judgement for direct hiring without an agency; high = agency fee 20% x 13-month salary"),
     "ramp_external": ("months", (3, 4, 6), (2, 3, 4), "Benchmark", "Time to full productivity for a normal external hire; engineering leaders commonly cite 3-6 months; TopDev (2023) reports that 65% of Vietnamese IT graduates need 3-6 months of in-company training"),
     "ramp_pilot": ("months", (1, 2, 3), (1, 1.5, 2.5), "Assumption", "KEY: ramp-up of a pilot graduate who already worked on the group's stack"),
     "ramp_gap": ("share", (0.4, 0.5, 0.6), (0.4, 0.5, 0.6), "Assumption", "Average productivity shortfall during ramp-up (linear ramp = 50%)"),
@@ -100,6 +100,60 @@ def model(x):
         "cost_per_retained": company_cost / retained, "bcr": value / hurdle,
         "max_allowance": max_allowance, "min_conversion": min_conversion, "needed_ramp_saving": need_ramp,
     }
+
+
+def cashflow(x, n_cohorts=3, spacing=None):
+    """Cash flow of a programme that runs n cohorts back to back (company view, million VND).
+
+    Curriculum design is paid once at month 0. For each cohort the running cost is booked at the
+    cohort midpoint and the benefit of its absorbed hires 6 months after the cohort ends, the same
+    timing convention as model(). Returns the dated flows, NPV, IRR (annual) and discounted payback.
+    """
+    spacing = x["months"] if spacing is None else spacing
+    m = model(x)
+    mentor = m["mentor_per_month"]
+    run_fixed = x["pm_fte"] * x["pm_gross"] * (1 + x["on_cost"]) * x["months"]
+    run_var = x["months"] * (x["allowance"] + mentor + x["tools"])
+    partner = x["participants"] * x["months"] * x["allowance"] * x["partner_share"]
+    cohort_cost = run_fixed + x["participants"] * run_var - partner
+    loaded = x["entry_salary"] * (1 + x["on_cost"])
+    v_recruit = x["cph_months"] * x["entry_salary"]
+    v_ramp = (x["ramp_external"] - x["ramp_pilot"]) * x["ramp_gap"] * loaded
+    replacement = v_recruit + x["ramp_external"] * x["ramp_gap"] * loaded
+    v_risk = (x["attrition_external"] - x["attrition_pilot"]) * replacement
+    benefit = (v_recruit + v_ramp + v_risk) * m["absorbed"]
+    flows = [(0.0, "curriculum", -x["curriculum"])]
+    for k in range(n_cohorts):
+        start = k * spacing
+        flows.append((start + x["months"] / 2, f"cohort {k + 1} cost", -cohort_cost))
+        flows.append((start + x["months"] + 6, f"cohort {k + 1} benefit", benefit))
+    flows.sort(key=lambda f: f[0])
+
+    def npv(rate):
+        return sum(a / (1 + rate) ** (t / 12) for t, _, a in flows)
+
+    r = x["discount_rate"]
+    lo, hi = -0.99, 50.0
+    irr = None
+    if npv(lo) > 0 > npv(hi):
+        for _ in range(200):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if npv(mid) > 0 else (lo, mid)
+        irr = (lo + hi) / 2
+    cum, payback = 0.0, None
+    for t, _, a in flows:
+        cum += a / (1 + r) ** (t / 12)
+        if payback is None and cum >= 0:
+            payback = t
+    quarters = {}
+    for t, _, a in flows:
+        q = 0 if t == 0 else int(t // 3) + 1
+        quarters[q] = quarters.get(q, 0.0) + a
+    return {"flows": flows, "npv": npv(r), "irr": irr, "payback_month": payback,
+            "cohort_cost": cohort_cost, "cohort_benefit": benefit,
+            "quarters": [(q, quarters[q]) for q in sorted(quarters)],
+            "pv_cost": -sum(a / (1 + r) ** (t / 12) for t, _, a in flows if a < 0),
+            "pv_benefit": sum(a / (1 + r) ** (t / 12) for t, _, a in flows if a > 0)}
 
 
 def tornado(track):

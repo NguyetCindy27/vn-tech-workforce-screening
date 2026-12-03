@@ -4,7 +4,7 @@ from pathlib import Path
 
 import duckdb
 
-from hurdle import SCENARIOS, TRACKS, base, model, scenario, tornado
+from hurdle import SCENARIOS, TRACKS, base, cashflow, model, scenario, tornado
 
 ROOT = Path(__file__).resolve().parents[1]
 pp = (ROOT / "data/processed/postings.parquet").as_posix()
@@ -63,6 +63,9 @@ for name, t in TRACKS.items():
         "inputs": base(t),
         "scenarios": {s: {"company": model(scenario(t, s))["bcr"], "programme": model(scenario(t, s))["bcr_program"], "max_ramp": scenario(t, s)["ramp_external"] - model(scenario(t, s))["needed_ramp_saving"]} for s in SCENARIOS},
         "tornado": [{"input": k, "low": lo, "high": hi, "bcr_low": a, "bcr_high": b} for k, lo, hi, a, b in tornado(t)],
+        "cashflow": {key: {k: v for k, v in cashflow(scenario(t, sc)).items() if k != "flows"} | {"flows": [list(f) for f in cashflow(scenario(t, sc))["flows"]]}
+                     for key, sc in (("base", "Base"), ("partner", "Partner pays half the allowance (company view)"))},
+        "rate_sens": [{"rate": r, "bcr": model(base(t) | {"discount_rate": r})["bcr"], "npv3": cashflow(base(t) | {"discount_rate": r})["npv"]} for r in (0.06, 0.08, 0.10, 0.15, 0.20)],
     }
 # ranks under each weight set
 ws = {}

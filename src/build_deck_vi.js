@@ -51,6 +51,7 @@ const source = (slide, text) => T(slide, text, { x: 0.5, y: 4.9, w: 9.0, h: 0.3,
 const vn = (x, d = 0) => Number(x).toFixed(d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, (m, o, s) => (s.indexOf(",") >= 0 && o > s.indexOf(",") ? "" : "."));
 const n0 = (x) => Math.round(x).toLocaleString("de-DE");
 const pct = (v) => Math.round(v * 100) + "%";
+const neg = (x, d = 0) => vn(x, d).replace("-", "−");
 const fam = (name) => D.families.find((f) => f.name === name);
 const VI = {
   "Backend & full-stack development": "Backend & Full-stack", "Frontend web development": "Frontend", "Mobile development": "Mobile",
@@ -91,7 +92,7 @@ pres.addSection({ title: "Mở đầu" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
   head(s, "1. Mở đầu");
   card(s, 0.5, 1.2, 3.3, 2.15, "c1", "Bối cảnh",
-    "Chủ đầu tư (tập đoàn công nghệ giả định) đang tuyển nhân sự mới từ bên ngoài, chưa có chương trình đào tạo riêng. Dự án xem xét mở khóa đào tạo ngắn hạn, sau đó tuyển học viên đạt yêu cầu.", { top: 0.55 });
+    "Chủ đầu tư (tập đoàn công nghệ giả định) đang tuyển nhân sự mới từ bên ngoài, chưa có chương trình đào tạo riêng. Dự án xem xét mở khóa đào tạo ngắn hạn, sau đó tuyển học viên đạt yêu cầu. Phân tích ở mức nghiên cứu tiền khả thi.", { top: 0.55 });
   card(s, 0.5, 3.5, 3.3, 1.6, "c2", "Mục tiêu",
     "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng thị trường. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.", { top: 0.55 });
   T(s, "Phạm vi và giả định", { x: 4.0, y: 1.1, w: 5.5, h: 0.3, fontSize: 13, bold: true, color: C.text2, objectName: "scope-head" });
@@ -104,8 +105,8 @@ pres.addSection({ title: "Mở đầu" });
   const ga = (t) => ({ text: t, options: GA });
   const rows = [
     [th("Thông số"), th("Backend + AI"), th("Kiểm thử + BA")],
-    [lab("Quy mô mỗi khóa"), both(`${bi.participants} học viên, ${bi.months} tháng`)],
-    [lab("Phụ cấp học viên"), both(`${tr(bi.allowance)} triệu đồng/tháng`)],
+    [lab("Quy mô và phụ cấp"), both(`${bi.participants} học viên/khóa, ${bi.months} tháng; phụ cấp ${tr(bi.allowance)} triệu đồng/tháng`)],
+    [lab("Hình thức"), both("Học nghề, tập nghề để làm việc cho chủ đầu tư (Điều 61 Bộ luật Lao động 2019)")],
     [lab("Thiết kế chương trình (3 khóa)"), `${tr(bi.curriculum)} triệu đồng`, `${tr(ti.curriculum)} triệu đồng`],
     [lab("Mentor"), `1 người/${bi.mentor_ratio} học viên, ${pct(bi.mentor_time)} thời gian, lương ${tr(bi.mentor_gross)} triệu`, `1 người/${ti.mentor_ratio} học viên, ${pct(ti.mentor_time)} thời gian, lương ${tr(ti.mentor_gross)} triệu`],
     [lab("Điều phối"), both(`${tr(bi.pm_fte)} người, lương ${tr(bi.pm_gross)} triệu đồng/tháng`)],
@@ -116,7 +117,7 @@ pres.addSection({ title: "Mở đầu" });
     [lab("Chi phí tuyển ngoài"), both(`${tr(bi.cph_months)} tháng lương`)],
     [lab("Hội nhập: tuyển ngoài / học viên"), mix(`${tr(bi.ramp_external)} / `, `${tr(bi.ramp_pilot)} tháng`), mix(`${tr(ti.ramp_external)} / `, `${tr(ti.ramp_pilot)} tháng`)],
     [lab("Nghỉ việc năm đầu: tuyển ngoài / học viên"), mix(`${pct(bi.attrition_external)} / `, `${pct(bi.attrition_pilot)}`), mix(`${pct(ti.attrition_external)} / `, `${pct(ti.attrition_pilot)}`)],
-    [lab("Lãi suất chiết khấu"), both(`${pct(bi.discount_rate)}/năm, tính theo quan điểm chủ đầu tư`)],
+    [lab("Lãi suất chiết khấu"), both(`${pct(bi.discount_rate)}/năm (kiểm tra thêm 6–20%), quan điểm chủ đầu tư`)],
   ];
   s.addTable(rows, { x: 4.0, y: 1.42, w: 5.5, colW: [2.15, 1.675, 1.675], fontFace: "Arial", fontSize: 8, valign: "middle", margin: 0.04,
     border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.21, objectName: "scope-table" });
@@ -147,7 +148,7 @@ pres.addSection({ title: "Mở đầu" });
       { text: "Chủ đầu tư giả định chưa có số liệu tuyển dụng nội bộ, nên dữ liệu thị trường được dùng để:", options: { breakLine: true } },
       { text: "Chọn nhóm kỹ năng có nhu cầu rộng, để học viên không được tuyển vẫn có cơ hội việc làm", options: { bullet: true, breakLine: true } },
       { text: "Ước tính lương nhân sự mới và chi phí khi tuyển ngoài", options: { bullet: true, breakLine: true } },
-      { text: "Quy mô khóa do số vị trí cần tuyển nội bộ quyết định (mục 11)", options: { bullet: true } },
+      { text: "Quy mô khóa do số vị trí cần tuyển nội bộ quyết định (mục 12)", options: { bullet: true } },
     ], { size: 10, headColor: C.accent2, top: 0.55 });
   source(s, "Nguồn: TopCV, Báo cáo thị trường tuyển dụng 2025–2026 (hơn 3.000 đáp viên, quý 3/2025; Tuổi Trẻ, 31/12/2025); ITviec, Báo cáo lương và thị trường tuyển dụng IT 2025–2026.");
   s.addNotes("Số liệu lấy từ báo cáo 2025–2026 của TopCV và ITviec. Nguyên nhân khó tuyển chủ yếu là thiếu kỹ năng, không phải thiếu người. Nhu cầu nghiêng về người có kinh nghiệm cũng là rủi ro cho khóa đào tạo người mới; rủi ro này được đưa vào kịch bản 'Cơ hội cho người mới giảm'. Dữ liệu tin tuyển dụng không thay thế nhu cầu nội bộ: nó dùng để chọn hướng kỹ năng và định giá phương án tuyển ngoài.");
@@ -203,10 +204,10 @@ pres.addSection({ title: "Phân tích thị trường" });
     ["Kiểm tra độ ổn định của thứ hạng:", "thay bộ trọng số, tách theo nguồn, theo năm, tái chọn mẫu bootstrap theo công ty"],
     ["Lựa chọn phương án đào tạo:", "theo khả năng đào tạo ngắn hạn và mức phù hợp với chủ đầu tư"],
     ["Lập mô hình chi phí – lợi ích:", "tính tỷ số B/C theo quan điểm chủ đầu tư"],
-    ["Phân tích độ nhạy và rủi ro:", "thay đổi lần lượt từng yếu tố đầu vào"],
+    ["Phân tích độ nhạy và rủi ro:", "lần lượt thay đổi từng yếu tố đầu vào"],
   ], "a");
   source(s, "Mọi so sánh giữa các năm chỉ thực hiện trong cùng một nguồn, do cơ cấu nguồn thay đổi giữa các năm.");
-  s.addNotes("Phần làm sạch tạo ra tập tin ngành công nghệ đáng tin cậy. Phần phân tích đi theo trình tự: xếp hạng nhóm nghề, kiểm tra độ ổn định, lựa chọn phương án, đánh giá chi phí – lợi ích và phân tích độ nhạy và rủi ro.");
+  s.addNotes("Các bước làm sạch tạo ra tập dữ liệu tin tuyển dụng ngành công nghệ đủ tin cậy để phân tích. Phần phân tích đi theo trình tự: xếp hạng nhóm nghề, kiểm tra độ ổn định, lựa chọn phương án, đánh giá chi phí – lợi ích và phân tích độ nhạy và rủi ro.");
 }
 
 // 3c. Data processing results ------------------------------------------------------------------------
@@ -266,7 +267,7 @@ pres.addSection({ title: "Phân tích thị trường" });
   s.addTable([
     [H("Nhóm nghề"), H("Số liệu"), H("Đánh giá"), H("Lý do")],
     r("Backend & Full-stack + mô-đun AI", `Hạng 1. Tin Kỹ sư AI yêu cầu Python ${pct(ai["Python"])}, ML/LLM ${pct(ai["Machine learning"])}. Tin backend yêu cầu SQL ${pct(be["SQL & relational databases"])}`, "Chọn", "Kỹ sư AI cần nền backend cộng thêm ML/LLM, nên AI được dạy thành một mô-đun trong chương trình backend", true),
-    r("Kiểm thử + lộ trình BA", `Hạng 5, ${pct(fam("Software testing").entry)} số tin nhận người mới. Kỹ năng phân tích yêu cầu xuất hiện ở ${pct(te["Requirements & modelling"])} tin kiểm thử và ${pct(ba["Requirements & modelling"])} tin BA`, "Chọn", "Thời gian đào tạo ngắn, chi phí thấp, dễ đánh giá đầu ra. Kỹ năng gần với BA nên có thể làm bước đệm sang BA", true),
+    r("Kiểm thử + lộ trình BA", `Hạng 5, ${pct(fam("Software testing").entry)} số tin nhận người mới. Kỹ năng phân tích yêu cầu xuất hiện ở ${pct(te["Requirements & modelling"])} tin kiểm thử và ${pct(ba["Requirements & modelling"])} tin BA`, "Chọn", "Đào tạo được trong 3 tháng, chi phí thấp hơn backend, đầu ra dễ đánh giá. Kỹ năng gần với BA nên có thể làm bước đệm sang BA", true),
     r("Phân tích nghiệp vụ (BA)", `${n0(fb.postings)} tin, nhiều thứ hai. Tỷ trọng tăng trong giai đoạn 2022–2025`, "Không mở riêng", `Khó đào tạo ngắn hạn (${vn(fb.build, 1)}/5) do cần hiểu quy trình phát triển phần mềm và quản lý. Đào tạo qua lộ trình từ kiểm thử`),
     r("Data Science & Machine Learning", `${n0(fd.postings)} tin. Lương 2–4 năm kinh nghiệm ${vn(fd.pay_mid)} triệu, cao nhất`, "Chưa chọn", "Cần nền tảng toán và nghiên cứu nhiều năm, phù hợp với đào tạo đại học hơn khóa ngắn hạn của doanh nghiệp"),
     r("IT Helpdesk & hỗ trợ kỹ thuật", `${n0(fh.postings)} tin, nhiều cơ hội cho người mới`, "Loại", "Không thuộc lĩnh vực kinh doanh cốt lõi của chủ đầu tư"),
@@ -293,7 +294,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
     T(s, head, { x: 5.3, y: 1.3 + i * 0.86, w: 4.2, h: 0.3, fontSize: 12, bold: true, color: C.text2, objectName: `logic-${i}-h` });
     T(s, body, { x: 5.3, y: 1.6 + i * 0.86, w: 4.2, h: 0.52, fontSize: 10.5, valign: "top", objectName: `logic-${i}-b` });
   };
-  step(0, "Chi phí cho 100 học viên (quan điểm chủ đầu tư)", `${vn(bb.company_cost / 1000, 2)} tỷ và ${vn(tb.company_cost / 1000, 2)} tỷ đồng, gồm thiết kế chương trình (phân bổ cho 3 khóa), điều phối, phụ cấp 5 triệu/tháng, mentor, công cụ`);
+  step(0, "Chi phí cho 100 học viên (quan điểm chủ đầu tư)", `Hiện giá ${vn(bb.company_cost / 1000, 2)} tỷ và ${vn(tb.company_cost / 1000, 2)} tỷ đồng, gồm thiết kế chương trình (phân bổ cho 3 khóa), điều phối, phụ cấp 5 triệu/tháng, mentor, công cụ`);
   step(1, "Số nhân sự được tuyển vào vị trí đang cần", `${vn(bb.absorbed, 0)} và ${vn(tb.absorbed, 0)} người = 100 × tỷ lệ hoàn thành × tỷ lệ đạt bài cuối khóa × tỷ lệ nhận việc`);
   step(2, "Lợi ích: phần tiết kiệm so với tuyển ngoài", `Chi phí tuyển dụng ${vn(bb.v_recruit)} và ${vn(tb.v_recruit)}, rút ngắn đào tạo hội nhập ${vn(bb.v_ramp)} và ${vn(tb.v_ramp)}, giảm nghỉ việc sớm ${vn(bb.v_risk)} và ${vn(tb.v_risk)} triệu. Không tính chênh lệch lương.`);
   step(3, "Lợi ích tối thiểu = chi phí / số nhân sự được tuyển", `Tương đương ${vn(bb.hurdle_months_salary, 1)} và ${vn(tb.hurdle_months_salary, 1)} tháng lương nhân sự mới (đã gồm 21,5% bảo hiểm doanh nghiệp đóng)`);
@@ -301,10 +302,44 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   s.addNotes("Ba khoản lợi ích ứng với ba khoản chi phí tiết kiệm được: chi phí tuyển dụng, lương trả trong thời gian nhân sự chưa làm việc độc lập, chi phí tuyển người thay thế khi nghỉ việc sớm. Sheet 'Value check' trong file Excel có ví dụ tính toán.");
 }
 
+// 6b. Cash flow over three cohorts --------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
+  head(s, "9. Dòng tiền và chỉ tiêu hiệu quả");
+  const MONTHS = [0, 3, 6, 9, 12, 15];
+  const cum = (cf) => MONTHS.map((m) => cf.flows.filter((f) => f[0] <= m).reduce((a, f) => a + f[2] / Math.pow(1 + TS.inputs.discount_rate, f[0] / 12), 0) / 1000);
+  const labels = MONTHS.map((m) => `Tháng ${m}`);
+  s.addChart(pres.charts.LINE, [
+    { name: "Phương án cơ sở", labels, values: cum(TS.cashflow.base) },
+    { name: "Đối tác chi trả ½ phụ cấp", labels, values: cum(TS.cashflow.partner) },
+  ], chartBase({
+    x: 0.4, y: 1.25, w: 4.7, h: 3.55, chartColors: [HEX.orange, HEX.blue], lineSize: 2, lineDataSymbol: "circle", lineDataSymbolSize: 6,
+    showLegend: true, legendPos: "b", legendFontSize: 9.5, valAxisLabelFormatCode: "0.0", showValue: false,
+    showTitle: true, title: "Kiểm thử + BA: dòng tiền chiết khấu cộng dồn (tỷ đồng)", titleFontSize: 10.5, titleColor: "262626", objectName: "cf-chart",
+  }));
+  const th = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, align: "center" } });
+  const lab = (t) => ({ text: t, options: { bold: true, color: HEX.navy } });
+  const cell = (cf) => [neg(cf.npv / 1000, 2), cf.irr == null ? "–" : neg(cf.irr * 100, 0) + "%", cf.payback_month == null ? "Không hoàn vốn" : `Tháng ${vn(cf.payback_month, 0)}`];
+  const rows = [
+    [th("Phương án"), th("NPV (tỷ đồng)"), th("IRR (%/năm)"), th("Hoàn vốn")],
+    [lab("Backend + AI, cơ sở"), ...cell(B.cashflow.base)],
+    [lab("Backend + AI, đối tác chi trả ½ phụ cấp"), ...cell(B.cashflow.partner)],
+    [lab("Kiểm thử + BA, cơ sở"), ...cell(TS.cashflow.base)],
+    [lab("Kiểm thử + BA, đối tác chi trả ½ phụ cấp"), ...cell(TS.cashflow.partner)],
+  ];
+  s.addTable(rows, { x: 5.35, y: 1.25, w: 4.15, colW: [1.75, 0.8, 0.65, 0.95], fontFace: "Arial", fontSize: 8.5, valign: "middle", align: "center", margin: 0.04,
+    border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.36, objectName: "cf-table" });
+  const rs = (V) => V.rate_sens, lo = (V) => rs(V)[0].bcr, hi = (V) => rs(V)[rs(V).length - 1].bcr;
+  card(s, 5.35, 3.2, 4.15, 1.62, "cf-note", "Lãi suất chiết khấu",
+    `Với lãi suất từ 6% đến 20%/năm, B/C của phương án cơ sở chỉ thay đổi từ ${vn(lo(B), 2)} xuống ${vn(hi(B), 2)} (Backend + AI) và từ ${vn(lo(TS), 2)} xuống ${vn(hi(TS), 2)} (Kiểm thử + BA), vẫn dưới 1. Dòng tiền ngắn, dưới 18 tháng, nên kết luận ít phụ thuộc vào lãi suất.`, { size: 9.5, top: 0.45, headSize: 11 });
+  source(s, "Ba khóa liên tiếp, mỗi khóa 3 tháng. Chi phí thiết kế chương trình chi ở tháng 0; chi phí mỗi khóa ghi ở giữa khóa; lợi ích ghi 6 tháng sau khi khóa kết thúc. IRR thấp hơn lãi suất chiết khấu 10% là không đạt.");
+  s.addNotes("Bảng dòng tiền ba khóa cho thấy cùng kết luận với tỷ số B/C: phương án cơ sở không hoàn vốn, NPV âm và IRR âm. Khi đối tác chi trả một nửa phụ cấp, NPV dương và chương trình hoàn vốn ở tháng 15, sau khi khóa thứ ba tạo ra lợi ích.");
+}
+
 // 7. Scenarios ---------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "9. Phân tích độ nhạy và rủi ro");
+  head(s, "10. Phân tích độ nhạy và rủi ro");
   const SC = Object.keys(B.scenarios);
   const SCVI = {
     "Base": "Phương án cơ sở", "Partner pays half the allowance (company view)": "Đối tác chi trả ½ phụ cấp",
@@ -325,7 +360,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   const rb = B.scenarios["Base"].max_ramp, rt = TS.scenarios["Base"].max_ramp;
   card(s, 6.3, 1.25, 3.2, 1.15, "k1", "Đối tác chia sẻ chi phí",
     `Đối tác chi trả ½ phụ cấp: B/C của chủ đầu tư tăng lên ${vn(pb.company, 2)} và ${vn(pt.company, 2)}; tính trên toàn chương trình vẫn là ${vn(pb.programme, 2)} và ${vn(pt.programme, 2)}.`, { size: 9.5, top: 0.42, headSize: 11 });
-  card(s, 6.3, 2.48, 3.2, 1.2, "k3", "Hội nhập tối đa bao lâu để hòa vốn",
+  card(s, 6.3, 2.48, 3.2, 1.2, "k3", "Thời gian hội nhập tối đa để hòa vốn",
     `Phương án cơ sở: ${vn(rb, 1)} và ${vn(rt, 1)} tháng, khó đạt được. Khi đối tác chi trả ½ phụ cấp: ${vn(pb.max_ramp, 1)} và ${vn(pt.max_ramp, 1)} tháng, cao hơn mức ước tính ${vn(B.inputs.ramp_pilot, 0)} và ${vn(TS.inputs.ramp_pilot, 1)} tháng.`, { size: 9.5, top: 0.42, headSize: 11 });
   card(s, 6.3, 3.76, 3.2, 1.1, "k2", "Backend chịu ảnh hưởng lớn hơn",
     `Giai đoạn 2022–2025, tỷ trọng tin nhận người mới giảm 40% ở backend và 11% ở kiểm thử. B/C giảm còn ${vn(sb.company, 2)} và ${vn(st.company, 2)}.`, { size: 9.5, top: 0.42, headSize: 11, headColor: C.accent2 });
@@ -337,14 +372,14 @@ pres.addSection({ title: "Hiệu quả chương trình" });
 pres.addSection({ title: "Kết luận và kiến nghị" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
-  head(s, "10. Kết luận");
+  head(s, "11. Kết luận");
   const be = fam("Backend & full-stack development"), te = fam("Software testing");
   const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
   const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: col, objectName: "big-" + x });
   card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
     `Backend & Full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần tái chọn mẫu bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
   card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
-    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên, không phải nhu cầu thị trường.`, { headColor: C.accent2 });
+    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn; NPV của 3 khóa là ${neg(B.cashflow.base.npv / 1000, 2)} và ${neg(TS.cashflow.base.npv / 1000, 2)} tỷ đồng. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên.`, { headColor: C.accent2 });
   card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Mức độ rủi ro",
     `B/C của hai chương trình gần bằng nhau. Kiểm thử + BA có rủi ro thấp hơn do chi phí thấp hơn và ít chịu ảnh hưởng khi cơ hội cho người mới giảm (B/C còn ${vn(sTest.company, 2)} so với ${vn(sBe.company, 2)} của Backend + AI).`);
   big(0.5, "Hạng 1 và 5", C.accent1); big(3.55, `B/C ${vn(bb.bcr, 2)} và ${vn(tb.bcr, 2)}`, C.accent2); big(6.6, "Kiểm thử + BA", C.accent1);
@@ -355,7 +390,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
 // 9. Recommendation ----------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
-  head(s, "11. Kiến nghị");
+  head(s, "12. Kiến nghị");
   const BL = (t, last) => ({ text: t, options: { bullet: true, breakLine: !last } });
   card(s, 0.5, 1.25, 2.9, 2.7, "data", "1. Thu thập dữ liệu nội bộ",
     [BL("Số vị trí cần tuyển theo nhóm nghề trong 12 tháng"), BL("Thời gian tuyển một vị trí"), BL("Chi phí tuyển dụng thực tế trên một nhân sự"), BL("Thời gian hội nhập và tỷ lệ nghỉ việc năm đầu của nhân sự mới", true)], { size: 10.5 });
@@ -364,7 +399,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   card(s, 6.6, 1.25, 2.9, 2.7, "kpi", "3. Đánh giá theo chỉ tiêu, không đạt thì dừng",
     [BL(`Tỷ lệ học viên được tuyển ≥ ${pct(tb.hires_needed / 100)}`), BL(`Thời gian hội nhập ngắn hơn tuyển ngoài ≥ ${vn(TS.inputs.ramp_external - TS.inputs.ramp_pilot, 1)} tháng`), BL(`Tỷ lệ nghỉ việc năm đầu ≤ ${pct(TS.inputs.attrition_pilot)}`), BL(`Chi phí của chủ đầu tư ≤ ${vn(tb.hurdle_per_hire)} triệu/nhân sự được tuyển`, true)], { size: 10.5, headColor: C.accent2 });
   T(s, "Hạn chế của phân tích", { x: 0.5, y: 4.05, w: 9.0, h: 0.28, fontSize: 11.5, bold: true, color: C.text2, objectName: "lim-head" });
-  T(s, "Tin tuyển dụng phản ánh nhu cầu chung của thị trường, không thay thế số liệu tuyển dụng nội bộ của chủ đầu tư. Số liệu nguồn cung lấy từ báo cáo của nền tảng tuyển dụng, không phải thống kê chính thức. Dữ liệu chỉ phản ánh giai đoạn 2025–2026 từ nhiều nguồn. Các giả định về thời gian hội nhập, tỷ lệ nghỉ việc và tỷ lệ được tuyển sẽ được cập nhật bằng số liệu thực tế từ khóa thí điểm. Mô hình xác định mức lợi ích tối thiểu cần đạt, không dự báo kết quả của chương trình.", { x: 0.5, y: 4.33, w: 9.0, h: 0.62, fontSize: 10, valign: "top", objectName: "lim-body" });
+  T(s, "Tin tuyển dụng phản ánh nhu cầu chung của thị trường, không thay thế số liệu tuyển dụng nội bộ của chủ đầu tư. Số liệu nguồn cung lấy từ báo cáo của nền tảng tuyển dụng, không phải thống kê chính thức. Dữ liệu chỉ phản ánh giai đoạn 2025–2026 từ nhiều nguồn. Các giả định về thời gian hội nhập, tỷ lệ nghỉ việc và tỷ lệ được tuyển sẽ được cập nhật bằng số liệu thực tế từ khóa thí điểm. Mô hình xác định mức lợi ích tối thiểu cần đạt, không dự báo kết quả của chương trình. Lợi ích kinh tế – xã hội (học viên không được tuyển vẫn có kỹ năng để làm việc nơi khác) chưa được định lượng.", { x: 0.5, y: 4.33, w: 9.0, h: 0.62, fontSize: 10, valign: "top", objectName: "lim-body" });
   s.addNotes("Dữ liệu nội bộ được thu thập trước để xác định quy mô khóa và thay các giả định bằng số liệu thực tế. Sau đó thí điểm một khóa quy mô nhỏ có đo lường. Chỉ mở rộng khi khóa thí điểm đạt các chỉ tiêu, sau đó mới xem xét chương trình Backend + AI.");
 }
 

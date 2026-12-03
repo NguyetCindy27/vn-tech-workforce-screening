@@ -11,6 +11,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
 
 from config import CRITERIA, FIT, RUBRIC, WEIGHTS
+from xl_layout import polish
 from hurdle import INPUTS, SCENARIOS, TRACKS, base, model, tornado
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -65,15 +66,15 @@ title(ws, "Vietnam tech workforce screening — workbook guide")
 lines = [
     ("Question", "Which technology skill segments should a hypothetical technology group prioritise for a workforce-development pilot, and what incremental hiring value per hire would be required to justify it?"),
     ("Part 1", "Market screen of 2025-2026 Vietnamese job postings (Tinix Vietnamese Job Descriptions, CC BY-NC 4.0). Sheets: Data quality, Family metrics, Scoring, Robustness, Trend."),
-    ("Part 2", "Hurdle model per 100 participants for two tracks. Sheets: Inputs, Engine, Hurdle, Scenarios, Sensitivity, Value check, KPIs."),
+    ("Part 2", "Hurdle model per 100 participants for two tracks. Sheets: Inputs, Engine, Hurdle, Cash flow, Scenarios, Sensitivity, Value check, KPIs."),
     ("Not a forecast", "Part 2 asks how much value each hire must create (the hurdle) and compares it with a value estimate built from inputs that still need validation. It does not predict that the pilot will succeed."),
     ("Units", "Money in million VND (M VND). Shares as fractions shown in %. 'Per hire' = per pilot graduate who fills a junior opening the group would otherwise fill externally."),
     ("Colours", "Blue = input you can change (Inputs sheet). Green = link to another sheet. Black = formula. Yellow fill = key assumption to validate first."),
     ("Input tags", "Data = measured in Part 1; Benchmark = published figure; Assumption = judgement to validate; Design = choice the programme owner controls."),
     ("Company vs programme view", "Company BCR counts only the group's cost. Programme BCR counts every party's cost (e.g. a partner paying part of the allowance). Cost moved to a partner does not disappear."),
-    ("Timing", "Measured from programme start: costs at the programme midpoint, benefits 6 months after the programme ends, both discounted at the annual rate in Inputs."),
+    ("Timing", "Measured from programme start: costs at the programme midpoint, benefits 6 months after the programme ends, both discounted at the annual rate in Inputs. The Cash flow sheet applies the same timing to three cohorts run back to back."),
     ("Legal note", "The 3-month base length is modelled as a design constraint for an on-the-job training arrangement (Labour Code 2019, Art. 61: practice periods up to 3 months; trainees who take part in work are paid as agreed). The actual legal classification and pay must be validated before implementation; this workbook is not legal advice."),
-    ("Context", "The group is hypothetical. All company-specific parameters are illustrative assumptions."),
+    ("Context", "The group is hypothetical. Company-specific parameters are assumptions, tagged in the Inputs sheet so that they can be replaced with internal data."),
 ]
 for i, (k, v) in enumerate(lines, start=4):
     ws.cell(row=i, column=1, value=k).font = font(bold=True)
@@ -241,7 +242,7 @@ title(ws, "Part 2 inputs (per 100 participants, M VND)", "Change base values (bl
 header(ws, 4, ["Input", "Unit", "Tag", "Backend low", "Backend base", "Backend high", "Testing low", "Testing base", "Testing high", "Basis / source"])
 IN0 = 5
 inrow = {}
-keyset = {"ramp_pilot", "attrition_pilot", "absorption", "allowance", "completion", "pass_rate"}
+keyset = {"ramp_pilot", "attrition_pilot", "absorption", "allowance", "completion", "pass_rate", "cph_months"}
 for i, (k, (unit, b, t, kind, basis)) in enumerate(INPUTS.items(), start=IN0):
     inrow[k] = i
     ws.cell(row=i, column=1, value=k).font = font(bold=True)
@@ -257,6 +258,8 @@ for i, (k, (unit, b, t, kind, basis)) in enumerate(INPUTS.items(), start=IN0):
     c.font = font()
     c.alignment = Alignment(wrap_text=True, vertical="top")
 widths(ws, [20, 24, 11, 9, 9, 9, 9, 9, 9, 100])
+for r in range(5, ws.max_row + 1):          # small gap between the last number column and the source text
+    ws.cell(row=r, column=10).alignment = Alignment(indent=1)
 ws.freeze_panes = "D5"
 BASECOL = {0: "E", 1: "H"}
 LOWCOL = {0: "D", 1: "G"}
@@ -264,7 +267,7 @@ HIGHCOL = {0: "F", 1: "I"}
 
 # ---------------------------------------------------------------- Engine
 ws = wb.create_sheet("Engine")
-title(ws, "Calculation engine: one row per case", "Every case recomputes the full model. Hurdle, Scenarios and Sensitivity read from here.")
+title(ws, "Calculation engine: one row per case", "Every case recomputes the full model. Hurdle, Cash flow, Scenarios and Sensitivity read from here.")
 keys = list(INPUTS)
 CALC = [
     ("loaded_salary", "{entry_salary}*(1+{on_cost})", "0.00"),
@@ -492,8 +495,84 @@ for i, (typ, k, d, v, fmt, when) in enumerate(kp, start=5):
     ws.cell(row=i, column=5, value=when).font = font()
 widths(ws, [12, 38, 90, 22, 20])
 
+# ---------------------------------------------------------------- Cash flow (three cohorts, live formulas)
+ws = wb.create_sheet("Cash flow")
+title(ws, "Cash flow of three cohorts run back to back (company view, M VND)",
+      "Curriculum design paid at month 0; each cohort's running cost at its midpoint; its benefit 6 months after it ends. Reads every input from Engine.")
+CF_CASES = [("base_0", "Backend + AI, base"), ("scen_0_Partner pays half the allowance (company view)", "Backend + AI, partner pays half the allowance"),
+            ("base_1", "Testing + BA, base"), ("scen_1_Partner pays half the allowance (company view)", "Testing + BA, partner pays half the allowance")]
+E = lambda case, name: f"Engine!${colof[name]}${cases[case]}"
+NUM = "#,##0;(#,##0);-"
+RIGHT = Alignment(horizontal="right")
+# summary block: labels in B, one column per case from C
+header(ws, 4, ["Indicator"] + [lab for _, lab in CF_CASES], col=2)
+SUMROWS = {"npv": 5, "irr": 6, "bcr": 7, "payback": 8}
+for key, label in (("npv", "NPV at the discount rate (M VND)"), ("irr", "IRR (% per year)"), ("bcr", "Benefit-cost ratio (PV benefits / PV costs)"), ("payback", "Discounted payback (month)")):
+    ws.cell(row=SUMROWS[key], column=2, value=label).font = font(bold=True)
+ws.cell(row=9, column=2, value="IRR below the discount rate means the programme does not pay for itself; NPV and the ratio give the same answer.").font = font(GREY, italic=True)
+# event table
+EV0 = 12
+header(ws, EV0 - 1, ["Month", "Item"] + [lab for _, lab in CF_CASES])
+m0 = E("base_0", "months")
+events = [("=0", "Curriculum design (paid once)", "curr")]
+events += [(f"={k}*{m0}+{m0}/2", f"Cohort {k + 1}: running cost", "cost") for k in range(3)]
+events += [(f"={k}*{m0}+{m0}+6", f"Cohort {k + 1}: benefit of absorbed hires", "benefit") for k in range(3)]
+for i, (mf, item, kind) in enumerate(events):
+    r = EV0 + i
+    c = ws.cell(row=r, column=1, value=mf); c.number_format = "0.0"; c.font = font(GREEN)
+    ws.cell(row=r, column=2, value=item).font = font()
+    for j, (case, _) in enumerate(CF_CASES):
+        if kind == "curr":
+            f_ = f"=-{E(case, 'curriculum')}"
+        elif kind == "cost":
+            f_ = (f"=-({E(case, 'cost_fixed')}-{E(case, 'curriculum')}/{E(case, 'cohorts')}+{E(case, 'participants')}*{E(case, 'cost_per_participant')}"
+                  f"-{E(case, 'participants')}*{E(case, 'months')}*{E(case, 'allowance')}*{E(case, 'partner_share')})")
+        else:
+            f_ = f"=({E(case, 'v_recruit')}+{E(case, 'v_ramp')}+{E(case, 'v_risk')})*{E(case, 'absorbed_hires')}"
+        c = ws.cell(row=r, column=3 + j, value=f_); c.number_format = NUM; c.font = font(GREEN)
+EV1 = EV0 + len(events) - 1
+# half-month timeline: equal steps are needed for IRR, and they show when the cumulative PV turns positive
+TL0 = EV1 + 6
+ws.cell(row=TL0 - 3, column=1, value="Half-month timeline (used for IRR and payback)").font = font(bold=True)
+header(ws, TL0 - 2, ["", ""])
+header(ws, TL0 - 1, ["Month", "Discount factor"])
+for j, (_, lab) in enumerate(CF_CASES):
+    header(ws, TL0 - 2, [lab, "", ""], col=3 + 3 * j)
+    ws.merge_cells(start_row=TL0 - 2, start_column=3 + 3 * j, end_row=TL0 - 2, end_column=5 + 3 * j)
+    header(ws, TL0 - 1, ["Flow", "Cumulative PV", "Payback month"], col=3 + 3 * j)
+N = 31   # months 0, 0.5, ..., 15
+rate = E("base_0", "discount_rate")
+for i in range(N):
+    r = TL0 + i
+    ws.cell(row=r, column=1, value=i * 0.5).number_format = "0.0"
+    c = ws.cell(row=r, column=2, value=f"=1/(1+{rate})^(A{r}/12)"); c.number_format = "0.000"
+    for j in range(len(CF_CASES)):
+        fc, cc, gc = 3 + 3 * j, 4 + 3 * j, 5 + 3 * j
+        ev_col = L(3 + j)
+        ws.cell(row=r, column=fc, value=f"=SUMIF($A${EV0}:$A${EV1},A{r},{ev_col}${EV0}:{ev_col}${EV1})").number_format = NUM
+        prev = f"{L(cc)}{r - 1}" if i else "0"
+        ws.cell(row=r, column=cc, value=f"={prev}+{L(fc)}{r}*B{r}").number_format = NUM
+        cond = f"AND({L(cc)}{r}>=0,{prev}<0)" if i else f"{L(cc)}{r}>=0"
+        ws.cell(row=r, column=gc, value=f'=IF({cond},A{r},"")').number_format = "0.0"
+TL1 = TL0 + N - 1
+for j in range(len(CF_CASES)):
+    col = 3 + j
+    fc, cc, gc = L(3 + 3 * j), L(4 + 3 * j), L(5 + 3 * j)
+    c = ws.cell(row=SUMROWS["npv"], column=col, value=f"={cc}{TL1}"); c.number_format = NUM
+    c = ws.cell(row=SUMROWS["irr"], column=col, value=f'=IFERROR((1+IRR({fc}{TL0}:{fc}{TL1},0.005))^24-1,"n/a")'); c.number_format = "0%"
+    c = ws.cell(row=SUMROWS["bcr"], column=col,
+                value=f"=SUMPRODUCT(({fc}{TL0}:{fc}{TL1}>0)*{fc}{TL0}:{fc}{TL1}*$B${TL0}:$B${TL1})/-SUMPRODUCT(({fc}{TL0}:{fc}{TL1}<0)*{fc}{TL0}:{fc}{TL1}*$B${TL0}:$B${TL1})")
+    c.number_format = "0.00"
+    c = ws.cell(row=SUMROWS["payback"], column=col, value=f'=IF(COUNT({gc}{TL0}:{gc}{TL1})=0,"Not reached",MIN({gc}{TL0}:{gc}{TL1}))'); c.number_format = "0.0"
+    for k in SUMROWS.values():
+        ws.cell(row=k, column=col).alignment = RIGHT
+widths(ws, [10, 44] + [18] * 12)
+ws.freeze_panes = "C5"
+
+wb.move_sheet("Cash flow", offset=wb.sheetnames.index("Hurdle") + 1 - wb.sheetnames.index("Cash flow"))
 for s in wb.worksheets:
     s.sheet_view.showGridLines = False
+polish(wb)
 OUT.parent.mkdir(exist_ok=True)
 wb.save(OUT)
 print(OUT, {c: cases[c] for c in ("base_0", "base_1")})
