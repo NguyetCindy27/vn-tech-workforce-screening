@@ -89,16 +89,33 @@ pres.addSection({ title: "Mở đầu" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
   head(s, "1. Mở đầu");
-  card(s, 0.5, 1.2, 2.9, 2.15, "c1", "Bối cảnh",
-    "Chủ đầu tư là một tập đoàn công nghệ (giả định) xem xét mở chương trình đào tạo ngắn hạn 3 tháng cho 100 học viên, sau đó tuyển học viên đạt yêu cầu vào các vị trí đang cần.");
-  card(s, 3.55, 1.2, 2.9, 2.15, "c2", "Mục tiêu",
+  card(s, 0.5, 1.2, 3.3, 1.8, "c1", "Bối cảnh",
+    "Chủ đầu tư (tập đoàn công nghệ giả định) xem xét mở chương trình đào tạo ngắn hạn, sau đó tuyển học viên đạt yêu cầu vào vị trí đang cần.");
+  card(s, 0.5, 3.15, 3.3, 1.9, "c2", "Mục tiêu",
     "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.");
-  card(s, 6.6, 1.2, 2.9, 2.15, "c3", "Phạm vi và giả định",
-    `Dữ liệu: ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam giai đoạn 2022–2026. Chi phí, tỷ lệ được tuyển và thời gian hội nhập là giả định minh họa. Hiệu quả tính theo quan điểm chủ đầu tư, lãi suất chiết khấu 10%/năm.`);
-  T(s, "Nội dung trình bày", { x: 0.5, y: 3.55, w: 9.0, h: 0.3, fontSize: 12, bold: true, fontFace: "Arial", color: C.text2, objectName: "toc-head" });
-  const toc = ["2. Tổng quan dữ liệu", "3. Phương pháp xử lý và phân tích", "4. Xếp hạng nhóm nghề", "5. Lựa chọn phương án đào tạo", "6. Chi phí và lợi ích", "7. Phân tích độ nhạy và rủi ro", "8. Kết luận", "9. Kiến nghị"];
-  T(s, toc.slice(0, 4).map((t, i) => ({ text: t, options: { breakLine: i < 3 } })), { x: 0.5, y: 3.9, w: 4.4, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-a" });
-  T(s, toc.slice(4).map((t, i) => ({ text: t, options: { breakLine: i < 3 } })), { x: 5.0, y: 3.9, w: 4.5, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-b" });
+  T(s, "Phạm vi và giả định", { x: 4.0, y: 1.2, w: 5.5, h: 0.3, fontSize: 13, bold: true, color: C.text2, objectName: "scope-head" });
+  const bi = B.inputs, ti = TS.inputs, tr = (v) => vn(v, Number.isInteger(v) ? 0 : 1);
+  const th = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy } } });
+  const lab = (t) => ({ text: t, options: { bold: true, color: HEX.navy } });
+  const both = (t) => ({ text: t, options: { colspan: 2, align: "center" } });
+  const rows = [
+    [th("Thông số"), th("Backend + AI"), th("Kiểm thử + BA")],
+    [lab("Quy mô mỗi khóa"), both(`${bi.participants} học viên, ${bi.months} tháng`)],
+    [lab("Phụ cấp học viên"), both(`${tr(bi.allowance)} triệu đồng/tháng`)],
+    [lab("Thiết kế chương trình (dùng cho 3 khóa)"), `${tr(bi.curriculum)} triệu đồng`, `${tr(ti.curriculum)} triệu đồng`],
+    [lab("Mentor"), `1 người/${bi.mentor_ratio} học viên, ${pct(bi.mentor_time)} thời gian, lương ${tr(bi.mentor_gross)} triệu`, `1 người/${ti.mentor_ratio} học viên, ${pct(ti.mentor_time)} thời gian, lương ${tr(ti.mentor_gross)} triệu`],
+    [lab("Điều phối"), both(`${tr(bi.pm_fte)} người, lương ${tr(bi.pm_gross)} triệu đồng/tháng`)],
+    [lab("Công cụ, hạ tầng"), `${tr(bi.tools)} triệu/học viên/tháng`, `${tr(ti.tools)} triệu/học viên/tháng`],
+    [lab("Bảo hiểm doanh nghiệp đóng"), both(`${vn(bi.on_cost * 100, 1)}% tiền lương`)],
+    [lab("Tỷ lệ hoàn thành / đạt / nhận việc"), `${pct(bi.completion)} / ${pct(bi.pass_rate)} / ${pct(bi.accept_rate)}`, `${pct(ti.completion)} / ${pct(ti.pass_rate)} / ${pct(ti.accept_rate)}`],
+    [lab("Lương nhân sự mới (từ dữ liệu)"), `${tr(bi.entry_salary)} triệu đồng/tháng`, `${tr(ti.entry_salary)} triệu đồng/tháng`],
+    [lab("Chi phí tuyển ngoài"), both(`${tr(bi.cph_months)} tháng lương`)],
+    [lab("Hội nhập: tuyển ngoài / học viên"), `${tr(bi.ramp_external)} / ${tr(bi.ramp_pilot)} tháng`, `${tr(ti.ramp_external)} / ${tr(ti.ramp_pilot)} tháng`],
+    [lab("Nghỉ việc năm đầu: tuyển ngoài / học viên"), both(`${pct(bi.attrition_external)} / ${pct(bi.attrition_pilot)}`)],
+    [lab("Lãi suất chiết khấu"), both(`${pct(bi.discount_rate)}/năm, tính theo quan điểm chủ đầu tư`)],
+  ];
+  s.addTable(rows, { x: 4.0, y: 1.52, w: 5.5, colW: [2.0, 1.75, 1.75], fontFace: "Arial", fontSize: 8.5, valign: "middle", margin: 0.04,
+    border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.235, objectName: "scope-table" });
   s.addNotes("Hai câu hỏi chính: nhóm kỹ năng nào nên được chọn để đào tạo, và mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
