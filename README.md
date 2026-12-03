@@ -38,6 +38,7 @@ Deliverables: [Vietnamese deck (PDF)](deck/VN_Tech_Workforce_Screening_Deck_VI.p
 5. **Design, not demand, decides the outcome.** In the stress scenarios:
    - Co-funding half of the allowance lifts the *company* BCR to 1.21 / 1.22, while the *programme* BCR stays at 0.77 / 0.72. Cost moves to a partner; it does not disappear.
    - If pilot graduates ramp up no faster than external hires, BCR falls to 0.38 / 0.40.
+   - Solving for break-even, pilot graduates would need to reach full productivity within 0.8 / 0.2 months on the base design, which is not realistic. With half the allowance co-funded the limit becomes 2.7 / 2.1 months, above the assumed 2 / 1.5 months.
 6. **Why testing first.** The two tracks are close, so this is a risk-adjusted preference, not a claim that testing is more profitable.
    - Testing has a smaller downside (1.80 vs 2.06 bn VND).
    - It had a milder fall in entry-level openings in the data (−11% vs −40% in the entry-level share, 2022–2025).

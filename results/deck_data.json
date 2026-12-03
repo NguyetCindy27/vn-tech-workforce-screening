@@ -516,27 +516,33 @@
    "scenarios": {
     "Base": {
      "company": 0.7714048426689393,
-     "programme": 0.7714048426689393
+     "programme": 0.7714048426689393,
+     "max_ramp": 0.8358744494170098
     },
     "Partner pays half the allowance (company view)": {
      "company": 1.2060263265815758,
-     "programme": 0.7714048426689393
+     "programme": 0.7714048426689393,
+     "max_ramp": 2.6710904945360325
     },
     "Only half the hires fill planned openings": {
      "company": 0.38570242133446964,
-     "programme": 0.38570242133446964
+     "programme": 0.38570242133446964,
+     "max_ramp": -4.256646162894375
     },
     "Entry-level accessibility shock (data, 2022-25)": {
      "company": 0.46284290560136354,
-     "programme": 0.4628429056013635
+     "programme": 0.4628429056013635,
+     "max_ramp": -2.5591392921239144
     },
     "Agency hiring is the alternative": {
      "company": 1.314442821166244,
-     "programme": 1.3144428211662442
+     "programme": 1.3144428211662442,
+     "max_ramp": 3.6013065481824413
     },
     "Pilot ramp-up no better than external": {
      "company": 0.3786720189342814,
-     "programme": 0.3786720189342814
+     "programme": 0.3786720189342814,
+     "max_ramp": 0.8358744494170098
     }
    },
    "tornado": [
@@ -769,27 +775,33 @@
    "scenarios": {
     "Base": {
      "company": 0.7192016762573856,
-     "programme": 0.7192016762573857
+     "programme": 0.7192016762573857,
+     "max_ramp": 0.18097127469130037
     },
     "Partner pays half the allowance (company view)": {
      "company": 1.222775737236981,
-     "programme": 0.7192016762573857
+     "programme": 0.7192016762573857,
+     "max_ramp": 2.1155048940167642
     },
     "Only half the hires fill planned openings": {
      "company": 0.3596008381286928,
-     "programme": 0.35960083812869287
+     "programme": 0.35960083812869287,
+     "max_ramp": -4.516452512345794
     },
     "Entry-level accessibility shock (data, 2022-25)": {
      "company": 0.6400894918690732,
-     "programme": 0.6400894918690732
+     "programme": 0.6400894918690732,
+     "max_ramp": -0.39960919336946343
     },
     "Agency hiring is the alternative": {
      "company": 1.3079141757335573,
-     "programme": 1.3079141757335575
+     "programme": 1.3079141757335575,
+     "max_ramp": 2.946403373456732
     },
     "Pilot ramp-up no better than external": {
      "company": 0.39987770890758717,
-     "programme": 0.39987770890758717
+     "programme": 0.39987770890758717,
+     "max_ramp": 0.18097127469130037
     }
    },
    "tornado": [

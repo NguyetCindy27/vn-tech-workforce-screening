@@ -67,7 +67,7 @@ const Q = D.quality;
 
 function card(slide, x, y, w, h, name, head, body, opts = {}) {
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: opts.fill || HEX.tint }, line: { color: opts.fill || HEX.tint }, objectName: name + "-bg" });
-  T(slide, head, { x: x + 0.18, y: y + 0.14, w: w - 0.36, h: 0.5, fontSize: 13.5, bold: true, color: opts.headColor || C.text2, fontFace: "Arial", valign: "top", objectName: name + "-head" });
+  T(slide, head, { x: x + 0.18, y: y + 0.14, w: w - 0.36, h: 0.5, fontSize: opts.headSize || 13.5, bold: true, color: opts.headColor || C.text2, fontFace: "Arial", valign: "top", objectName: name + "-head" });
   const top = opts.top || 0.7;
   T(slide, body, { x: x + 0.18, y: y + top, w: w - 0.36, h: h - top - 0.12, fontSize: opts.size || 12, valign: "top", color: C.text1, objectName: name + "-body", paraSpaceAfter: 3 });
 }
@@ -120,7 +120,7 @@ pres.addSection({ title: "Mở đầu" });
   ];
   s.addTable(rows, { x: 4.0, y: 1.42, w: 5.5, colW: [2.15, 1.675, 1.675], fontFace: "Arial", fontSize: 8, valign: "middle", margin: 0.04,
     border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.21, objectName: "scope-table" });
-  T(s, [{ text: "Số màu cam: ước tính cho học viên. ", options: { bold: true, color: HEX.orange } }, { text: "Chương trình chưa triển khai nên chưa có số liệu thực tế; các số này được đo lại trong khóa thí điểm." }], { x: 4.0, y: 4.8, w: 5.5, h: 0.36, fontSize: 8.5, valign: "top", objectName: "scope-note" });
+  T(s, [{ text: "Phần màu cam là chỉ số ước tính cho học viên. ", options: { bold: true, color: HEX.orange } }, { text: "Chương trình chưa triển khai nên chưa có số liệu thực tế; các chỉ số này sẽ được thống kê lại trong khóa thí điểm." }], { x: 4.0, y: 4.8, w: 5.5, h: 0.36, fontSize: 8.5, valign: "top", objectName: "scope-note" });
   s.addNotes("Hai câu hỏi chính: nhóm kỹ năng nào nên được chọn để đào tạo, và mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
@@ -322,10 +322,13 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   }));
   const pb = B.scenarios["Partner pays half the allowance (company view)"], pt = TS.scenarios["Partner pays half the allowance (company view)"];
   const sb = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], st = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
-  card(s, 6.3, 1.3, 3.2, 1.75, "k1", "Đối tác chia sẻ chi phí",
-    `Khi đối tác chi trả nửa phụ cấp, B/C của chủ đầu tư tăng lên ${vn(pb.company, 2)} và ${vn(pt.company, 2)}. Tính trên toàn bộ chi phí chương trình, B/C vẫn là ${vn(pb.programme, 2)} và ${vn(pt.programme, 2)}.`);
-  card(s, 6.3, 3.15, 3.2, 1.7, "k2", "Backend chịu ảnh hưởng lớn hơn",
-    `Giai đoạn 2022–2025, tỷ trọng tin nhận người mới giảm 40% ở backend và 11% ở kiểm thử. B/C giảm còn ${vn(sb.company, 2)} và ${vn(st.company, 2)}.`, { headColor: C.accent2 });
+  const rb = B.scenarios["Base"].max_ramp, rt = TS.scenarios["Base"].max_ramp;
+  card(s, 6.3, 1.25, 3.2, 1.15, "k1", "Đối tác chia sẻ chi phí",
+    `Đối tác chi trả ½ phụ cấp: B/C của chủ đầu tư tăng lên ${vn(pb.company, 2)} và ${vn(pt.company, 2)}; tính trên toàn chương trình vẫn là ${vn(pb.programme, 2)} và ${vn(pt.programme, 2)}.`, { size: 9.5, top: 0.42, headSize: 11 });
+  card(s, 6.3, 2.48, 3.2, 1.2, "k3", "Hội nhập tối đa bao lâu để hòa vốn",
+    `Phương án cơ sở: ${vn(rb, 1)} và ${vn(rt, 1)} tháng, khó đạt được. Khi đối tác chi trả ½ phụ cấp: ${vn(pb.max_ramp, 1)} và ${vn(pt.max_ramp, 1)} tháng, cao hơn mức ước tính ${vn(B.inputs.ramp_pilot, 0)} và ${vn(TS.inputs.ramp_pilot, 1)} tháng.`, { size: 9.5, top: 0.42, headSize: 11 });
+  card(s, 6.3, 3.76, 3.2, 1.1, "k2", "Backend chịu ảnh hưởng lớn hơn",
+    `Giai đoạn 2022–2025, tỷ trọng tin nhận người mới giảm 40% ở backend và 11% ở kiểm thử. B/C giảm còn ${vn(sb.company, 2)} và ${vn(st.company, 2)}.`, { size: 9.5, top: 0.42, headSize: 11, headColor: C.accent2 });
   source(s, "Mỗi kịch bản chỉ thay đổi một yếu tố so với phương án cơ sở. Mức giảm cơ hội cho người mới được đo trong một nguồn cố định, chưa đủ cơ sở để quy cho AI do giai đoạn này trùng với đợt suy giảm ngành CNTT năm 2023.");
   s.addNotes("B/C của hai chương trình gần bằng nhau nên chưa thể kết luận chương trình nào hiệu quả hơn. Kiểm thử được ưu tiên vì rủi ro thấp hơn: thiệt hại nhỏ hơn nếu không đạt và ít chịu ảnh hưởng khi cơ hội cho người mới giảm.");
 }

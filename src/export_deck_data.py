@@ -61,7 +61,7 @@ for name, t in TRACKS.items():
     out["tracks"][name] = {
         "base": model(base(t)),
         "inputs": base(t),
-        "scenarios": {s: {"company": model(scenario(t, s))["bcr"], "programme": model(scenario(t, s))["bcr_program"]} for s in SCENARIOS},
+        "scenarios": {s: {"company": model(scenario(t, s))["bcr"], "programme": model(scenario(t, s))["bcr_program"], "max_ramp": scenario(t, s)["ramp_external"] - model(scenario(t, s))["needed_ramp_saving"]} for s in SCENARIOS},
         "tornado": [{"input": k, "low": lo, "high": hi, "bcr_low": a, "bcr_high": b} for k, lo, hi, a, b in tornado(t)],
     }
 # ranks under each weight set
