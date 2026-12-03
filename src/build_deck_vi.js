@@ -10,8 +10,8 @@ const OUT = path.join(ROOT, "deck", "VN_Tech_Workforce_Screening_Deck_VI.pptx");
 
 const THEME = {
   name: "Workforce Screening",
-  headFontFace: "Cambria",
-  bodyFontFace: "Calibri",
+  headFontFace: "Arial",
+  bodyFontFace: "Arial",
   colors: {
     dk1: "262626", lt1: "FFFFFF", dk2: "1F3864", lt2: "EEF2F8",
     accent1: "2F5597", accent2: "C55A11", accent3: "7F7F7F", accent4: "8FAADC",
@@ -31,8 +31,8 @@ pres.defineSlideMaster({
   title: "COVER",
   background: { color: HEX.navy },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.3, w: 8.4, h: 1.8, fontFace: "Cambria", fontSize: 28, bold: true, color: C.background1, valign: "middle", align: "center" }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.5, w: 8.4, h: 0.6, fontFace: "Calibri", fontSize: 16, color: C.accent5, valign: "top", align: "center" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.3, w: 8.4, h: 1.8, fontFace: "Arial", fontSize: 28, bold: true, color: C.background1, valign: "middle", align: "center" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.5, w: 8.4, h: 0.6, fontFace: "Arial", fontSize: 16, color: C.accent5, valign: "top", align: "center" }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
@@ -40,13 +40,13 @@ pres.defineSlideMaster({
   background: { color: "FFFFFF" },
   margin: [0.5, 0.5, 0.45, 0.5],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.9, fontFace: "Cambria", fontSize: 21, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.9, fontFace: "Arial", fontSize: 21, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
-  slideNumber: { x: 9.0, y: 5.25, w: 0.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, align: "right" },
+  slideNumber: { x: 9.0, y: 5.25, w: 0.5, h: 0.25, fontFace: "Arial", fontSize: 9, color: C.accent3, align: "right" },
 });
 
 const head = (slide, title) => slide.addText(title, { placeholder: "title" });
-const T = (slide, text, opts) => slide.addText(text, { isTextBox: true, fontFace: "Calibri", color: C.text1, margin: 0, ...opts });
+const T = (slide, text, opts) => slide.addText(text, { isTextBox: true, fontFace: "Arial", color: C.text1, margin: 0, ...opts });
 const source = (slide, text) => T(slide, text, { x: 0.5, y: 4.9, w: 9.0, h: 0.3, fontSize: 9, color: C.accent3, valign: "bottom", objectName: "source" });
 const vn = (x, d = 0) => Number(x).toFixed(d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, (m, o, s) => (s.indexOf(",") >= 0 && o > s.indexOf(",") ? "" : "."));
 const n0 = (x) => Math.round(x).toLocaleString("de-DE");
@@ -67,7 +67,7 @@ const Q = D.quality;
 
 function card(slide, x, y, w, h, name, head, body, opts = {}) {
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: opts.fill || HEX.tint }, line: { color: opts.fill || HEX.tint }, objectName: name + "-bg" });
-  T(slide, head, { x: x + 0.18, y: y + 0.14, w: w - 0.36, h: 0.5, fontSize: 13.5, bold: true, color: opts.headColor || C.text2, fontFace: "Cambria", valign: "top", objectName: name + "-head" });
+  T(slide, head, { x: x + 0.18, y: y + 0.14, w: w - 0.36, h: 0.5, fontSize: 13.5, bold: true, color: opts.headColor || C.text2, fontFace: "Arial", valign: "top", objectName: name + "-head" });
   T(slide, body, { x: x + 0.18, y: y + 0.7, w: w - 0.36, h: h - 0.82, fontSize: 12, valign: "top", color: C.text1, objectName: name + "-body", paraSpaceAfter: 3 });
 }
 const chartBase = (extra) => ({
@@ -95,7 +95,7 @@ pres.addSection({ title: "Mở đầu" });
     "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.");
   card(s, 6.6, 1.2, 2.9, 2.15, "c3", "Phạm vi và giả định",
     `Dữ liệu: ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam giai đoạn 2022–2026. Chi phí, tỷ lệ được tuyển và thời gian hội nhập là giả định minh họa. Hiệu quả tính theo quan điểm chủ đầu tư, lãi suất chiết khấu 10%/năm.`);
-  T(s, "Nội dung trình bày", { x: 0.5, y: 3.55, w: 9.0, h: 0.3, fontSize: 12, bold: true, fontFace: "Cambria", color: C.text2, objectName: "toc-head" });
+  T(s, "Nội dung trình bày", { x: 0.5, y: 3.55, w: 9.0, h: 0.3, fontSize: 12, bold: true, fontFace: "Arial", color: C.text2, objectName: "toc-head" });
   const toc = ["2. Dữ liệu và phương pháp", "3. Xếp hạng nhóm nghề", "4. Lựa chọn phương án đào tạo", "5. Chi phí và lợi ích", "6. Phân tích độ nhạy và rủi ro", "7. Kết luận", "8. Kiến nghị"];
   T(s, toc.slice(0, 4).map((t, i) => ({ text: t, options: { breakLine: i < 3 } })), { x: 0.5, y: 3.9, w: 4.4, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-a" });
   T(s, toc.slice(4).map((t, i) => ({ text: t, options: { breakLine: i < 2 } })), { x: 5.0, y: 3.9, w: 4.5, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-b" });
@@ -114,7 +114,7 @@ pres.addSection({ title: "Phân tích thị trường" });
     [n0(D.n_tech_main), "tin ngành công nghệ 2025–2026 dùng để chấm điểm, chia thành 18 nhóm nghề"],
   ];
   steps.forEach(([big, lab], i) => {
-    T(s, big, { x: 0.5, y: 1.3 + i * 0.78, w: 1.55, h: 0.5, fontSize: 22, bold: true, fontFace: "Cambria", color: i === 3 ? C.accent2 : C.accent1, objectName: `step${i}-num` });
+    T(s, big, { x: 0.5, y: 1.3 + i * 0.78, w: 1.55, h: 0.5, fontSize: 22, bold: true, fontFace: "Arial", color: i === 3 ? C.accent2 : C.accent1, objectName: `step${i}-num` });
     T(s, lab, { x: 2.1, y: 1.3 + i * 0.78, w: 2.4, h: 0.62, fontSize: 11.5, valign: "middle", objectName: `step${i}-lab` });
   });
   const h = D.helpdesk_single_label;
@@ -146,7 +146,7 @@ pres.addSection({ title: "Phân tích thị trường" });
     T(s, VI[f.name], { x: 6.25, y: 1.85 + i * 0.42, w: 2.35, h: 0.38, fontSize: 11, valign: "middle", objectName: `boot-${i}-name` });
     T(s, pct(f.p_top5), { x: 8.6, y: 1.85 + i * 0.42, w: 0.9, h: 0.38, fontSize: 13, bold: true, align: "right", valign: "middle", color: f.p_top5 >= 0.7 ? C.accent1 : C.accent3, objectName: `boot-${i}-p` });
   });
-  T(s, "Xét riêng năm 2025 hoặc riêng nguồn A, Kiểm thử đứng hạng 1–3. Backend không thấp hơn hạng 4 trong mọi phép kiểm tra.", { x: 6.25, y: 4.42, w: 3.25, h: 0.5, fontSize: 9.5, italic: true, color: C.accent3, objectName: "boot-note" });
+  T(s, "Xét riêng năm 2025 hoặc riêng nguồn A, Kiểm thử đứng hạng 1–3.", { x: 6.25, y: 4.35, w: 3.25, h: 0.4, fontSize: 9, italic: true, color: C.accent3, objectName: "boot-note" });
   source(s, "5 tiêu chí, thang 0–100: nhu cầu (log số tin) 25%, cơ hội cho người mới 25%, lương 2–4 năm kinh nghiệm 20%, kỹ năng dùng chung 15%, khả năng xây dựng chương trình 15%. Thứ hạng được kiểm tra lại với 5 bộ trọng số, theo từng nguồn và từng năm.");
   s.addNotes("Tiêu chí 'khả năng xây dựng chương trình' được chấm theo 3 câu hỏi có/không. Khi bỏ tiêu chí này, các nhóm dẫn đầu vẫn giữ nguyên thứ hạng.");
 }
@@ -166,7 +166,7 @@ pres.addSection({ title: "Phân tích thị trường" });
     r("Phân tích nghiệp vụ (BA)", `${n0(fb.postings)} tin, nhiều thứ hai. Tỷ trọng tăng trong giai đoạn 2022–2025`, "Không mở riêng", `Khó đào tạo ngắn hạn (${vn(fb.build, 1)}/5) do cần hiểu quy trình phát triển phần mềm và quản lý. Đào tạo qua lộ trình từ kiểm thử`),
     r("Data science & nghiên cứu ML", `${n0(fd.postings)} tin. Lương 2–4 năm kinh nghiệm ${vn(fd.pay_mid)} triệu, cao nhất`, "Chưa chọn", "Cần nền tảng toán và nghiên cứu nhiều năm, phù hợp với đào tạo đại học hơn khóa ngắn hạn của doanh nghiệp"),
     r("Helpdesk & hỗ trợ IT", `${n0(fh.postings)} tin, nhiều cơ hội cho người mới`, "Loại", "Không thuộc lĩnh vực kinh doanh cốt lõi của chủ đầu tư"),
-  ], { x: 0.5, y: 1.3, w: 9.0, colW: [1.85, 2.75, 1.05, 3.35], rowH: [0.32, 0.62, 0.62, 0.55, 0.55, 0.45], border: { type: "solid", pt: 0.5, color: "D9D9D9" }, fontFace: "Calibri", valign: "middle", objectName: "gate-table" });
+  ], { x: 0.5, y: 1.3, w: 9.0, colW: [1.85, 2.75, 1.05, 3.35], rowH: [0.32, 0.62, 0.62, 0.55, 0.55, 0.45], border: { type: "solid", pt: 0.5, color: "D9D9D9" }, fontFace: "Arial", valign: "middle", objectName: "gate-table" });
   source(s, "Tỷ lệ kỹ năng: phần trăm số tin trong nhóm nghề có nhắc đến kỹ năng đó trong mô tả và yêu cầu công việc, giai đoạn 2025–2026.");
   s.addNotes("Xếp hạng thị trường là điều kiện cần. Điều kiện đủ là đào tạo được trong khoảng 3 tháng và phù hợp với lĩnh vực kinh doanh cốt lõi của chủ đầu tư.");
 }
@@ -221,7 +221,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   card(s, 6.3, 1.3, 3.2, 1.75, "k1", "Đối tác chia sẻ chi phí",
     `Khi đối tác chi trả nửa phụ cấp, B/C của chủ đầu tư tăng lên ${vn(pb.company, 2)} và ${vn(pt.company, 2)}. Tính trên toàn bộ chi phí chương trình, B/C vẫn là ${vn(pb.programme, 2)} và ${vn(pt.programme, 2)}.`);
   card(s, 6.3, 3.15, 3.2, 1.7, "k2", "Backend chịu ảnh hưởng lớn hơn",
-    `Giai đoạn 2022–2025, tỷ trọng tin nhận người mới giảm 40% ở backend (80 xuống 35 tin) và 11% ở kiểm thử (20 xuống 15 tin). B/C giảm còn ${vn(sb.company, 2)} và ${vn(st.company, 2)}.`, { headColor: C.accent2 });
+    `Giai đoạn 2022–2025, tỷ trọng tin nhận người mới giảm 40% ở backend và 11% ở kiểm thử. B/C giảm còn ${vn(sb.company, 2)} và ${vn(st.company, 2)}.`, { headColor: C.accent2 });
   source(s, "Mỗi kịch bản chỉ thay đổi một yếu tố so với phương án cơ sở. Mức giảm cơ hội cho người mới được đo trong một nguồn cố định, chưa đủ cơ sở để quy cho AI do giai đoạn này trùng với đợt suy giảm ngành CNTT năm 2023.");
   s.addNotes("B/C của hai chương trình gần bằng nhau nên chưa thể kết luận chương trình nào hiệu quả hơn. Kiểm thử được ưu tiên vì rủi ro thấp hơn: thiệt hại nhỏ hơn nếu không đạt và ít chịu ảnh hưởng khi cơ hội cho người mới giảm.");
 }
@@ -233,7 +233,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   head(s, "7. Kết luận");
   const be = fam("Backend & full-stack development"), te = fam("Software testing");
   const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
-  const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 26, bold: true, fontFace: "Cambria", color: col, objectName: "big-" + x });
+  const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: col, objectName: "big-" + x });
   card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
     `Backend & full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
   card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
