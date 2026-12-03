@@ -90,33 +90,37 @@ pres.addSection({ title: "Mở đầu" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
   head(s, "1. Mở đầu");
-  card(s, 0.5, 1.2, 3.3, 1.8, "c1", "Bối cảnh",
-    "Chủ đầu tư (tập đoàn công nghệ giả định) xem xét mở chương trình đào tạo ngắn hạn, sau đó tuyển học viên đạt yêu cầu vào vị trí đang cần.");
-  card(s, 0.5, 3.15, 3.3, 1.9, "c2", "Mục tiêu",
-    "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng thị trường. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.");
-  T(s, "Phạm vi và giả định", { x: 4.0, y: 1.2, w: 5.5, h: 0.3, fontSize: 13, bold: true, color: C.text2, objectName: "scope-head" });
+  card(s, 0.5, 1.2, 3.3, 2.15, "c1", "Bối cảnh",
+    "Chủ đầu tư (tập đoàn công nghệ giả định) đang tuyển nhân sự mới từ bên ngoài, chưa có chương trình đào tạo riêng. Dự án xem xét mở khóa đào tạo ngắn hạn, sau đó tuyển học viên đạt yêu cầu.", { top: 0.55 });
+  card(s, 0.5, 3.5, 3.3, 1.6, "c2", "Mục tiêu",
+    "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng thị trường. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.", { top: 0.55 });
+  T(s, "Phạm vi và giả định", { x: 4.0, y: 1.1, w: 5.5, h: 0.3, fontSize: 13, bold: true, color: C.text2, objectName: "scope-head" });
   const bi = B.inputs, ti = TS.inputs, tr = (v) => vn(v, Number.isInteger(v) ? 0 : 1);
   const th = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy } } });
   const lab = (t) => ({ text: t, options: { bold: true, color: HEX.navy } });
   const both = (t) => ({ text: t, options: { colspan: 2, align: "center" } });
+  const GA = { color: HEX.orange, bold: true };
+  const mix = (a, b, span) => ({ text: [{ text: a }, { text: b, options: GA }], options: span ? { colspan: 2, align: "center" } : {} });
+  const ga = (t) => ({ text: t, options: GA });
   const rows = [
     [th("Thông số"), th("Backend + AI"), th("Kiểm thử + BA")],
     [lab("Quy mô mỗi khóa"), both(`${bi.participants} học viên, ${bi.months} tháng`)],
     [lab("Phụ cấp học viên"), both(`${tr(bi.allowance)} triệu đồng/tháng`)],
-    [lab("Thiết kế chương trình (dùng cho 3 khóa)"), `${tr(bi.curriculum)} triệu đồng`, `${tr(ti.curriculum)} triệu đồng`],
+    [lab("Thiết kế chương trình (3 khóa)"), `${tr(bi.curriculum)} triệu đồng`, `${tr(ti.curriculum)} triệu đồng`],
     [lab("Mentor"), `1 người/${bi.mentor_ratio} học viên, ${pct(bi.mentor_time)} thời gian, lương ${tr(bi.mentor_gross)} triệu`, `1 người/${ti.mentor_ratio} học viên, ${pct(ti.mentor_time)} thời gian, lương ${tr(ti.mentor_gross)} triệu`],
     [lab("Điều phối"), both(`${tr(bi.pm_fte)} người, lương ${tr(bi.pm_gross)} triệu đồng/tháng`)],
     [lab("Công cụ, hạ tầng"), `${tr(bi.tools)} triệu/học viên/tháng`, `${tr(ti.tools)} triệu/học viên/tháng`],
     [lab("Bảo hiểm doanh nghiệp đóng"), both(`${vn(bi.on_cost * 100, 1)}% tiền lương`)],
-    [lab("Tỷ lệ hoàn thành / đạt / nhận việc"), `${pct(bi.completion)} / ${pct(bi.pass_rate)} / ${pct(bi.accept_rate)}`, `${pct(ti.completion)} / ${pct(ti.pass_rate)} / ${pct(ti.accept_rate)}`],
+    [lab("Tỷ lệ hoàn thành / đạt / nhận việc"), ga(`${pct(bi.completion)} / ${pct(bi.pass_rate)} / ${pct(bi.accept_rate)}`), ga(`${pct(ti.completion)} / ${pct(ti.pass_rate)} / ${pct(ti.accept_rate)}`)],
     [lab("Lương nhân sự mới (từ dữ liệu)"), `${tr(bi.entry_salary)} triệu đồng/tháng`, `${tr(ti.entry_salary)} triệu đồng/tháng`],
     [lab("Chi phí tuyển ngoài"), both(`${tr(bi.cph_months)} tháng lương`)],
-    [lab("Hội nhập: tuyển ngoài / học viên"), `${tr(bi.ramp_external)} / ${tr(bi.ramp_pilot)} tháng`, `${tr(ti.ramp_external)} / ${tr(ti.ramp_pilot)} tháng`],
-    [lab("Nghỉ việc năm đầu: tuyển ngoài / học viên"), both(`${pct(bi.attrition_external)} / ${pct(bi.attrition_pilot)}`)],
+    [lab("Hội nhập: tuyển ngoài / học viên"), mix(`${tr(bi.ramp_external)} / `, `${tr(bi.ramp_pilot)} tháng`), mix(`${tr(ti.ramp_external)} / `, `${tr(ti.ramp_pilot)} tháng`)],
+    [lab("Nghỉ việc năm đầu: tuyển ngoài / học viên"), mix(`${pct(bi.attrition_external)} / `, `${pct(bi.attrition_pilot)}`), mix(`${pct(ti.attrition_external)} / `, `${pct(ti.attrition_pilot)}`)],
     [lab("Lãi suất chiết khấu"), both(`${pct(bi.discount_rate)}/năm, tính theo quan điểm chủ đầu tư`)],
   ];
-  s.addTable(rows, { x: 4.0, y: 1.52, w: 5.5, colW: [2.0, 1.75, 1.75], fontFace: "Arial", fontSize: 8.5, valign: "middle", margin: 0.04,
-    border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.235, objectName: "scope-table" });
+  s.addTable(rows, { x: 4.0, y: 1.42, w: 5.5, colW: [2.15, 1.675, 1.675], fontFace: "Arial", fontSize: 8, valign: "middle", margin: 0.04,
+    border: { type: "solid", pt: 0.5, color: "D9D9D9" }, rowH: 0.21, objectName: "scope-table" });
+  T(s, [{ text: "Số màu cam: ước tính cho học viên. ", options: { bold: true, color: HEX.orange } }, { text: "Chương trình chưa triển khai nên chưa có số liệu thực tế; các số này được đo lại trong khóa thí điểm." }], { x: 4.0, y: 4.8, w: 5.5, h: 0.36, fontSize: 8.5, valign: "top", objectName: "scope-note" });
   s.addNotes("Hai câu hỏi chính: nhóm kỹ năng nào nên được chọn để đào tạo, và mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
@@ -196,7 +200,7 @@ pres.addSection({ title: "Phân tích thị trường" });
   ], "c");
   col(5.2, "Phân tích", [
     ["Chấm điểm nhóm nghề:", "5 tiêu chí có trọng số, thang 0–100"],
-    ["Kiểm tra độ ổn định của thứ hạng:", "thay bộ trọng số, tách theo nguồn, theo năm, kiểm định bootstrap theo công ty"],
+    ["Kiểm tra độ ổn định của thứ hạng:", "thay bộ trọng số, tách theo nguồn, theo năm, tái chọn mẫu bootstrap theo công ty"],
     ["Lựa chọn phương án đào tạo:", "theo khả năng đào tạo ngắn hạn và mức phù hợp với chủ đầu tư"],
     ["Lập mô hình chi phí – lợi ích:", "tính tỷ số B/C theo quan điểm chủ đầu tư"],
     ["Phân tích độ nhạy và rủi ro:", "thay đổi lần lượt từng yếu tố đầu vào"],
@@ -241,7 +245,7 @@ pres.addSection({ title: "Phân tích thị trường" });
     x: 0.4, y: 1.25, w: 5.6, h: 3.6, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd",
     valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, catAxisLabelFontSize: 10, barGapWidthPct: 45, objectName: "rank-chart",
   }));
-  T(s, "Tỷ lệ nằm trong top 5, kiểm định bootstrap theo công ty (300 lần)", { x: 6.25, y: 1.3, w: 3.25, h: 0.5, fontSize: 11.5, bold: true, color: C.text2, objectName: "boot-head" });
+  T(s, "Tỷ lệ nằm trong top 5 qua 300 lần tái chọn mẫu bootstrap theo công ty", { x: 6.25, y: 1.3, w: 3.25, h: 0.5, fontSize: 11.5, bold: true, color: C.text2, objectName: "boot-head" });
   D.families.slice(0, 6).forEach((f, i) => {
     T(s, VI[f.name], { x: 6.25, y: 1.85 + i * 0.42, w: 2.35, h: 0.38, fontSize: 11, valign: "middle", objectName: `boot-${i}-name` });
     T(s, pct(f.p_top5), { x: 8.6, y: 1.85 + i * 0.42, w: 0.9, h: 0.38, fontSize: 13, bold: true, align: "right", valign: "middle", color: f.p_top5 >= 0.7 ? C.accent1 : C.accent3, objectName: `boot-${i}-p` });
@@ -335,7 +339,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
   const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: col, objectName: "big-" + x });
   card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
-    `Backend & Full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
+    `Backend & Full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần tái chọn mẫu bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
   card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
     `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên, không phải nhu cầu thị trường.`, { headColor: C.accent2 });
   card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Mức độ rủi ro",
