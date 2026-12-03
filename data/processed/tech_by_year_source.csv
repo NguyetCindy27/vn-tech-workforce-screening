@@ -1,0 +1,23 @@
+year,source_style,all_postings,tech_postings
+2022,Source B (slash),22895,41
+2022,Source C (dash),45087,205
+2022,Source D (single label),25854,1352
+2022,"Source E (single label, 2026 style)",457,0
+2023,Source B (slash),35333,130
+2023,Source C (dash),35575,446
+2023,Source D (single label),38275,1146
+2023,"Source E (single label, 2026 style)",9,0
+2024,Source B (slash),53917,276
+2024,Source C (dash),31035,359
+2024,Source D (single label),46452,1024
+2024,"Source E (single label, 2026 style)",11,1
+2025,Source A (multi-tag),2910,1994
+2025,Source B (slash),55512,296
+2025,Source C (dash),29265,372
+2025,Source D (single label),51373,932
+2025,"Source E (single label, 2026 style)",161,24
+2026,Source A (multi-tag),4731,63
+2026,Source B (slash),12332,98
+2026,Source C (dash),11893,139
+2026,Source D (single label),6416,171
+2026,"Source E (single label, 2026 style)",9804,2024

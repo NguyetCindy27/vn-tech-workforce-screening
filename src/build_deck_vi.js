@@ -1,3 +1,4 @@
+// Vietnamese deck. Every number comes from results/deck_data.json (built by export_deck_data.py).
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -5,11 +6,10 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 
 const ROOT = path.resolve(__dirname, "..");
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "results", "deck_data.json"), "utf8"));
-const OUT = path.join(ROOT, "deck", "Tech_Investment_Screening_Deck_VI.pptx");
-const M = D.metrics;
+const OUT = path.join(ROOT, "deck", "VN_Tech_Workforce_Screening_Deck_VI.pptx");
 
 const THEME = {
-  name: "Investment Screening",
+  name: "Workforce Screening",
   headFontFace: "Cambria",
   bodyFontFace: "Calibri",
   colors: {
@@ -18,12 +18,12 @@ const THEME = {
     accent5: "D9E1F2", accent6: "548235", hlink: "2F5597", folHlink: "1F3864",
   },
 };
-const HEX = { navy: "1F3864", blue: "2F5597", orange: "C55A11", grey: "7F7F7F", tint: "EEF2F8", line: "D9D9D9", ink: "262626", green: "548235" };
+const HEX = { navy: "1F3864", blue: "2F5597", orange: "C55A11", grey: "7F7F7F", tint: "EEF2F8", light: "BFCBE0", ink: "262626", green: "548235" };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_16x9";
 pres.author = "Tran Anh Nguyet";
-pres.title = "Sàng lọc đầu tư EdTech và nhân lực công nghệ";
+pres.title = "Sàng lọc nhân lực công nghệ Việt Nam";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
@@ -31,8 +31,8 @@ pres.defineSlideMaster({
   title: "COVER",
   background: { color: HEX.navy },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.35, w: 8.8, h: 1.5, fontFace: "Cambria", fontSize: 34, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.0, w: 8.8, h: 1.3, fontFace: "Calibri", fontSize: 16, color: C.accent5, valign: "top" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.0, w: 8.8, h: 1.9, fontFace: "Cambria", fontSize: 30, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.05, w: 8.8, h: 1.0, fontFace: "Calibri", fontSize: 16, color: C.accent5, valign: "top" }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
@@ -40,238 +40,221 @@ pres.defineSlideMaster({
   background: { color: "FFFFFF" },
   margin: [0.5, 0.5, 0.45, 0.5],
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.28, w: 9.0, h: 0.85, fontFace: "Cambria", fontSize: 24, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
-    { text: { text: "Sàng lọc đầu tư EdTech và nhân lực công nghệ  ·  bài phân tích minh họa của sinh viên", options: { x: 0.5, y: 5.25, w: 7.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, margin: 0 } } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.9, fontFace: "Cambria", fontSize: 21, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
+    { text: { text: "Sàng lọc nhân lực công nghệ Việt Nam  ·  tập đoàn giả định, tham số doanh nghiệp mang tính minh họa", options: { x: 0.5, y: 5.25, w: 7.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, margin: 0 } } },
   ],
   slideNumber: { x: 9.0, y: 5.25, w: 0.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, align: "right" },
 });
 
 const T = (slide, text, opts) => slide.addText(text, { isTextBox: true, fontFace: "Calibri", color: C.text1, margin: 0, ...opts });
-const source = (slide, text) => T(slide, text, { x: 0.5, y: 4.88, w: 9.0, h: 0.32, fontSize: 9, color: C.accent3, valign: "bottom", objectName: "source" });
-const vn = (x) => String(x).replace(".", ",");
-const fmtM = (v) => (v < 0 ? "(" : "") + vn(Math.abs(v / 1000).toFixed(1)) + (v < 0 ? ")" : "") + " tỷ";
+const source = (slide, text) => T(slide, text, { x: 0.5, y: 4.9, w: 9.0, h: 0.3, fontSize: 9, color: C.accent3, valign: "bottom", objectName: "source" });
+const vn = (x, d = 0) => Number(x).toFixed(d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, (m, o, s) => (s.indexOf(",") >= 0 && o > s.indexOf(",") ? "" : "."));
+const n0 = (x) => Math.round(x).toLocaleString("de-DE");
 const pct = (v) => Math.round(v * 100) + "%";
-const payback = (v) => (typeof v === "string" ? v.replace("yrs", "năm") : v === 0 ? "< 1 năm" : vn(v.toFixed(1)) + " năm");
-const S = (model, scen) => D.summary.find((r) => r.model.startsWith(model) && r.scenario === scen);
-const MODEL = { A: "B2B Corporate Upskilling", B: "B2C Career Bootcamp", C: "B2B2C Assessment & Micro-learning SaaS" };
-const SHORT = { A: "A · Đào tạo doanh nghiệp", B: "B · Bootcamp B2C", C: "C · SaaS đánh giá" };
-const SCEN_VI = { Conservative: "Thận trọng", Base: "Cơ sở", Optimistic: "Lạc quan" };
+const fam = (name) => D.families.find((f) => f.name === name);
+const VI = {
+  "Backend & full-stack development": "Backend & full-stack", "Frontend web development": "Frontend", "Mobile development": "Mobile",
+  "AI application engineering": "Kỹ sư ứng dụng AI", "Software testing": "Kiểm thử phần mềm", "Data analysis & BI": "Phân tích dữ liệu & BI",
+  "Data science & ML research": "Data science & nghiên cứu ML", "Data engineering & databases": "Kỹ sư dữ liệu & CSDL",
+  "Business analysis": "Phân tích nghiệp vụ (BA)", "Game development": "Phát triển game", "Software implementation & ERP": "Triển khai phần mềm & ERP",
+  "DevOps & cloud": "DevOps & cloud", "IT bridge (BrSE / Comtor)": "Cầu nối IT (BrSE/Comtor)", "System & network administration": "Quản trị hệ thống & mạng",
+  "Helpdesk & IT support": "Helpdesk & hỗ trợ IT", "Project & product management": "Quản lý dự án & sản phẩm", "Cybersecurity": "An ninh mạng", "Embedded & IoT": "Nhúng & IoT",
+};
+const TRK = Object.keys(D.tracks);
+const B = D.tracks[TRK[0]], TS = D.tracks[TRK[1]];
+const bb = B.base, tb = TS.base;
+const Q = D.quality;
 
 function card(slide, x, y, w, h, name, head, body, opts = {}) {
   slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: opts.fill || HEX.tint }, line: { color: opts.fill || HEX.tint }, objectName: name + "-bg" });
-  T(slide, head, { x: x + 0.2, y: y + 0.15, w: w - 0.4, h: 0.4, fontSize: 15, bold: true, color: opts.headColor || C.text2, fontFace: "Cambria", objectName: name + "-head" });
-  T(slide, body, { x: x + 0.2, y: y + 0.6, w: w - 0.4, h: h - 0.75, fontSize: 14, valign: "top", color: opts.bodyColor || C.text1, objectName: name + "-body", paraSpaceAfter: 4 });
+  T(slide, head, { x: x + 0.18, y: y + 0.14, w: w - 0.36, h: 0.5, fontSize: 13.5, bold: true, color: opts.headColor || C.text2, fontFace: "Cambria", valign: "top", objectName: name + "-head" });
+  T(slide, body, { x: x + 0.18, y: y + 0.7, w: w - 0.36, h: h - 0.82, fontSize: 12, valign: "top", color: C.text1, objectName: name + "-body", paraSpaceAfter: 3 });
+}
+const chartBase = (extra) => ({
+  catAxisLabelColor: "595959", valAxisLabelColor: "595959", catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt",
+  dataLabelFontFace: "+mn-lt", legendFontFace: "+mn-lt", titleFontFace: "+mn-lt", catAxisLabelFontSize: 10, valAxisLabelFontSize: 9,
+  valGridLine: { color: "E5E5E5", size: 0.5 }, catGridLine: { style: "none" }, dataLabelFontSize: 9, ...extra,
+});
+
+// 1. Cover -------------------------------------------------------------------------------------------
+pres.addSection({ title: "Mở đầu" });
+{
+  const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Mở đầu" });
+  s.addText("Nên đào tạo nhóm kỹ năng công nghệ nào, và chương trình phải đạt ngưỡng nào mới đáng đầu tư?", { placeholder: "title" });
+  s.addText(`Sàng lọc ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam (2022–2026) cho chương trình phát triển nhân lực của một tập đoàn công nghệ giả định`, { placeholder: "body" });
+  T(s, "Trần Ánh Nguyệt  ·  Tháng 12/2026\nSố liệu thị trường có nguồn; mọi tham số riêng của doanh nghiệp là giả định minh họa, cần kiểm chứng", { x: 0.6, y: 4.45, w: 8.8, h: 0.7, fontSize: 12, color: C.accent4, objectName: "byline" });
+  s.addNotes("Câu hỏi gồm hai phần: thị trường cho biết nên chọn nhóm kỹ năng nào; mô hình ngưỡng cho biết mỗi người tuyển được phải tạo ra bao nhiêu giá trị thì chương trình mới hòa vốn.");
 }
 
-function stat(slide, x, y, w, name, big, label, color) {
-  T(slide, big, { x, y, w, h: 0.62, fontSize: 30, bold: true, fontFace: "Cambria", color: color || C.accent1, objectName: name + "-num" });
-  T(slide, label, { x, y: y + 0.64, w, h: 0.62, fontSize: 12, color: C.text1, valign: "top", objectName: name + "-label" });
+// 2. Summary -------------------------------------------------------------------------------------------
+pres.addSection({ title: "Tóm tắt" });
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Tóm tắt" });
+  s.addText("Thị trường đủ rõ để chọn nhóm kỹ năng; chưa đủ để duyệt đầu tư theo thiết kế hiện tại", { placeholder: "title" });
+  const be = fam("Backend & full-stack development"), te = fam("Software testing");
+  const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 26, bold: true, fontFace: "Cambria", color: col, objectName: "big-" + x });
+  card(s, 0.5, 1.3, 2.9, 3.0, "c1", "1. Chọn: Backend + AI và Kiểm thử + BA",
+    `Backend & full-stack đứng đầu ${pct(be.p_top3)} số lần lấy mẫu lại (top 3). Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần và có ${pct(te.entry)} tin nhận người ≤ 1 năm kinh nghiệm.`);
+  card(s, 3.55, 1.3, 2.9, 3.0, "c2", "2. Thiết kế hiện tại chưa qua ngưỡng",
+    `Mỗi người tuyển được phải tạo ${vn(bb.hurdle_per_hire)} / ${vn(tb.hurdle_per_hire)} triệu đồng; ước tính chỉ tạo ${vn(bb.value_per_hire)} / ${vn(tb.value_per_hire)} triệu. BCR ${vn(bb.bcr, 2)} và ${vn(tb.bcr, 2)}. Nút thắt là chi phí, chủ yếu phụ cấp, không phải nhu cầu.`, { headColor: C.accent2 });
+  card(s, 6.6, 1.3, 2.9, 3.0, "c3", "3. Làm một khóa kiểm chứng, chưa mở rộng",
+    "Ưu tiên kiểm thử trước vì rủi ro thấp hơn, khi có đủ: vị trí tuyển đã duyệt, phụ cấp cùng chi trả, bài kiểm tra kỹ năng đầu và cuối khóa, nhóm đối chứng tuyển ngoài cùng kỳ.");
+  big(0.5, "Hạng 1 | 5", C.accent1); big(3.55, `BCR ${vn(bb.bcr, 2)} | ${vn(tb.bcr, 2)}`, C.accent2); big(6.6, "4 điều kiện", C.accent1);
+  source(s, `BCR = giá trị ước tính mỗi người / ngưỡng, góc nhìn tập đoàn, mỗi 100 học viên. Số trước: Backend + AI; số sau: Kiểm thử + BA.`);
+  s.addNotes("Ba thông điệp: chọn gì, vì sao chưa nên làm ngay, làm gì tiếp theo. Kết luận không phải 'không đầu tư' mà là 'kiểm chứng trước khi đầu tư'.");
 }
 
-const s1 = (() => {
-  pres.addSection({ title: "Introduction" });
-  const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Introduction" });
-  s.addText("Sàng lọc đầu tư EdTech và nhân lực công nghệ", { placeholder: "title" });
-  s.addText("Mô hình đào tạo nhân lực CNTT nào đáng nhận khoản đầu tư 5 tỷ đồng trong 3 năm? Việt Nam, 2025-2030", { placeholder: "body" });
-  T(s, "Trần Ánh Nguyệt  ·  Khoa học Máy tính, Trường Đại học CMC  ·  Tháng 12/2026\nBài sàng lọc của sinh viên: số liệu thị trường có nguồn; giả định mô hình kinh doanh mang tính minh họa", { x: 0.6, y: 4.45, w: 8.8, h: 0.7, fontSize: 12, color: C.accent4, objectName: "byline" });
-  s.addNotes("Mục đích: thực hành một bài sàng lọc đầu tư như thực tập sinh chuẩn bị cho quản lý. Đề xuất trước, bằng chứng sau.");
-})();
+// 3. Data --------------------------------------------------------------------------------------------
+pres.addSection({ title: "Thị trường" });
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Thị trường" });
+  s.addText("Dữ liệu gộp từ 5 trang tuyển dụng: phải làm sạch và tách nguồn trước khi tin con số", { placeholder: "title" });
+  const steps = [
+    [n0(Q.raw_rows), "tin tuyển dụng 2022–2026 (Tinix Vietnamese Job Descriptions)"],
+    [n0(Q.exact_duplicates_removed), "tin trùng y hệt đã loại"],
+    [n0(Q.reposts_flagged), "tin đăng lại (cùng công ty, chức danh, năm) đã gắn cờ"],
+    [n0(D.n_tech_main), "tin công nghệ 2025–2026 đưa vào chấm điểm, chia 18 nhóm nghề"],
+  ];
+  steps.forEach(([big, lab], i) => {
+    T(s, big, { x: 0.5, y: 1.3 + i * 0.78, w: 1.55, h: 0.5, fontSize: 22, bold: true, fontFace: "Cambria", color: i === 3 ? C.accent2 : C.accent1, objectName: `step${i}-num` });
+    T(s, lab, { x: 2.1, y: 1.3 + i * 0.78, w: 2.4, h: 0.62, fontSize: 11.5, valign: "middle", objectName: `step${i}-lab` });
+  });
+  const h = D.helpdesk_single_label;
+  s.addChart(pres.charts.LINE, [
+    { name: "Gộp cả trang mới 2026", labels: h.d_plus_e.map((r) => String(r.year)), values: h.d_plus_e.map((r) => r.share) },
+    { name: "Chỉ một nguồn ổn định", labels: h.source_d_only.map((r) => String(r.year)), values: h.source_d_only.map((r) => r.share) },
+  ], chartBase({
+    x: 4.8, y: 1.3, w: 4.7, h: 3.0, chartColors: [HEX.orange, HEX.blue], lineSize: 2, lineDataSymbolSize: 6,
+    showTitle: true, title: "Tỷ trọng Helpdesk trong tin công nghệ, nhóm nguồn nhãn đơn", titleFontSize: 11, titleColor: "262626",
+    showLegend: true, legendPos: "b", legendFontSize: 9, valAxisLabelFormatCode: "0%", valAxisMaxVal: 0.4, valAxisMinVal: 0,
+    showValue: false, objectName: "helpdesk-chart",
+  }));
+  T(s, "Năm 2026 một trang mới dùng nhãn gần giống trang cũ. Gộp chung thì Helpdesk như \"rơi\" từ 22% xuống 1%: đó là đổi nguồn, không phải thị trường đổi.", { x: 4.8, y: 4.32, w: 4.7, h: 0.55, fontSize: 10.5, italic: true, color: C.accent2, objectName: "helpdesk-note" });
+  source(s, "Kiểm tra thủ công 100 tin ngẫu nhiên: 96% đúng là tin công nghệ, 93% đúng nhóm nghề; các lỗi tìm được đã sửa trong quy tắc phân loại.");
+  s.addNotes("Đây là phần làm sạch dữ liệu: khử trùng hai bước, suy ra nguồn từ cách đặt nhãn ngành, kiểm tra thủ công. Ví dụ Helpdesk cho thấy vì sao phải tách nguồn trước khi so sánh theo năm.");
+}
 
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Introduction" });
-  s.addText("Đề xuất: bắt đầu với đào tạo doanh nghiệp, để nền tảng SaaS cho giai đoạn hai", { placeholder: "title" });
-  const a = S("B2B Corporate", "Base"), c = S("B2B2C", "Base");
-  const sc = D.score["Weighted score (out of 5)"];
-  card(s, 0.5, 1.35, 2.85, 2.05, "demand", "Cầu đến từ doanh nghiệp",
-    `Lương ngành công nghệ tăng gấp đôi từ ${M.tech_salary_entry} lên ${M.tech_salary_mid} triệu/tháng sau 2-4 năm, trong khi chỉ ${pct(M.tech_entry_level_share)} tin tuyển dụng công nghệ nhận người mới.`);
-  card(s, 3.575, 1.35, 2.85, 2.05, "cash", "Mô hình A tạo ra tiền mặt",
-    `Kịch bản cơ sở: hoàn vốn sau ${payback(a.payback)}, ROI tiền mặt ${pct(a.roi_cash)}. Mô hình C cần ${fmtM(c.peak_need)} vốn và chưa hoàn vốn sau 3 năm.`);
-  card(s, 6.65, 1.35, 2.85, 2.05, "score", "Điểm số sát nhau",
-    `Điểm có trọng số: C ${vn(sc[3].toFixed(1))}, A ${vn(sc[1].toFixed(1))}, B ${vn(sc[2].toFixed(1))} trên 5. C mạnh về biên lợi nhuận và khả năng mở rộng nhưng phụ thuộc vào giá trị thoái vốn.`);
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 3.65, w: 9.0, h: 1.15, rectRadius: 0.08, fill: { color: HEX.navy }, line: { color: HEX.navy }, objectName: "decision-bg" });
-  T(s, [
-    { text: "Đề xuất quyết định", options: { bold: true, fontFace: "Cambria", fontSize: 15, color: C.background1, breakLine: true } },
-    { text: "Giải ngân 1,5 tỷ đồng để thí điểm mô hình A trong 6 tháng với khách hàng doanh nghiệp. Nếu đạt KPI, xây dựng công cụ đánh giá kỹ năng của mô hình C trên tập học viên của A. Không đầu tư mô hình B.", options: { fontSize: 14, color: C.background1 } },
-  ], { x: 0.75, y: 3.75, w: 8.5, h: 0.95, valign: "top", objectName: "decision" });
-  s.addNotes("Ba phát hiện ủng hộ quyết định. Điểm số và kết quả dòng tiền lấy từ sheet Scorecard và Scenario_Summary của mô hình Excel.");
-})();
+// 4. Ranking -----------------------------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Thị trường" });
+  s.addText("Backend & full-stack đứng đầu ổn định; năm nhóm đầu đều là phát triển và kiểm thử phần mềm", { placeholder: "title" });
+  const top = D.families.slice(0, 10).slice().reverse();
+  s.addChart(pres.charts.BAR, [{ name: "Điểm tổng (trọng số cơ sở)", labels: top.map((f) => VI[f.name]), values: top.map((f) => f.total) }], chartBase({
+    x: 0.4, y: 1.25, w: 5.6, h: 3.6, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd",
+    valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, catAxisLabelFontSize: 10, barGapWidthPct: 45, objectName: "rank-chart",
+  }));
+  T(s, "Xác suất lọt top 5 khi lấy mẫu lại theo công ty (300 lần)", { x: 6.25, y: 1.3, w: 3.25, h: 0.5, fontSize: 11.5, bold: true, color: C.text2, objectName: "boot-head" });
+  D.families.slice(0, 6).forEach((f, i) => {
+    T(s, VI[f.name], { x: 6.25, y: 1.85 + i * 0.42, w: 2.35, h: 0.38, fontSize: 11, valign: "middle", objectName: `boot-${i}-name` });
+    T(s, pct(f.p_top5), { x: 8.6, y: 1.85 + i * 0.42, w: 0.9, h: 0.38, fontSize: 13, bold: true, align: "right", valign: "middle", color: f.p_top5 >= 0.7 ? C.accent1 : C.accent3, objectName: `boot-${i}-p` });
+  });
+  T(s, "Kiểm thử còn đứng hạng 1–3 khi xét riêng năm 2025 hoặc nguồn A; Backend luôn ở hạng ≤ 4 trong mọi phép kiểm tra.", { x: 6.25, y: 4.42, w: 3.25, h: 0.5, fontSize: 9.5, italic: true, color: C.accent3, objectName: "boot-note" });
+  source(s, "5 tiêu chí chuẩn hóa 0–100: nhu cầu (log số tin) 25%, mở cho người mới 25%, lương 2–4 năm 20%, kỹ năng dùng chung 15%, dễ xây chương trình 15%. Thứ hạng kiểm tra lại với 5 bộ trọng số, từng nguồn, từng năm.");
+  s.addNotes("Điểm 'dễ xây chương trình' là chấm theo 3 câu hỏi có/không rõ ràng; bỏ tiêu chí này (bộ 'No judgement') thì thứ hạng đầu vẫn giữ.");
+}
 
-(() => {
-  pres.addSection({ title: "Evidence" });
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
-  s.addText("Thiếu hụt nhân lực CNTT là có thật, nhưng quy mô thị trường EdTech còn nhiều bất định", { placeholder: "title" });
-  stat(s, 0.5, 1.4, 2.1, "workforce", "1,2 triệu", "nhân lực CNTT hiện nay; mục tiêu 3 triệu vào 2030");
-  stat(s, 2.75, 1.4, 2.1, "gap", "200 nghìn", "thiếu hụt năm 2025: cần 700 nghìn, đào tạo được 500 nghìn", C.accent2);
-  stat(s, 5.0, 1.4, 2.1, "edtech", "1,1 tỷ USD", "EdTech Việt Nam 2025; tăng ~12,3%/năm đến 2034 (IMARC)");
-  stat(s, 7.25, 1.4, 2.25, "corp", "0,75 tỷ USD", "đào tạo doanh nghiệp 2025; tăng ~8,5%/năm đến 2031 (Ken Research)");
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 3.0, w: 9.0, h: 1.65, rectRadius: 0.08, fill: { color: HEX.tint }, line: { color: HEX.tint }, objectName: "caveat-bg" });
-  T(s, [
-    { text: "Ý nghĩa với việc sàng lọc", options: { bold: true, color: C.text2, breakLine: true, fontFace: "Cambria", fontSize: 15 } },
-    { text: "GlobalData ước tính cùng thị trường EdTech ở mức 3,7 tỷ USD, gấp hơn 3 lần IMARC, do định nghĩa khác nhau. Chỉ quy mô thị trường thì chưa đủ để xếp hạng các mô hình, nên slide tiếp theo kiểm chứng nhu cầu bằng dữ liệu tin tuyển dụng.", options: { fontSize: 14 } },
-  ], { x: 0.75, y: 3.15, w: 8.5, h: 1.4, valign: "top", objectName: "caveat" });
-  source(s, "Nguồn: VnEconomy (7/5/2025, dẫn Bộ KH&CN); IMARC Group – Vietnam EdTech Market; Ken Research – Vietnam Corporate Training Market; GlobalData – Vietnam EdTech Market.");
-})();
+// 5. Gate --------------------------------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Thị trường" });
+  s.addText("Thị trường hấp dẫn chưa chắc hợp với một khóa đào tạo ngắn: chọn 2, gác lại 3", { placeholder: "title" });
+  const ai = D.overlap["AI application engineering"], be = D.overlap["Backend & full-stack development"], te = D.overlap["Software testing"], ba = D.overlap["Business analysis"];
+  const H = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, fontSize: 11 } });
+  const r = (a, b, c, d, hl) => [a, b, c, d].map((t, i) => ({ text: t, options: { fontSize: 10, bold: i === 0 || i === 2, color: i === 2 ? (hl ? HEX.green : HEX.orange) : HEX.ink, fill: { color: hl ? "F3F7EE" : "FFFFFF" } } }));
+  const fb = fam("Business analysis"), fd = fam("Data science & ML research"), fh = fam("Helpdesk & IT support");
+  s.addTable([
+    [H("Nhóm"), H("Tín hiệu từ dữ liệu"), H("Quyết định"), H("Lý do")],
+    r("Backend & full-stack + mô-đun AI", `Hạng 1. Tin kỹ sư ứng dụng AI cần Python ${pct(ai["Python"])}, ML/LLM ${pct(ai["Machine learning"])}; backend cần SQL ${pct(be["SQL & relational databases"])}`, "Chọn", "Ứng dụng AI = backend cộng nền ML/LLM, nên dạy thành mô-đun trong chương trình backend", true),
+    r("Kiểm thử + lộ trình BA", `Hạng 5, ${pct(fam("Software testing").entry)} tin cho người mới. Phân tích yêu cầu: ${pct(te["Requirements & modelling"])} tin kiểm thử, ${pct(ba["Requirements & modelling"])} tin BA`, "Chọn", "Ngắn, rẻ, dễ chấm điểm; kỹ năng giao với BA nên kiểm thử là đường vào BA", true),
+    r("Phân tích nghiệp vụ (BA)", `${n0(fb.postings)} tin, đông thứ hai; tỷ trọng tăng 2022–2025`, "Không làm riêng", `Khó đào tạo ngắn hạn (${vn(fb.build, 1)}/5): cần hiểu quy trình phần mềm và quản lý; đi qua lộ trình từ kiểm thử`),
+    r("Data science & nghiên cứu ML", `${n0(fd.postings)} tin; lương 2–4 năm ${vn(fd.pay_mid)} triệu, cao nhất`, "Ngoài thí điểm", "Cần nền toán và nghiên cứu nhiều năm; hợp chương trình đại học tuyển chọn kỹ hơn khóa ngắn của doanh nghiệp"),
+    r("Helpdesk & hỗ trợ IT", `${n0(fh.postings)} tin, mở cho người mới`, "Loại", "Nằm ngoài lĩnh vực cốt lõi của một tập đoàn công nghệ"),
+  ], { x: 0.5, y: 1.3, w: 9.0, colW: [1.85, 2.75, 1.05, 3.35], rowH: [0.32, 0.62, 0.62, 0.55, 0.55, 0.45], border: { type: "solid", pt: 0.5, color: "D9D9D9" }, fontFace: "Calibri", valign: "middle", objectName: "gate-table" });
+  source(s, "Tỷ lệ = phần trăm tin trong nhóm có nhắc đến nhóm kỹ năng đó trong yêu cầu và mô tả công việc (2025–2026).");
+  s.addNotes("Đây là cổng phù hợp chiến lược: xếp hạng thị trường là điều kiện cần, khả năng đào tạo trong 3 tháng và mức phù hợp với lĩnh vực cốt lõi là điều kiện đủ.");
+}
 
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
-  s.addText("Tin tuyển dụng: cửa vào ngành công nghệ hẹp, nhưng kinh nghiệm giúp lương tăng gấp đôi", { placeholder: "title" });
-  const bands = ["0-1 yr", "2-4 yrs", "5+ yrs"];
-  const bandVi = ["0-1 năm", "2-4 năm", "5+ năm"];
-  const get = (seg) => bands.map((b) => D.salary.find((r) => r.segment === seg && r.experience_band === b).median_salary_m_vnd);
+// 6. Hurdle ------------------------------------------------------------------------------------------
+pres.addSection({ title: "Mô hình ngưỡng" });
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mô hình ngưỡng" });
+  s.addText(`Mỗi người tuyển được phải tạo ${vn(bb.hurdle_per_hire)} / ${vn(tb.hurdle_per_hire)} triệu đồng; ước tính chỉ đạt ${vn(bb.value_per_hire)} / ${vn(tb.value_per_hire)} triệu`, { placeholder: "title" });
+  const cats = ["Backend + AI", "Kiểm thử + BA"];
   s.addChart(pres.charts.BAR, [
-    { name: "Vị trí công nghệ", labels: bandVi, values: get("All tech roles") },
-    { name: "Toàn thị trường", labels: bandVi, values: get("All postings (market)") },
-  ], {
-    x: 0.4, y: 1.25, w: 5.4, h: 3.55, barDir: "col", barGapWidthPct: 60, objectName: "salary-chart",
-    chartColors: [HEX.blue, HEX.orange], showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelColor: HEX.ink, dataLabelFontFace: "+mn-lt",
-    showLegend: true, legendPos: "t", legendFontSize: 11, legendFontFace: "+mn-lt",
-    showTitle: true, title: "Lương trung vị theo kinh nghiệm (triệu đồng/tháng)", titleFontSize: 12, titleColor: HEX.navy, titleFontFace: "+mn-lt",
-    catAxisLabelColor: HEX.grey, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valAxisHidden: true,
-    valGridLine: { style: "none" }, catGridLine: { style: "none" },
-  });
-  stat(s, 6.15, 1.3, 3.35, "share", pct(M.tech_share_of_all), `trong ${M.clean_postings.toLocaleString("vi-VN")} tin là vị trí công nghệ (${M.tech_postings.toLocaleString("vi-VN")} tin)`);
-  stat(s, 6.15, 2.5, 3.35, "entry", pct(M.tech_entry_level_share), `tin công nghệ nhận người 0-1 năm kinh nghiệm, so với ${pct(M.market_entry_level_share)} toàn thị trường`, C.accent2);
-  stat(s, 6.15, 3.7, 3.35, "skills", `${pct(M.sql_share)} / ${pct(M.cloud_share)}`, "tin công nghệ yêu cầu SQL / điện toán đám mây", C.accent1);
-  source(s, `Nguồn: bộ dữ liệu VietJobs (Pham Dinh và cộng sự, LREC 2026), 7-10/2025. ${M.raw_postings.toLocaleString("vi-VN")} tin, đã loại ${M.duplicates_removed.toLocaleString("vi-VN")} tin đăng lại; ${pct(M.negotiable_salary_share)} ghi lương thỏa thuận. Vị trí công nghệ được phân loại theo tên vị trí bằng quy tắc SQL.`);
-  s.addNotes("Phân tích trong sql/01-06 và src/run_analysis.py. Lương trung vị không tính tin lương thỏa thuận; khoảng một nửa tin công nghệ không ghi lương, đây là một hạn chế.");
-})();
+    { name: "Ngưỡng: giá trị cần đạt", labels: cats, values: [bb.hurdle_per_hire, tb.hurdle_per_hire] },
+    { name: "Giá trị ước tính", labels: cats, values: [bb.value_per_hire, tb.value_per_hire] },
+  ], chartBase({
+    x: 0.4, y: 1.25, w: 4.6, h: 3.55, barDir: "col", chartColors: [HEX.orange, HEX.blue],
+    showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", showLegend: true, legendPos: "b", legendFontSize: 9.5,
+    valAxisMaxVal: 50, valAxisMinVal: 0, valAxisLabelFormatCode: "0", showTitle: true, title: "Triệu đồng mỗi người tuyển, đã chiết khấu", titleFontSize: 10.5, titleColor: "262626", barGapWidthPct: 60, objectName: "value-chart",
+  }));
+  const step = (i, head, body) => {
+    T(s, head, { x: 5.3, y: 1.3 + i * 0.86, w: 4.2, h: 0.3, fontSize: 12, bold: true, color: C.text2, objectName: `logic-${i}-h` });
+    T(s, body, { x: 5.3, y: 1.6 + i * 0.86, w: 4.2, h: 0.52, fontSize: 10.5, valign: "top", objectName: `logic-${i}-b` });
+  };
+  step(0, "Chi phí / 100 học viên (góc nhìn tập đoàn)", `${vn(bb.company_cost / 1000, 2)} tỷ | ${vn(tb.company_cost / 1000, 2)} tỷ: thiết kế chương trình chia 3 khóa, điều phối, phụ cấp 5 triệu/tháng, mentor 1:12 và 1:15, công cụ`);
+  step(1, "Số người tuyển lấp đúng vị trí cần tuyển", `${vn(bb.absorbed, 0)} | ${vn(tb.absorbed, 0)} người = 100 × hoàn thành × đạt bài cuối khóa × nhận offer`);
+  step(2, "Giá trị = chỉ phần lợi thêm so với tuyển ngoài", `Phí tuyển tránh được ${vn(bb.v_recruit)} | ${vn(tb.v_recruit)} + làm quen nhanh hơn ${vn(bb.v_ramp)} | ${vn(tb.v_ramp)} + giảm nghỉ sớm ${vn(bb.v_risk)} | ${vn(tb.v_risk)}. Không tính chênh lệch lương.`);
+  step(3, "Ngưỡng = chi phí / số người tuyển được", `Tương đương ${vn(bb.hurdle_months_salary, 1)} | ${vn(tb.hurdle_months_salary, 1)} tháng lương người mới (đã gồm 21,5% bảo hiểm phía doanh nghiệp)`);
+  source(s, "Lương người mới (dữ liệu): 15 | 12,5 triệu. Thời gian làm quen của người tuyển ngoài 4 | 3 tháng (thường 3–6 tháng); học viên 2 | 1,5 tháng là giả định then chốt. Chiết khấu 10%/năm.");
+  s.addNotes("Ba phần giá trị đo ba tổn thất khác nhau: chi phí tìm người, lương trả cho thời gian chưa làm hết việc, chi phí tuyển người thay thế khi nghỉ sớm. Sheet 'Value check' trong Excel có ví dụ số.");
+}
 
-(() => {
-  pres.addSection({ title: "Models" });
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Models" });
-  s.addText("Ba mô hình khác nhau ở ai trả tiền và điều gì tạo ra rủi ro", { placeholder: "title" });
-  const rows = [
-    ["", "A · Đào tạo nâng cao cho doanh nghiệp (B2B)", "B · Bootcamp chuyển nghề (B2C)", "C · SaaS đánh giá năng lực và học ngắn (B2B2C)"],
-    ["Ai trả tiền", "Doanh nghiệp, theo học viên mỗi khóa", "Học viên, học phí 30-40 triệu", "Trường đại học và doanh nghiệp, theo tài khoản mỗi năm"],
-    ["Dữ liệu cho thấy", "Lương tăng gấp đôi theo kinh nghiệm: doanh nghiệp có lợi khi nâng cấp nhân sự trẻ", `Chỉ ${pct(M.tech_entry_level_share)} vị trí công nghệ nhận người mới: cam kết việc làm tốn kém`, "SQL, Python và cloud dẫn đầu nhu cầu: kỹ năng đo lường được"],
-    ["Động lực chính", "Tỷ lệ gia hạn và số học viên mỗi khách hàng", "Số học viên và tỷ lệ có việc làm", "Số tổ chức ký hợp đồng và tỷ lệ giữ chân"],
-    ["Rủi ro chính", "Chu kỳ bán hàng dài; chi phí giảng viên", "CAC phụ thuộc quảng cáo; hoàn học phí", "Chi phí xây dựng ban đầu; nền tảng quốc tế"],
-  ];
-  const cell = (t, i, j) => ({ text: t, options: {
-    bold: i === 0 || j === 0, color: i === 0 ? HEX.navy : HEX.ink, fill: { color: i === 0 ? "D9E1F2" : j === 0 ? HEX.tint : "FFFFFF" },
-    fontSize: i === 0 ? 13 : 12, fontFace: i === 0 ? "Cambria" : "Calibri", valign: "middle" } });
-  s.addTable(rows.map((r, i) => r.map((t, j) => cell(t, i, j))), {
-    x: 0.5, y: 1.3, w: 9.0, colW: [1.5, 2.5, 2.5, 2.5], rowH: [0.5, 0.6, 0.85, 0.6, 0.6], border: { type: "solid", pt: 0.75, color: HEX.line }, margin: 0.06, objectName: "model-table",
-  });
-  source(s, "Giá, tỷ lệ giữ chân và tỷ lệ có việc làm là giả định của người lập; xem sheet Assumptions trong EdTech_Investment_Model.xlsx.");
-})();
+// 7. Scenarios ---------------------------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mô hình ngưỡng" });
+  s.addText("Kết quả phụ thuộc vào thiết kế chương trình hơn là nhu cầu thị trường", { placeholder: "title" });
+  const SC = Object.keys(B.scenarios);
+  const SCVI = {
+    "Base": "Cơ sở", "Partner pays half the allowance (company view)": "Đối tác trả ½ phụ cấp",
+    "Only half the hires fill planned openings": "Chỉ ½ số người lấp vị trí thật", "Entry-level accessibility shock (data, 2022-25)": "Sốc cơ hội cho người mới (dữ liệu)",
+    "Agency hiring is the alternative": "Phương án khác là thuê headhunter", "Pilot ramp-up no better than external": "Học viên làm quen chậm như tuyển ngoài",
+  };
+  const order = SC.slice().reverse();
+  s.addChart(pres.charts.BAR, [
+    { name: "Backend + AI", labels: order.map((k) => SCVI[k]), values: order.map((k) => B.scenarios[k].company) },
+    { name: "Kiểm thử + BA", labels: order.map((k) => SCVI[k]), values: order.map((k) => TS.scenarios[k].company) },
+  ], chartBase({
+    x: 0.4, y: 1.25, w: 5.7, h: 3.6, barDir: "bar", chartColors: [HEX.blue, HEX.orange], showValue: true, dataLabelFormatCode: "0.00",
+    dataLabelPosition: "outEnd", showLegend: true, legendPos: "b", legendFontSize: 9, valAxisMinVal: 0, valAxisMaxVal: 1.6, valAxisLabelFormatCode: "0.0",
+    showTitle: true, title: "BCR góc nhìn tập đoàn (≥ 1 là hòa vốn)", titleFontSize: 10.5, titleColor: "262626", barGapWidthPct: 40, catAxisLabelFontSize: 9.5, objectName: "scen-chart",
+  }));
+  const pb = B.scenarios["Partner pays half the allowance (company view)"], pt = TS.scenarios["Partner pays half the allowance (company view)"];
+  const sb = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], st = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
+  card(s, 6.3, 1.3, 3.2, 1.75, "k1", "Chi phí chỉ chuyển chỗ, không biến mất",
+    `Đối tác trả nửa phụ cấp: BCR của tập đoàn lên ${vn(pb.company, 2)} | ${vn(pt.company, 2)}, nhưng BCR toàn chương trình vẫn ${vn(pb.programme, 2)} | ${vn(pt.programme, 2)}.`);
+  card(s, 6.3, 3.15, 3.2, 1.7, "k2", "Backend nhạy hơn với cú sốc người mới",
+    `Tỷ trọng tin nhận người mới 2022→2025: backend −40% (80→35 tin), kiểm thử −11% (20→15). BCR còn ${vn(sb.company, 2)} | ${vn(st.company, 2)}.`, { headColor: C.accent2 });
+  source(s, "Mỗi kịch bản đổi một yếu tố so với cơ sở. Sốc người mới đo trong một nguồn ổn định; không quy nguyên nhân cho AI vì giai đoạn này có cả đợt suy giảm ngành IT 2023.");
+  s.addNotes("Hai chương trình có BCR gần bằng nhau nên không kết luận chương trình nào 'hiệu quả hơn'. Ưu tiên kiểm thử là ưu tiên theo rủi ro: mất ít hơn nếu thất bại và ít nhạy với cú sốc người mới.");
+}
 
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Models" });
-  s.addText("Kịch bản cơ sở: A có dòng tiền lũy kế dương ở năm 3, C vẫn đang đốt tiền", { placeholder: "title" });
-  const labels = ["Năm 1", "Năm 2", "Năm 3"];
-  s.addChart(pres.charts.LINE, ["A", "B", "C"].map((m) => ({ name: SHORT[m], labels, values: D.cum[m].Base.map((v) => Math.round(v)) })), {
-    x: 0.4, y: 1.25, w: 5.3, h: 3.55, objectName: "cum-chart", chartColors: [HEX.blue, HEX.grey, HEX.orange], lineSize: 2.5, lineDataSymbol: "circle", lineDataSymbolSize: 7,
-    showLegend: true, legendPos: "t", legendFontSize: 11, legendFontFace: "+mn-lt",
-    showTitle: true, title: "Dòng tiền thuần lũy kế, kịch bản cơ sở (triệu đồng)", titleFontSize: 12, titleColor: HEX.navy, titleFontFace: "+mn-lt",
-    catAxisLabelColor: HEX.grey, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", valAxisLabelColor: HEX.grey, valAxisLabelFontSize: 10, valAxisLabelFontFace: "+mn-lt",
-    valAxisLabelFormatCode: "#,##0", valGridLine: { color: "E6E6E6", size: 0.5 }, catGridLine: { style: "none" },
-  });
-  const head = ["Cơ sở", "A", "B", "C"];
-  const r = ["A", "B", "C"].map((m) => S(MODEL[m].split(" ")[0] === "B2B2C" ? "B2B2C" : MODEL[m], "Base"));
-  const rows = [
-    head,
-    ["Doanh thu N3", ...r.map((x) => fmtM(x.rev_y3))],
-    ["Biên gộp N3", ...r.map((x) => pct(x.gm_y3))],
-    ["Vốn cần tối đa", ...r.map((x) => fmtM(x.peak_need))],
-    ["Hoàn vốn", ...r.map((x) => payback(x.payback))],
-    ["ROI tiền mặt", ...r.map((x) => pct(x.roi_cash))],
-  ];
-  s.addTable(rows.map((row, i) => row.map((t, j) => ({ text: t, options: {
-    bold: i === 0 || j === 0, fontSize: 12, color: i === 0 ? HEX.navy : HEX.ink, align: j === 0 ? "left" : "right",
-    fill: { color: i === 0 ? "D9E1F2" : "FFFFFF" }, fontFace: "Calibri" } }))), {
-    x: 5.95, y: 1.35, w: 3.55, colW: [1.3, 0.75, 0.75, 0.75], rowH: 0.42, border: { type: "solid", pt: 0.75, color: HEX.line }, margin: 0.05, objectName: "base-table",
-  });
-  T(s, "ROI tiền mặt = dòng tiền thuần lũy kế 3 năm / khoản đầu tư 5 tỷ, chưa tính giá trị thoái vốn.", { x: 5.95, y: 4.0, w: 3.55, h: 0.6, fontSize: 11, color: C.accent3, valign: "top", objectName: "roi-note" });
-  source(s, "Nguồn: sheet Projections và Scenario_Summary, EdTech_Investment_Model.xlsx. Biểu đồ tính bằng triệu đồng; bảng tính bằng tỷ đồng, số âm trong ngoặc.");
-})();
-
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Models" });
-  s.addText("Ở kịch bản thận trọng, không mô hình nào nằm gọn trong khoản đầu tư 5 tỷ", { placeholder: "title" });
-  const scen = ["Conservative", "Base", "Optimistic"];
-  const rows = [["ROI tiền mặt  ·  hoàn vốn", ...scen.map((x) => SCEN_VI[x])]];
-  ["A", "B", "C"].forEach((m) => {
-    rows.push([SHORT[m], ...scen.map((sc) => {
-      const x = S(m === "C" ? "B2B2C" : MODEL[m], sc);
-      return `${pct(x.roi_cash)}  ·  ${payback(x.payback)}` + (x.fits === "Yes" ? "" : "\ncần > 5 tỷ");
-    })]);
-  });
-  s.addTable(rows.map((row, i) => row.map((t, j) => ({ text: t, options: {
-    bold: i === 0 || j === 0, fontSize: 13, align: j === 0 ? "left" : "center", valign: "middle", fontFace: i === 0 ? "Cambria" : "Calibri",
-    color: i > 0 && j === 1 ? HEX.orange : i === 0 ? HEX.navy : HEX.ink, fill: { color: i === 0 ? "D9E1F2" : j === 0 ? HEX.tint : "FFFFFF" } } }))), {
-    x: 0.5, y: 1.3, w: 9.0, colW: [2.4, 2.2, 2.2, 2.2], rowH: [0.5, 0.7, 0.7, 0.7], border: { type: "solid", pt: 0.75, color: HEX.line }, margin: 0.06, objectName: "scenario-table",
-  });
-  T(s, [
-    { text: "Yếu tố quyết định kết quả: ", options: { bold: true, color: C.text2 } },
-    { text: "tỷ lệ gia hạn và chi phí giảng viên với A, tỷ lệ có việc làm và chi phí quảng cáo với B, số tổ chức ký hợp đồng với C. A cần ít vốn nhất ở kịch bản cơ sở, nên có thể thí điểm theo giai đoạn để kiểm chứng hai yếu tố chính trước khi giải ngân phần lớn vốn.", options: {} },
-  ], { x: 0.5, y: 4.0, w: 9.0, h: 0.85, fontSize: 14, valign: "top", objectName: "scenario-note" });
-  source(s, "Các biến của ba kịch bản Thận trọng / Cơ sở / Lạc quan nằm ở sheet Assumptions (ô tô vàng).");
-})();
-
-(() => {
-  pres.addSection({ title: "Decision" });
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Decision" });
-  s.addText("Bảng chấm điểm: C nhỉnh hơn A về chiến lược, A thắng về dòng tiền", { placeholder: "title" });
-  const crit = ["Market size & growth", "Margin & recurring cash flow", "Leverage of a tech group's ecosystem", "Price competition & marketing risk", "Scalability"];
-  const rows = [["Tiêu chí", "Trọng số", "A", "B", "C"]];
-  const critVi = { "Market size & growth": "Quy mô và tăng trưởng thị trường", "Margin & recurring cash flow": "Biên lợi nhuận và dòng tiền lặp lại", "Leverage of a tech group's ecosystem": "Tận dụng hệ sinh thái tập đoàn công nghệ", "Price competition & marketing risk": "Rủi ro cạnh tranh giá và marketing", "Scalability": "Khả năng mở rộng quy mô" };
-  crit.forEach((k) => rows.push([critVi[k], pct(D.score[k][0]), ...D.score[k].slice(1).map(String)]));
-  const tot = D.score["Weighted score (out of 5)"];
-  rows.push(["Điểm có trọng số (trên 5)", "100%", ...tot.slice(1).map((v) => vn(v.toFixed(2)))]);
-  s.addTable(rows.map((row, i) => row.map((t, j) => ({ text: t, options: {
-    bold: i === 0 || i === rows.length - 1 || j === 0, fontSize: 12, align: j === 0 ? "left" : "center", valign: "middle",
-    color: i === 0 ? HEX.navy : HEX.ink, fill: { color: i === 0 ? "D9E1F2" : i === rows.length - 1 ? HEX.tint : "FFFFFF" } } }))), {
-    x: 0.5, y: 1.3, w: 5.8, colW: [2.9, 0.8, 0.7, 0.7, 0.7], rowH: 0.42, border: { type: "solid", pt: 0.75, color: HEX.line }, margin: 0.05, objectName: "score-table",
-  });
-  card(s, 6.55, 1.3, 2.95, 2.95, "read", "Cách đọc",
-    "Điểm 1-5 là đánh giá có giải thích trong file Excel; riêng tiêu chí biên lợi nhuận được tính từ mô hình. Chênh lệch 0,2 điểm giữa C và A nhỏ hơn sai số của đánh giá, nên kết quả dòng tiền là yếu tố quyết định.");
-  source(s, "Trọng số theo đề bài: thị trường 25%, biên lợi nhuận và dòng tiền lặp lại 25%, hệ sinh thái 20%, rủi ro giá và marketing 15%, khả năng mở rộng 15%.");
-})();
-
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Decision" });
-  s.addText("Rủi ro chính và cách giảm thiểu", { placeholder: "title" });
-  const risks = [
-    ["Chu kỳ bán hàng B2B dài", "Bắt đầu với các công ty trong chính tập đoàn của nhà đầu tư làm khách hàng nòng cốt; bán trước khóa học rồi mới tuyển giảng viên."],
-    ["Chi phí và chất lượng giảng viên", "Kết hợp kỹ sư nội bộ với chuyên gia tự do; giới hạn chi phí giảng dạy ở 50% doanh thu như một KPI thí điểm."],
-    ["AI liên tục thay đổi nhu cầu kỹ năng", "Cập nhật học phần mỗi quý bằng cách chạy lại quy trình SQL phân tích tin tuyển dụng trên dữ liệu mới."],
-    ["Bằng chứng còn mỏng", "Dữ liệu 4 tháng từ một nguồn; khoảng một nửa tin công nghệ không ghi lương. Phỏng vấn 10 nhà tuyển dụng trước khi giải ngân toàn bộ."],
-  ];
-  risks.forEach(([h, b], i) => {
-    const x = 0.5 + (i % 2) * 4.6, y = 1.3 + Math.floor(i / 2) * 1.75;
-    card(s, x, y, 4.4, 1.6, "risk" + i, h, b);
-  });
-  source(s, "Các biện pháp giảm thiểu là đề xuất cho giai đoạn thí điểm, chưa được kiểm chứng.");
-})();
-
-(() => {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Decision" });
-  s.addText("Thí điểm 6 tháng: giải ngân 1,5 tỷ, sau đó quyết định phần còn lại", { placeholder: "title" });
-  const phases = [
-    ["Tháng 1-2", "Ký hợp đồng và thiết kế", "3 khách hàng doanh nghiệp nòng cốt; chương trình Data / Cloud / AI ứng dụng; bài kiểm tra đầu vào"],
-    ["Tháng 3-4", "Chạy 2 khóa", "Khoảng 80 học viên; theo dõi tỷ lệ hoàn thành, chi phí mỗi học viên và điểm kiểm tra cuối khóa"],
-    ["Tháng 5-6", "Đánh giá và quyết định", "Đàm phán gia hạn; quyết định có giải ngân 3,5 tỷ còn lại và xây dựng công cụ đánh giá của mô hình C hay không"],
-  ];
-  phases.forEach(([when, what, body], i) => {
-    const x = 0.5 + i * 3.075;
-    s.addShape(pres.shapes.OVAL, { x, y: 1.35, w: 0.5, h: 0.5, fill: { color: HEX.navy }, line: { color: HEX.navy }, objectName: "step" + i });
-    T(s, String(i + 1), { x, y: 1.35, w: 0.5, h: 0.5, align: "center", valign: "middle", fontSize: 16, bold: true, color: C.background1, objectName: "stepnum" + i });
-    T(s, when, { x: x + 0.65, y: 1.35, w: 2.2, h: 0.5, fontSize: 12, color: C.accent3, valign: "middle", objectName: "when" + i });
-    T(s, what, { x, y: 1.95, w: 2.85, h: 0.4, fontSize: 15, bold: true, fontFace: "Cambria", color: C.text2, objectName: "what" + i });
-    T(s, body, { x, y: 2.4, w: 2.85, h: 1.0, fontSize: 13, valign: "top", objectName: "body" + i });
-  });
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.5, y: 3.55, w: 9.0, h: 1.2, rectRadius: 0.08, fill: { color: HEX.tint }, line: { color: HEX.tint }, objectName: "kpi-bg" });
-  T(s, [
-    { text: "KPI quyết định tiếp tục hay dừng", options: { bold: true, color: C.text2, fontFace: "Cambria", fontSize: 15, breakLine: true } },
-    { text: "≥ 3 khách hàng trả phí  ·  giá thực thu ≥ 7 triệu/học viên  ·  chi phí giảng dạy ≤ 50% doanh thu  ·  tỷ lệ hoàn thành ≥ 85%  ·  ít nhất 2/3 khách hàng muốn gia hạn  ·  chi tiêu ≤ 1,5 tỷ", options: { fontSize: 14 } },
-  ], { x: 0.75, y: 3.65, w: 8.5, h: 1.0, valign: "top", objectName: "kpis" });
-  source(s, "Ngưỡng KPI bằng hoặc sát giả định của kịch bản cơ sở, để thí điểm kiểm chứng kịch bản cơ sở có thực tế không.");
-})();
+// 8. Recommendation ----------------------------------------------------------------------------------
+pres.addSection({ title: "Đề xuất" });
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Đề xuất" });
+  s.addText("Đề xuất: một khóa kiểm chứng kiểm thử, có điều kiện đầu vào và chỉ số dừng rõ ràng", { placeholder: "title" });
+  card(s, 0.5, 1.3, 4.35, 2.55, "cond", "Chỉ chạy khi đủ 4 điều kiện",
+    [
+      { text: "Vị trí tuyển người mới đã được duyệt, đủ cho số người dự kiến tuyển", options: { bullet: true, breakLine: true } },
+      { text: "Phụ cấp có bên cùng chi trả; hình thức pháp lý và mức trả được kiểm tra trước", options: { bullet: true, breakLine: true } },
+      { text: "Bài kiểm tra kỹ năng đầu và cuối khóa", options: { bullet: true, breakLine: true } },
+      { text: "Nhóm đối chứng: fresher tuyển ngoài cùng kỳ, năng lực đầu vào tương đương", options: { bullet: true } },
+    ]);
+  card(s, 5.0, 1.3, 4.5, 2.55, "kpi", "Dừng hoặc thiết kế lại nếu không đạt",
+    [
+      { text: `Tỷ lệ học viên → người được tuyển ≥ ${pct(tb.hires_needed / 100)}`, options: { bullet: true, breakLine: true } },
+      { text: `Nhanh làm việc độc lập hơn người tuyển ngoài ≥ ${vn(TS.inputs.ramp_external - TS.inputs.ramp_pilot, 1)} tháng`, options: { bullet: true, breakLine: true } },
+      { text: `Nghỉ việc năm đầu ≤ ${pct(TS.inputs.attrition_pilot)}`, options: { bullet: true, breakLine: true } },
+      { text: `Chi phí thực tế của tập đoàn ≤ ${vn(tb.hurdle_per_hire)} triệu mỗi người tuyển`, options: { bullet: true } },
+    ], { headColor: C.accent2 });
+  T(s, "Hạn chế", { x: 0.5, y: 4.0, w: 9.0, h: 0.28, fontSize: 11.5, bold: true, color: C.text2, objectName: "lim-head" });
+  T(s, "Tin tuyển dụng đo cơ hội trên thị trường, không đo nhu cầu nội bộ của một tập đoàn. Dữ liệu là ảnh chụp 2025–2026 từ nhiều nguồn, cần chạy lại khi có dữ liệu mới. Các giả định về thời gian làm quen, nghỉ việc và tỷ lệ chuyển đổi chỉ có thể kiểm chứng bằng chính khóa đầu tiên. Mô hình trả lời \"cần đạt ngưỡng nào\", không dự báo chương trình sẽ thành công.", { x: 0.5, y: 4.28, w: 9.0, h: 0.62, fontSize: 10.5, valign: "top", objectName: "lim-body" });
+  s.addNotes("Bước tiếp theo không phải đầu tư lớn mà là thu thập dữ liệu nội bộ còn thiếu bằng một khóa nhỏ có đo lường. Nếu khóa đầu đạt các ngưỡng thì mới mở rộng, sau đó mới cân nhắc backend + AI.");
+}
 
 (async () => {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
-  console.log(OUT);
+  console.log("wrote", OUT);
 })();

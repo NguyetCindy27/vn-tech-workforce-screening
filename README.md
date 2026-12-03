@@ -1,100 +1,202 @@
-# Tech Workforce & EdTech Investment Screening (Vietnam, 2025–2030)
+# Vietnam Tech Workforce Screening
 
-An intern-level investment screening: **which IT-talent training business model deserves a hypothetical VND 5bn, 3-year investment?**
-It combines SQL analysis of 48,092 Vietnamese job postings, a 3-year financial model in Excel with three scenarios, and a weighted investment scorecard.
+**Question.** Which technology skill segments should a *hypothetical* technology group prioritise for a workforce-development pilot (for example with a university partner), and how much incremental hiring value per hire would the pilot need to create to justify the investment?
 
-**Deliverables**
+**Answer in one line.** The job-posting data is clear enough to choose segments: **backend & full-stack development (with an AI-application module)** and **software testing (with a pathway to business analysis)**. On the current design, though, neither track clears its hurdle (benefit-cost ratio 0.77 and 0.72), and cost rather than market demand is the bottleneck. The recommendation is a small, measured validation cohort for testing, not a full-scale investment.
 
-| File | What it is |
-|---|---|
-| [`deck/Tech_Investment_Screening_Deck.pdf`](deck/Tech_Investment_Screening_Deck.pdf) | 10-slide investment deck (also as `.pptx`) |
-| [`deck/Tech_Investment_Screening_Deck_VI.pdf`](deck/Tech_Investment_Screening_Deck_VI.pdf) | Vietnamese version of the deck (Bản tiếng Việt) |
-| [`model/EdTech_Investment_Model.xlsx`](model/EdTech_Investment_Model.xlsx) | Financial model: market data, assumptions, projections, scenarios, scorecard |
-| [`sql/`](sql) | DuckDB SQL: cleaning, tech-role classification, salary, skills, geography |
-| [`results/`](results) and [`charts/`](charts) | Query outputs and charts |
+Deliverables: [Vietnamese deck (PDF)](deck/VN_Tech_Workforce_Screening_Deck_VI.pdf) · [Excel workbook with live formulas](model/VN_Tech_Workforce_Screening.xlsx) · SQL and Python pipeline in this repo.
 
-> Market figures come from cited sources. Business-model drivers (prices, retention, costs) are the author's assumptions for a screening exercise and are labelled as such in the model.
+> The group is hypothetical. Every company-specific parameter is an illustrative assumption, tagged as such in the workbook. Nothing here is legal advice.
 
-## The three models
+---
 
-| Model | Who pays | Revenue engine |
+## Key findings
+
+| | Backend & full-stack + AI module | Software testing + BA pathway |
 |---|---|---|
-| **A. B2B corporate upskilling** | Employers | Cohort training in Data, Applied AI and Cloud/DevOps, priced per learner |
-| **B. B2C career bootcamp** | Learners | 3–6 month bootcamp with a job guarantee and refunds |
-| **C. B2B2C assessment & micro-learning SaaS** | Universities and companies | Annual subscription per seat |
+| Part 1 rank (base weights) | 1 of 18 | 5 of 18 |
+| Probability of staying in the top 5 (company-cluster bootstrap) | 100% | 81% |
+| Share of postings open to ≤ 1 year of experience | 38% | 46% |
+| Cost to the group per 100 participants (PV) | 2.06 bn VND | 1.80 bn VND |
+| Hires filling planned openings per 100 participants | 47.6 | 54.2 |
+| **Hurdle: value each hire must create** | **43.2 M VND** | **33.2 M VND** |
+| Estimated value per hire | 33.3 M VND | 23.9 M VND |
+| **Benefit-cost ratio (company view)** | **0.77** | **0.72** |
+| Break-even monthly allowance | 3.4 M VND | 3.3 M VND |
 
-## What the job-posting data shows
+1. **Backend & full-stack is the most robust segment.** It ranks first under the main sample and stays within the top 4 in every robustness check. It lands in the top 3 in 98% of 300 bootstrap resamples.
+2. **"Attractive market" is not the same as "good training investment".**
+   - Business analysis has the second-largest posting volume (531) but is hard to teach in a short programme.
+   - Data science / ML research pays best (35 M VND median at 2–4 years) but needs long, selective training.
+   - Helpdesk is large but outside a tech group's core.
+   - All three are excluded from the pilot with stated reasons.
+3. **AI-application engineering is "backend plus ML/LLM basics", not simply backend.**
+   - AI-application postings ask for Python (71%) and ML/LLM (69%) but rarely SQL (22%).
+   - Backend postings ask for SQL (75%) and JavaScript/TypeScript (65%).
+   - So AI is taught as a module inside the backend track.
+4. **Testing is a natural entry to BA.** Requirements analysis appears in 49% of testing postings and 82% of BA postings; Agile/Jira appears in 42% and 39%.
+5. **Design, not demand, decides the outcome.** In the stress scenarios:
+   - Co-funding half of the allowance lifts the *company* BCR to 1.21 / 1.22, while the *programme* BCR stays at 0.77 / 0.72. Cost moves to a partner; it does not disappear.
+   - If pilot graduates ramp up no faster than external hires, BCR falls to 0.38 / 0.40.
+6. **Why testing first.** The two tracks are close, so this is a risk-adjusted preference, not a claim that testing is more profitable.
+   - Testing has a smaller downside (1.80 vs 2.06 bn VND).
+   - It had a milder fall in entry-level openings in the data (−11% vs −40% in the entry-level share, 2022–2025).
+   - Backend needs fewer hires to break even (62 vs 75 per 100 participants).
 
-Dataset: [VietJobs](https://github.com/VinNLP/VietJobs) (Pham Dinh et al., LREC 2026), postings collected July–October 2025.
+## Data
 
-- **Data quality first:** 11,507 of 48,092 postings (24%) were reposts of the same title, location and description. Removing them leaves **36,585** postings; **29%** list salary as negotiable.
-- **Tech is a small slice:** job-title rules classify **1,104** postings (3.0%) as tech roles. Software engineering accounts for 53% of them, infrastructure/cloud/security 22%, IT business & product 16%, and data & AI 9%. Hanoi holds 59% of tech postings.
-- **Entry is narrow:** only **29%** of tech postings accept 0–1 year of experience, against 61% of all postings.
-- **Experience doubles pay:** median advertised tech salary rises from **12m to 24m VND/month** between 0–1 and 2–4 years of experience (+100%), against +33% (12m to 16m) across all postings.
-- **Skills in demand:** SQL appears in 38% of tech postings, Python 23%, Java 21%, JavaScript/TypeScript 20%, Docker/Kubernetes/CI-CD 14% and cloud 13%.
+**Source.** [Tinix Vietnamese Job Descriptions](https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions) (Hugging Face, 2026, CC BY-NC 4.0): 606,878 postings from 2022 to 2026, with title, company, salary text, experience, category, requirements and description.
 
-![Salary by experience](charts/02_salary_by_experience.png)
-![Entry-level share](charts/03_entry_level_share.png)
+The raw parquet file (293 MB) is not committed. Download it and run the pipeline below. The processed, posting-level tech tables are in `data/processed/`.
 
-Macro context (cited in the model):
-- Vietnam has about 1.2M IT workers and faced a 200K shortfall in 2025: 700K needed against 500K trained (VnEconomy, May 2025).
-- IMARC sizes Vietnam EdTech at USD 1.1bn in 2025, growing about 12.3% a year. GlobalData puts it at USD 3.7bn under a wider definition, which shows how uncertain market sizing is.
+### Cleaning (the part most of the work went into)
 
-## Financial model results (Base case, VND m)
+| Step | Rows | Why |
+|---|---|---|
+| Raw file | 606,878 | |
+| Unicode NFC normalisation | — | About 1% of titles were stored in decomposed Unicode, which silently broke Vietnamese keyword matching |
+| Exact duplicates removed (same title, company key, location, description hash) | −53,160 | |
+| Reposts flagged (same company and title in the same year) | −34,421 | Kept out of the main sample; kept in as a robustness check |
+| Clean rows | 519,297 | |
+| Tech postings 2025–2026 used for scoring | 5,838 | Title rules plus IT category labels; 18 role families, one family = one training programme |
 
-| | A. B2B upskilling | B. B2C bootcamp | C. Assessment SaaS |
-|---|---:|---:|---:|
-| Revenue, year 3 | 11,432 | 6,997 | 5,162 |
-| Gross margin, year 3 | 50% | 58% | 75% |
-| Peak funding need | 1,350 | 802 | 3,724 |
-| Payback | 2.1 yrs | 2.5 yrs | > 3 yrs |
-| 3-year cash ROI (no exit) | 52% | 11% | −61% |
-| 3-year ROI incl. exit value | 280% | 108% | 197% |
+**The dataset mixes several job sites, and the mix changes by year.** There is no source column. The category label style (comma multi-tag, slash, dash, single label) is used as a proxy for the site.
 
-- **Conservative case:** every model needs more than the VND 5bn ticket.
-- **Optimistic case:** every model pays back, with C's ROI driven by an assumed 3.5x revenue exit multiple.
+In 2026 a new site appears whose single labels look almost identical to an older site's (for example "IT phần mềm" vs "IT Phần mềm"). A data-driven rule splits it out: labels used mostly in 2026 belong to the new site. Without that split, Helpdesk appears to "fall" from 22% to 1% of tech postings, which is a source artefact rather than a market change. Trends are therefore measured inside one consistent source only.
 
-**Weighted scorecard** (market 25%, margin & recurring cash 25%, ecosystem leverage 20%, price & marketing risk 15%, scalability 15%):
-C scores 4.00, A 3.80 and B 2.50 out of 5.
+**Parsing.**
+- Salary becomes a monthly midpoint in million VND:
+  - VND ranges, "x–y triệu" and USD at about 26,000 VND are parsed.
+  - Weekly, daily, "under X" and negotiable salaries are set to null.
+  - Values outside 2–200 M VND are dropped.
+- Experience becomes a lower bound in years ("Dưới 1 năm" = 0.5). A check shows intern titles mostly carry 0–1 year and senior titles 3–7 years, so the field is meaningful.
+- Skills come from regex rules on the requirements and description text, because there is no skills column.
 
-## Recommendation
+**Manual audit.** 100 random postings were labelled by hand:
+- 96% were correctly identified as tech and 93% were assigned to the right family.
+- The errors it found were fixed in the rules, for example "Ba Vì" matching BA, "Factory" matching CTO, and a restaurant called "Cloud Pot" matching cloud.
+- See `results/audit_sample_100.csv`.
 
-1. **Release VND 1.5bn for a 6-month pilot of Model A**, using corporate clients, ideally inside the investor's own group, as anchors.
-2. **Go / no-go KPIs for the pilot:** at least 3 paying clients, a realised price of at least VND 7m per learner, delivery cost at most 50% of revenue, and completion of at least 85%.
-3. **If the KPIs are met, build Model C's skill assessment on top of A's learners**, which lowers C's sales cost and upfront risk.
-4. **Pass on Model B:** with only 29% of tech postings hiring at entry level, job-guarantee refunds and advertising costs make it the weakest on both cash and score.
+## Part 1: market screen
+
+Five criteria are min-max normalised to 0–100 and weighted:
+
+| Criterion | Measure | Base weight |
+|---|---|---|
+| Demand | log(postings), so the largest family does not dominate | 25% |
+| Entry openness | Share of postings asking for ≤ 1 year of experience | 25% |
+| Pay signal | Median advertised salary at 2–4 years (n shown; n < 20 flagged) | 20% |
+| Transferability | How often the family's top-3 skill groups appear in other families' postings | 15% |
+| Buildability | 3-question rubric (assessable? prerequisites? practice cost?), 0–2 each, mapped to 1–5 | 15% |
+
+A **strategic-fit gate** (Core / Conditional / Non-core) is applied after scoring.
+
+**Robustness.** The ranking is re-checked in four ways:
+- Under 5 weight sets, including one that drops the judgement-based buildability criterion.
+- Per year and per source, leave-one-source-out, and with sources weighted equally.
+- With reposts kept.
+- With a 300-draw bootstrap that resamples employers, so that one big recruiter cannot drive the result.
+
+## Part 2: hurdle model per 100 participants
+
+This is a threshold model, not a forecast. It asks how much incremental value each hire must create for the group to break even, then compares that with an estimate built from inputs that still need validation.
+
+Each input in the workbook is tagged **Data**, **Benchmark**, **Assumption** or **Design**.
+
+```
+Cost   = curriculum design / cohorts reused
+       + coordinator (FTE × loaded pay × months)
+       + participants × months × (allowance + mentor cost by ratio + tools)
+Hires  = participants × completion × assessment pass × offer acceptance × (1 − entry-level shock)
+         × absorption (share filling openings the group would otherwise fill externally)
+
+Value per hire (vs. normal external hiring, each part counted once)
+       = recruiting cost avoided      (external search cost only)
+       + ramp-up saved                (months saved × productivity gap × loaded entry salary)
+       + early-attrition risk reduced (Δ attrition × cost of replacing a leaver)
+
+Hurdle = company cost / hires        BCR = value per hire / hurdle
+```
+
+**Not counted.**
+- Salary differences between seniority levels.
+- Employer brand and the tester-to-BA pathway. These are reported but not monetised, following the Phillips ROI practice of keeping intangibles separate.
+
+**Timing.** Measured from programme start: costs at the programme midpoint, benefits 6 months after the programme ends, discounted at 10% a year.
+
+**Company vs programme view.** The company BCR counts only the group's cost. The programme BCR counts every party's cost.
+
+| Scenario (one change from base) | Backend company BCR | Backend programme BCR | Testing company BCR | Testing programme BCR |
+|---|---|---|---|---|
+| Base | 0.77 | 0.77 | 0.72 | 0.72 |
+| Partner pays half the allowance | 1.21 | 0.77 | 1.22 | 0.72 |
+| Only half the hires fill planned openings | 0.39 | 0.39 | 0.36 | 0.36 |
+| Entry-level accessibility shock observed in the data, 2022–25 | 0.46 | 0.46 | 0.64 | 0.64 |
+| Agency hiring is the alternative | 1.31 | 1.31 | 1.31 | 1.31 |
+| Pilot graduates ramp up no faster than external hires | 0.38 | 0.38 | 0.40 | 0.40 |
+
+**The entry-level accessibility shock** is the relative fall in the share of postings open to ≤ 1 year, measured inside one consistent source.
+- Backend: 25.0% → 15.1% (count 80 → 35).
+- Testing: 28.6% → 25.4% (count 20 → 15).
+- The share is used rather than the count because the source itself shrank by 31%.
+- The fall is not attributed to AI, because the period includes the 2023 IT downturn.
+
+**Programme length.** The 3-month base is modelled as a design constraint for an on-the-job training arrangement:
+- The Labour Code 2019, Art. 61 caps practice periods (*tập nghề*) at 3 months.
+- Trainees who take part in real work are paid as agreed. A zero allowance is therefore not modelled.
+- The actual legal classification and pay must be validated before implementation.
+
+## Recommendation and KPIs
+
+Run one validation cohort for the testing track only if all four conditions hold:
+1. Junior openings are approved before intake.
+2. The allowance is co-funded.
+3. There is a skills assessment at the start and at the end.
+4. A matched comparison group of external freshers is hired in the same period.
+
+Stop or redesign if any of these thresholds is missed:
+- Conversion from participant to hire below 75%.
+- Time to independent work not at least 1.5 months faster than external hires.
+- First-year attrition above 15%.
+- Actual cost per hire above 33 M VND.
+
+The KPIs sheet in the workbook links every threshold to the model.
+
+## Limitations
+
+- **Postings are not vacancies.** They measure market opportunity, not a specific group's internal hiring need. That is why the next step is a validation cohort with internal data.
+- **Time and source mix.** 2025–2026 is a snapshot from mixed sources. The 2026 data covers only part of the year, and only 52% of its tech postings disclose a usable salary.
+- **Key assumptions are not yet measured.** Ramp-up time, attrition and conversion are assumptions until the first cohort measures them.
+- **Selection bias.** Pilot graduates may differ from average external hires. Hence the intake assessment and the matched comparison group.
 
 ## Reproduce
 
 ```bash
-pip install duckdb pandas matplotlib openpyxl
-# download VietJobs.csv from https://huggingface.co/datasets/dinhieufam/VietJobs into data/raw/
-python src/run_analysis.py data/raw/VietJobs.csv   # SQL pipeline -> results/*.csv, charts/*.png
-python src/build_model.py                          # Excel model with live formulas
-python src/export_deck_data.py                     # needs the workbook recalculated (open and save in Excel)
-node src/build_deck.js                             # needs pptxgenjs
-node src/build_deck_vi.js                          # Vietnamese deck
+pip install duckdb pandas numpy openpyxl
+python src/build_data.py path/to/data.parquet   # SQL pipeline -> data/processed/
+python src/analyze.py                           # Part 1 scores, robustness, bootstrap -> results/
+python src/hurdle.py                            # Part 2 model in Python (prints base, scenarios, tornado)
+python src/build_workbook.py                    # Excel workbook with live formulas -> model/
+python src/export_deck_data.py && node src/build_deck_vi.js   # deck (needs pptxgenjs)
 ```
 
-The raw CSV (103 MB) is not committed because of GitHub's file size limit.
-
-## Method notes and limitations
-
-- **Tech-role classification** uses keyword rules on job titles (`sql/02_tech_roles.sql`), in both Vietnamese and English. Rules exclude titles that use tech words but are not tech jobs, such as software sales, CNC programming or AI-assisted content roles. Dataset category labels were not reliable enough on their own: 31 "software engineer" postings sit in the construction category.
-- **Salary medians** use only postings that state a salary. About half of tech postings do not, so tech salary figures rest on 548 postings.
-- **Time window:** the data covers 4 months of 2025 from one dataset. It describes job advertisements, not hires.
-- **Business-model drivers** are screening assumptions. Every one sits in its own cell on the `Assumptions` sheet, with a note on its source or rationale.
-
-## Repository structure
-
 ```
-sql/        01_clean → 06_geography (DuckDB)
-src/        run_analysis.py, build_model.py, export_deck_data.py, build_deck.js, build_deck_vi.js
-results/    query outputs (CSV, JSON)
-charts/     PNG charts
-model/      EdTech_Investment_Model.xlsx
-deck/       Tech_Investment_Screening_Deck(.pdf/.pptx), _VI version in Vietnamese
-data/raw/   VietJobs.csv (not committed)
+sql/    01_clean.sql  02_tech_roles.sql  03_role_families.sql  04_skills.sql
+src/    build_data.py  analyze.py  config.py (rubric, fit gate, weights)  hurdle.py  build_workbook.py  export_deck_data.py  build_deck_vi.js
+data/processed/  tech postings and skill flags (derived from the CC BY-NC dataset)
+results/         family scores, robustness, bootstrap, trend, audit sample, deck data
+model/           Excel workbook        deck/  Vietnamese deck (PPTX, PDF)
 ```
 
-Author: Tran Anh Nguyet · Computer Science, CMC University · [GitHub](https://github.com/TranAnhNguyet1208)
+## Sources for benchmarks
+
+- Recruitment agency fees in Vietnam, typically 15–25% of first-year salary: [9cv9, 2026](https://blog.9cv9.com/how-much-do-recruitment-agencies-charge-in-vietnam-in-2026/)
+- Employer mandatory insurance of 21.5% on gross salary: [9cv9 Vietnam talent market briefing, 2026](https://blog.9cv9.com/wp-content/uploads/2026/08/vietnam_infographic.html)
+- New engineers take 3–6 months to fully ramp up: [The Engineering Executive's Primer, ch. 21 (O'Reilly)](https://www.oreilly.com/library/view/the-engineering-executives/9781098149475/ch21.html)
+- Vietnam IT annual attrition of 18–24%: [Aniday](https://aniday.com/en/blog/hiring-tech-talent-in-vietnam-salaries-skills-universities-and-strategies-3390)
+- Corporate fresher programmes of 1–3 months for developers and testers: [FPT Software recruitment notice](https://www.cit.ctu.edu.vn/doc/fpt-CT.pdf); training allowance up to 8.4 M VND/month: [FPT Software, 2021](https://feee.utc.edu.vn/sites/feee.utc.edu.vn/files/fpt_software_thong_tin_tuyen_dung_2021.pdf)
+- Labour Code 2019, Art. 61 (apprenticeship and practice periods): [LuatVietnam summary](https://luatvietnam.vn/lao-dong-tien-luong/hoc-nghe-la-gi-tap-nghe-la-gi-562-91856-article.html)
+- Fully loaded costs, BCR and ROI, isolating programme effects, intangibles kept separate: [Phillips, ROI Institute / SHRM](https://roiinstitute.net/wp-content/uploads/2023/06/Measuring-the-Impact-and-ROI-of-HR-Projects-and-Programs_Jack-Phillips-1.pdf)
+- Cost estimation, break-even and sensitivity analysis in project appraisal: Nguyễn Bạch Nguyệt, *Giáo trình Lập dự án đầu tư*, NXB Đại học Kinh tế Quốc dân; Từ Quang Phương, *Giáo trình Quản lý dự án*, NXB Đại học Kinh tế Quốc dân (2014)
+
+Author: Trần Ánh Nguyệt, 12/2026.

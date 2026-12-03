@@ -1,553 +1,935 @@
 {
-  "metrics": {
-    "raw_postings": 48092,
-    "duplicates_removed": 11507,
-    "clean_postings": 36585,
-    "negotiable_salary_share": 0.2937,
-    "tech_postings": 1104,
-    "tech_share_of_all": 0.0302,
-    "tech_entry_level_share": 0.2926,
-    "market_entry_level_share": 0.6106,
-    "tech_salary_entry": 12.0,
-    "tech_salary_mid": 24.0,
-    "market_salary_entry": 12.0,
-    "market_salary_mid": 16.0,
-    "tech_mid_premium": 1.0,
-    "market_mid_premium": 0.3333,
-    "data_ai_share_of_tech": 0.0933,
-    "hanoi_share_of_tech": 0.5933,
-    "sql_share": 0.3804,
-    "cloud_share": 0.1332,
-    "devops_share": 0.1386,
-    "tech_internship_postings": 19
+ "quality": {
+  "raw_rows": 606878.0,
+  "exact_duplicates_removed": 53160.0,
+  "reposts_flagged": 34421.0,
+  "clean_rows": 519297.0,
+  "salary_missing_share": 0.03951110828678001,
+  "experience_missing_share": 0.0007876032405348
+ },
+ "n_tech_main": 5838,
+ "families": [
+  {
+   "name": "Backend & full-stack development",
+   "postings": 1426,
+   "entry": 0.3751753155680224,
+   "pay_mid": 22.5,
+   "n_pay_mid": 507,
+   "build": 5.0,
+   "fit": "Core",
+   "total": 64.86508889326173,
+   "rank": 1,
+   "ranks": {},
+   "p_top3": 0.98,
+   "p_top5": 0.9966666666666667
   },
-  "summary": [
-    {
-      "model": "B2B Corporate Upskilling",
-      "scenario": "Conservative",
-      "rev_y3": 3021.3,
-      "gm_y3": 0.45,
-      "ocf_y3": -1361.29,
-      "cum_ncf": -5449.39,
-      "peak_need": 5449.39,
-      "fits": "No - needs more capital",
-      "payback": "> 3 yrs",
-      "exit": 2417.04,
-      "roi_exit": -0.60647,
-      "roi_cash": -1.089878
-    },
-    {
-      "model": "B2B Corporate Upskilling",
-      "scenario": "Base",
-      "rev_y3": 11432,
-      "gm_y3": 0.5,
-      "ocf_y3": 2930.48,
-      "cum_ncf": 2586.48,
-      "peak_need": 1350,
-      "fits": "Yes",
-      "payback": 2.1173869127242,
-      "exit": 11432,
-      "roi_exit": 2.803696,
-      "roi_cash": 0.517296
-    },
-    {
-      "model": "B2B Corporate Upskilling",
-      "scenario": "Optimistic",
-      "rev_y3": 31097.5,
-      "gm_y3": 0.55,
-      "ocf_y3": 14251.725,
-      "cum_ncf": 22140.125,
-      "peak_need": 0,
-      "fits": "Yes",
-      "payback": 0,
-      "exit": 37317,
-      "roi_exit": 11.891425,
-      "roi_cash": 4.428025
-    },
-    {
-      "model": "B2C Career Bootcamp",
-      "scenario": "Conservative",
-      "rev_y3": 2737.5,
-      "gm_y3": 0.424657534246575,
-      "ocf_y3": -1648.5,
-      "cum_ncf": -5394.5,
-      "peak_need": 5394.5,
-      "fits": "No - needs more capital",
-      "payback": "> 3 yrs",
-      "exit": 1368.75,
-      "roi_exit": -0.80515,
-      "roi_cash": -1.0789
-    },
-    {
-      "model": "B2C Career Bootcamp",
-      "scenario": "Base",
-      "rev_y3": 6997.2,
-      "gm_y3": 0.576470588235294,
-      "ocf_y3": 990.48,
-      "cum_ncf": 525.68,
-      "peak_need": 802,
-      "fits": "Yes",
-      "payback": 2.46926742589452,
-      "exit": 4898.04,
-      "roi_exit": 1.084744,
-      "roi_cash": 0.105136
-    },
-    {
-      "model": "B2C Career Bootcamp",
-      "scenario": "Optimistic",
-      "rev_y3": 15030.04,
-      "gm_y3": 0.652173913043478,
-      "ocf_y3": 6391.2475,
-      "cum_ncf": 11360.4975,
-      "peak_need": 0,
-      "fits": "Yes",
-      "payback": 0,
-      "exit": 13527.036,
-      "roi_exit": 4.9775067,
-      "roi_cash": 2.2720995
-    },
-    {
-      "model": "B2B2C Assessment & Micro-learning SaaS",
-      "scenario": "Conservative",
-      "rev_y3": 1227,
-      "gm_y3": 0.68,
-      "ocf_y3": -1973.64,
-      "cum_ncf": -7980.44,
-      "peak_need": 7980.44,
-      "fits": "No - needs more capital",
-      "payback": "> 3 yrs",
-      "exit": 1840.5,
-      "roi_exit": -1.227988,
-      "roi_cash": -1.596088
-    },
-    {
-      "model": "B2B2C Assessment & Micro-learning SaaS",
-      "scenario": "Base",
-      "rev_y3": 5161.824,
-      "gm_y3": 0.75,
-      "ocf_y3": 657.628,
-      "cum_ncf": -3066.772,
-      "peak_need": 3724.4,
-      "fits": "Yes",
-      "payback": "> 3 yrs",
-      "exit": 12904.56,
-      "roi_exit": 1.9675576,
-      "roi_cash": -0.6133544
-    },
-    {
-      "model": "B2B2C Assessment & Micro-learning SaaS",
-      "scenario": "Optimistic",
-      "rev_y3": 16139.76,
-      "gm_y3": 0.8,
-      "ocf_y3": 9066.408,
-      "cum_ncf": 10402.008,
-      "peak_need": 1620,
-      "fits": "Yes",
-      "payback": 1.54811205846529,
-      "exit": 56489.16,
-      "roi_exit": 13.3782336,
-      "roi_cash": 2.0804016
-    }
-  ],
-  "cum": {
-    "A": {
-      "Conservative": [
-        -2584,
-        -4088.1,
-        -5449.39
-      ],
-      "Base": [
-        -1350,
-        -344,
-        2586.48
-      ],
-      "Optimistic": [
-        1058,
-        7888.4,
-        22140.125
-      ]
-    },
-    "B": {
-      "Conservative": [
-        -2216,
-        -3746,
-        -5394.5
-      ],
-      "Base": [
-        -802,
-        -464.8,
-        525.68
-      ],
-      "Optimistic": [
-        1315,
-        4969.25,
-        11360.4975
-      ]
-    },
-    "C": {
-      "Conservative": [
-        -4076,
-        -6006.8,
-        -7980.44
-      ],
-      "Base": [
-        -3120,
-        -3724.4,
-        -3066.772
-      ],
-      "Optimistic": [
-        -1620,
-        1335.6,
-        10402.008
-      ]
-    }
+  {
+   "name": "Frontend web development",
+   "postings": 310,
+   "entry": 0.4129032258064516,
+   "pay_mid": 25.0,
+   "n_pay_mid": 111,
+   "build": 5.0,
+   "fit": "Core",
+   "total": 63.95822735063033,
+   "rank": 2,
+   "ranks": {},
+   "p_top3": 0.8133333333333334,
+   "p_top5": 0.9666666666666667
   },
-  "score": {
-    "Market size & growth": [
-      0.25,
-      4,
-      3,
-      3
-    ],
-    "Margin & recurring cash flow": [
-      0.25,
-      3,
-      3,
-      5
-    ],
-    "Leverage of a tech group's ecosystem": [
-      0.2,
-      5,
-      2,
-      4
-    ],
-    "Price competition & marketing risk": [
-      0.15,
-      4,
-      2,
-      3
-    ],
-    "Scalability": [
-      0.15,
-      3,
-      2,
-      5
-    ],
-    "Weight check": [
-      1,
-      null,
-      null,
-      null
-    ],
-    "Weighted score (out of 5)": [
-      null,
-      3.8,
-      2.5,
-      4
-    ],
-    "Rank": [
-      null,
-      2,
-      3,
-      1
-    ]
+  {
+   "name": "Mobile development",
+   "postings": 312,
+   "entry": 0.38461538461538464,
+   "pay_mid": 24.0,
+   "n_pay_mid": 115,
+   "build": 5.0,
+   "fit": "Core",
+   "total": 60.28951989246689,
+   "rank": 3,
+   "ranks": {},
+   "p_top3": 0.44333333333333336,
+   "p_top5": 0.8766666666666667
   },
-  "salary": [
-    {
-      "segment": "All postings (market)",
-      "experience_band": "0-1 yr",
-      "postings": 22340,
-      "postings_with_salary": 16743,
-      "median_salary_m_vnd": 12.0,
-      "p25_salary_m_vnd": 9.0,
-      "p75_salary_m_vnd": 15.0
-    },
-    {
-      "segment": "All postings (market)",
-      "experience_band": "2-4 yrs",
-      "postings": 12503,
-      "postings_with_salary": 8261,
-      "median_salary_m_vnd": 16.0,
-      "p25_salary_m_vnd": 13.0,
-      "p75_salary_m_vnd": 20.0
-    },
-    {
-      "segment": "All postings (market)",
-      "experience_band": "5+ yrs",
-      "postings": 1742,
-      "postings_with_salary": 837,
-      "median_salary_m_vnd": 25.0,
-      "p25_salary_m_vnd": 19.0,
-      "p75_salary_m_vnd": 35.0
-    },
-    {
-      "segment": "All tech roles",
-      "experience_band": "0-1 yr",
-      "postings": 323,
-      "postings_with_salary": 191,
-      "median_salary_m_vnd": 12.0,
-      "p25_salary_m_vnd": 9.0,
-      "p75_salary_m_vnd": 17.0
-    },
-    {
-      "segment": "All tech roles",
-      "experience_band": "2-4 yrs",
-      "postings": 665,
-      "postings_with_salary": 322,
-      "median_salary_m_vnd": 24.0,
-      "p25_salary_m_vnd": 20.0,
-      "p75_salary_m_vnd": 30.75
-    },
-    {
-      "segment": "All tech roles",
-      "experience_band": "5+ yrs",
-      "postings": 116,
-      "postings_with_salary": 35,
-      "median_salary_m_vnd": 40.0,
-      "p25_salary_m_vnd": 31.0,
-      "p75_salary_m_vnd": 45.0
-    },
-    {
-      "segment": "Data & AI",
-      "experience_band": "0-1 yr",
-      "postings": 30,
-      "postings_with_salary": 17,
-      "median_salary_m_vnd": 13.0,
-      "p25_salary_m_vnd": 10.0,
-      "p75_salary_m_vnd": 22.0
-    },
-    {
-      "segment": "Data & AI",
-      "experience_band": "2-4 yrs",
-      "postings": 63,
-      "postings_with_salary": 24,
-      "median_salary_m_vnd": 27.0,
-      "p25_salary_m_vnd": 20.0,
-      "p75_salary_m_vnd": 37.0
-    },
-    {
-      "segment": "Data & AI",
-      "experience_band": "5+ yrs",
-      "postings": 10,
-      "postings_with_salary": 3,
-      "median_salary_m_vnd": 80.0,
-      "p25_salary_m_vnd": 51.0,
-      "p75_salary_m_vnd": 80.0
-    },
-    {
-      "segment": "IT Business & Product",
-      "experience_band": "0-1 yr",
-      "postings": 31,
-      "postings_with_salary": 17,
-      "median_salary_m_vnd": 16.0,
-      "p25_salary_m_vnd": 12.0,
-      "p75_salary_m_vnd": 22.0
-    },
-    {
-      "segment": "IT Business & Product",
-      "experience_band": "2-4 yrs",
-      "postings": 120,
-      "postings_with_salary": 74,
-      "median_salary_m_vnd": 25.0,
-      "p25_salary_m_vnd": 20.0,
-      "p75_salary_m_vnd": 31.5
-    },
-    {
-      "segment": "IT Business & Product",
-      "experience_band": "5+ yrs",
-      "postings": 26,
-      "postings_with_salary": 6,
-      "median_salary_m_vnd": 37.5,
-      "p25_salary_m_vnd": 32.75,
-      "p75_salary_m_vnd": 45.25
-    },
-    {
-      "segment": "Infrastructure, Cloud & Security",
-      "experience_band": "0-1 yr",
-      "postings": 102,
-      "postings_with_salary": 61,
-      "median_salary_m_vnd": 12.0,
-      "p25_salary_m_vnd": 10.0,
-      "p75_salary_m_vnd": 17.0
-    },
-    {
-      "segment": "Infrastructure, Cloud & Security",
-      "experience_band": "2-4 yrs",
-      "postings": 129,
-      "postings_with_salary": 67,
-      "median_salary_m_vnd": 20.0,
-      "p25_salary_m_vnd": 17.0,
-      "p75_salary_m_vnd": 32.0
-    },
-    {
-      "segment": "Infrastructure, Cloud & Security",
-      "experience_band": "5+ yrs",
-      "postings": 13,
-      "postings_with_salary": 6,
-      "median_salary_m_vnd": 41.5,
-      "p25_salary_m_vnd": 32.75,
-      "p75_salary_m_vnd": 51.75
-    },
-    {
-      "segment": "Software Engineering",
-      "experience_band": "0-1 yr",
-      "postings": 160,
-      "postings_with_salary": 96,
-      "median_salary_m_vnd": 12.0,
-      "p25_salary_m_vnd": 8.0,
-      "p75_salary_m_vnd": 15.0
-    },
-    {
-      "segment": "Software Engineering",
-      "experience_band": "2-4 yrs",
-      "postings": 353,
-      "postings_with_salary": 157,
-      "median_salary_m_vnd": 24.0,
-      "p25_salary_m_vnd": 20.0,
-      "p75_salary_m_vnd": 30.0
-    },
-    {
-      "segment": "Software Engineering",
-      "experience_band": "5+ yrs",
-      "postings": 67,
-      "postings_with_salary": 20,
-      "median_salary_m_vnd": 38.5,
-      "p25_salary_m_vnd": 31.5,
-      "p75_salary_m_vnd": 40.5
-    }
+  {
+   "name": "AI application engineering",
+   "postings": 329,
+   "entry": 0.48024316109422494,
+   "pay_mid": 25.0,
+   "n_pay_mid": 91,
+   "build": 4.333333333333334,
+   "fit": "Core",
+   "total": 58.20988615929069,
+   "rank": 4,
+   "ranks": {},
+   "p_top3": 0.2966666666666667,
+   "p_top5": 0.74
+  },
+  {
+   "name": "Software testing",
+   "postings": 360,
+   "entry": 0.45555555555555555,
+   "pay_mid": 17.5,
+   "n_pay_mid": 117,
+   "build": 5.0,
+   "fit": "Core",
+   "total": 57.88590318890679,
+   "rank": 5,
+   "ranks": {},
+   "p_top3": 0.32666666666666666,
+   "p_top5": 0.8066666666666666
+  },
+  {
+   "name": "Data analysis & BI",
+   "postings": 341,
+   "entry": 0.41348973607038125,
+   "pay_mid": 18.5,
+   "n_pay_mid": 85,
+   "build": 4.333333333333334,
+   "fit": "Core",
+   "total": 54.47044950279375,
+   "rank": 6,
+   "ranks": {},
+   "p_top3": 0.03333333333333333,
+   "p_top5": 0.27666666666666667
+  },
+  {
+   "name": "Data science & ML research",
+   "postings": 126,
+   "entry": 0.35714285714285715,
+   "pay_mid": 35.0,
+   "n_pay_mid": 40,
+   "build": 2.333333333333333,
+   "fit": "Core",
+   "total": 49.911312962050566,
+   "rank": 7,
+   "ranks": {},
+   "p_top3": 0.006666666666666667,
+   "p_top5": 0.07666666666666666
+  },
+  {
+   "name": "Data engineering & databases",
+   "postings": 150,
+   "entry": 0.3333333333333333,
+   "pay_mid": 25.0,
+   "n_pay_mid": 44,
+   "build": 3.6666666666666665,
+   "fit": "Core",
+   "total": 47.76061989909551,
+   "rank": 8,
+   "ranks": {},
+   "p_top3": 0.0033333333333333335,
+   "p_top5": 0.006666666666666667
+  },
+  {
+   "name": "Business analysis",
+   "postings": 531,
+   "entry": 0.3709981167608286,
+   "pay_mid": 24.0,
+   "n_pay_mid": 182,
+   "build": 2.333333333333333,
+   "fit": "Core",
+   "total": 46.86209403030752,
+   "rank": 9,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  },
+  {
+   "name": "Game development",
+   "postings": 64,
+   "entry": 0.546875,
+   "pay_mid": 17.5,
+   "n_pay_mid": 16,
+   "build": 5.0,
+   "fit": "Conditional",
+   "total": 46.85193832419672,
+   "rank": 10,
+   "ranks": {},
+   "p_top3": 0.09333333333333334,
+   "p_top5": 0.22333333333333333
+  },
+  {
+   "name": "Software implementation & ERP",
+   "postings": 100,
+   "entry": 0.48,
+   "pay_mid": 12.5,
+   "n_pay_mid": 35,
+   "build": 3.6666666666666665,
+   "fit": "Core",
+   "total": 45.76912032979592,
+   "rank": 11,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0033333333333333335
+  },
+  {
+   "name": "DevOps & cloud",
+   "postings": 249,
+   "entry": 0.3092369477911647,
+   "pay_mid": 27.5,
+   "n_pay_mid": 69,
+   "build": 3.6666666666666665,
+   "fit": "Core",
+   "total": 36.433396728670445,
+   "rank": 12,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  },
+  {
+   "name": "IT bridge (BrSE / Comtor)",
+   "postings": 53,
+   "entry": 0.37735849056603776,
+   "pay_mid": 25.0,
+   "n_pay_mid": 21,
+   "build": 2.333333333333333,
+   "fit": "Core",
+   "total": 35.83037051462224,
+   "rank": 13,
+   "ranks": {},
+   "p_top3": 0.0033333333333333335,
+   "p_top5": 0.02
+  },
+  {
+   "name": "System & network administration",
+   "postings": 539,
+   "entry": 0.30241187384044527,
+   "pay_mid": 15.0,
+   "n_pay_mid": 241,
+   "build": 4.333333333333334,
+   "fit": "Conditional",
+   "total": 35.04393672969924,
+   "rank": 14,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  },
+  {
+   "name": "Helpdesk & IT support",
+   "postings": 578,
+   "entry": 0.2975778546712803,
+   "pay_mid": 12.5,
+   "n_pay_mid": 348,
+   "build": 5.0,
+   "fit": "Non-core",
+   "total": 33.37680053223421,
+   "rank": 15,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  },
+  {
+   "name": "Project & product management",
+   "postings": 230,
+   "entry": 0.2956521739130435,
+   "pay_mid": 25.0,
+   "n_pay_mid": 67,
+   "build": 1.0,
+   "fit": "Core",
+   "total": 33.23791056155229,
+   "rank": 16,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  },
+  {
+   "name": "Cybersecurity",
+   "postings": 71,
+   "entry": 0.39436619718309857,
+   "pay_mid": 14.5,
+   "n_pay_mid": 22,
+   "build": 3.0,
+   "fit": "Core",
+   "total": 25.806468238539168,
+   "rank": 17,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.006666666666666667
+  },
+  {
+   "name": "Embedded & IoT",
+   "postings": 69,
+   "entry": 0.37681159420289856,
+   "pay_mid": 17.5,
+   "n_pay_mid": 26,
+   "build": 3.6666666666666665,
+   "fit": "Conditional",
+   "total": 25.41342535551177,
+   "rank": 18,
+   "ranks": {},
+   "p_top3": 0.0,
+   "p_top5": 0.0
+  }
+ ],
+ "rank_by_weight": {
+  "Backend & full-stack development": {
+   "Base": 1,
+   "Equal": 2
+  },
+  "Frontend web development": {
+   "Base": 2,
+   "Equal": 1
+  },
+  "Mobile development": {
+   "Base": 3,
+   "Equal": 3
+  },
+  "AI application engineering": {
+   "Base": 4,
+   "Equal": 6
+  },
+  "Software testing": {
+   "Base": 5,
+   "Equal": 4
+  },
+  "Data analysis & BI": {
+   "Base": 6,
+   "Equal": 5
+  },
+  "Data science & ML research": {
+   "Base": 7,
+   "Equal": 8
+  },
+  "Data engineering & databases": {
+   "Base": 8,
+   "Equal": 7
+  },
+  "Business analysis": {
+   "Base": 9,
+   "Equal": 11
+  },
+  "Game development": {
+   "Base": 10,
+   "Equal": 10
+  },
+  "Software implementation & ERP": {
+   "Base": 11,
+   "Equal": 9
+  },
+  "DevOps & cloud": {
+   "Base": 12,
+   "Equal": 13
+  },
+  "IT bridge (BrSE / Comtor)": {
+   "Base": 13,
+   "Equal": 12
+  },
+  "System & network administration": {
+   "Base": 14,
+   "Equal": 14
+  },
+  "Helpdesk & IT support": {
+   "Base": 15,
+   "Equal": 15
+  },
+  "Project & product management": {
+   "Base": 16,
+   "Equal": 16
+  },
+  "Cybersecurity": {
+   "Base": 17,
+   "Equal": 17
+  },
+  "Embedded & IoT": {
+   "Base": 18,
+   "Equal": 18
+  }
+ },
+ "overlap": {
+  "Software testing": {
+   "SQL & relational databases": 0.33055555555555555,
+   "JavaScript / TypeScript": 0.13333333333333333,
+   "Python": 0.11666666666666667,
+   "Machine learning": 0.0,
+   "Docker, Kubernetes & CI/CD": 0.11388888888888889,
+   "Requirements & modelling": 0.4861111111111111,
+   "Agile / Scrum & Jira": 0.4166666666666667,
+   "Software testing": 0.9583333333333334
+  },
+  "Business analysis": {
+   "SQL & relational databases": 0.2843691148775895,
+   "JavaScript / TypeScript": 0.015065913370998116,
+   "Python": 0.030131826741996232,
+   "Machine learning": 0.013182674199623353,
+   "Docker, Kubernetes & CI/CD": 0.0,
+   "Requirements & modelling": 0.815442561205273,
+   "Agile / Scrum & Jira": 0.3879472693032015,
+   "Software testing": 0.5348399246704332
+  },
+  "AI application engineering": {
+   "SQL & relational databases": 0.22492401215805471,
+   "JavaScript / TypeScript": 0.15501519756838905,
+   "Python": 0.7082066869300911,
+   "Machine learning": 0.6899696048632219,
+   "Docker, Kubernetes & CI/CD": 0.2765957446808511,
+   "Requirements & modelling": 0.0851063829787234,
+   "Agile / Scrum & Jira": 0.0790273556231003,
+   "Software testing": 0.12158054711246201
+  },
+  "Backend & full-stack development": {
+   "SQL & relational databases": 0.7510518934081346,
+   "JavaScript / TypeScript": 0.652875175315568,
+   "Python": 0.2615708274894811,
+   "Machine learning": 0.030154277699859747,
+   "Docker, Kubernetes & CI/CD": 0.37798036465638146,
+   "Requirements & modelling": 0.1935483870967742,
+   "Agile / Scrum & Jira": 0.1949509116409537,
+   "Software testing": 0.28330995792426367
+  }
+ },
+ "helpdesk_single_label": {
+  "source_d_only": [
+   {
+    "year": 2022,
+    "share": 0.3320754716981132
+   },
+   {
+    "year": 2023,
+    "share": 0.34563456345634563
+   },
+   {
+    "year": 2024,
+    "share": 0.26926926926926925
+   },
+   {
+    "year": 2025,
+    "share": 0.22647702407002188
+   },
+   {
+    "year": 2026,
+    "share": 0.09090909090909091
+   }
   ],
-  "skills": [
-    {
-      "skill_group": "SQL & relational databases",
-      "postings": 420,
-      "share_of_tech_postings": 0.3804
-    },
-    {
-      "skill_group": "Python",
-      "postings": 250,
-      "share_of_tech_postings": 0.2264
-    },
-    {
-      "skill_group": "Java",
-      "postings": 232,
-      "share_of_tech_postings": 0.2101
-    },
-    {
-      "skill_group": "JavaScript / TypeScript",
-      "postings": 223,
-      "share_of_tech_postings": 0.202
-    },
-    {
-      "skill_group": "Docker, Kubernetes & CI/CD",
-      "postings": 153,
-      "share_of_tech_postings": 0.1386
-    },
-    {
-      "skill_group": "Cloud (AWS / Azure / GCP)",
-      "postings": 147,
-      "share_of_tech_postings": 0.1332
-    },
-    {
-      "skill_group": "C# / .NET",
-      "postings": 110,
-      "share_of_tech_postings": 0.0996
-    },
-    {
-      "skill_group": "Networking & security",
-      "postings": 106,
-      "share_of_tech_postings": 0.096
-    },
-    {
-      "skill_group": "Agile / Scrum & Jira",
-      "postings": 100,
-      "share_of_tech_postings": 0.0906
-    },
-    {
-      "skill_group": "Linux & scripting",
-      "postings": 95,
-      "share_of_tech_postings": 0.0861
-    },
-    {
-      "skill_group": "Software testing",
-      "postings": 85,
-      "share_of_tech_postings": 0.077
-    },
-    {
-      "skill_group": "BI & Excel",
-      "postings": 65,
-      "share_of_tech_postings": 0.0589
-    },
-    {
-      "skill_group": "Requirements & modelling",
-      "postings": 60,
-      "share_of_tech_postings": 0.0543
-    },
-    {
-      "skill_group": "Machine learning",
-      "postings": 37,
-      "share_of_tech_postings": 0.0335
-    }
-  ],
-  "segments": [
-    {
-      "tech_segment": "All postings (market)",
-      "postings": 36585,
-      "share_of_tech": 0.0,
-      "share_of_all_postings": 1.0,
-      "salary_disclosed_share": 0.7063,
-      "median_salary_m_vnd": 13.0,
-      "entry_level_share": 0.6106,
-      "internship_postings": 660
-    },
-    {
-      "tech_segment": "All tech roles",
-      "postings": 1104,
-      "share_of_tech": 1.0,
-      "share_of_all_postings": 0.0302,
-      "salary_disclosed_share": 0.4964,
-      "median_salary_m_vnd": 20.0,
-      "entry_level_share": 0.2926,
-      "internship_postings": 19
-    },
-    {
-      "tech_segment": "Software Engineering",
-      "postings": 580,
-      "share_of_tech": 0.5254,
-      "share_of_all_postings": 0.0159,
-      "salary_disclosed_share": 0.4707,
-      "median_salary_m_vnd": 20.0,
-      "entry_level_share": 0.2759,
-      "internship_postings": 9
-    },
-    {
-      "tech_segment": "Infrastructure, Cloud & Security",
-      "postings": 244,
-      "share_of_tech": 0.221,
-      "share_of_all_postings": 0.0067,
-      "salary_disclosed_share": 0.5492,
-      "median_salary_m_vnd": 17.0,
-      "entry_level_share": 0.418,
-      "internship_postings": 7
-    },
-    {
-      "tech_segment": "IT Business & Product",
-      "postings": 177,
-      "share_of_tech": 0.1603,
-      "share_of_all_postings": 0.0048,
-      "salary_disclosed_share": 0.548,
-      "median_salary_m_vnd": 25.0,
-      "entry_level_share": 0.1751,
-      "internship_postings": 1
-    },
-    {
-      "tech_segment": "Data & AI",
-      "postings": 103,
-      "share_of_tech": 0.0933,
-      "share_of_all_postings": 0.0028,
-      "salary_disclosed_share": 0.4272,
-      "median_salary_m_vnd": 22.0,
-      "entry_level_share": 0.2913,
-      "internship_postings": 2
-    }
+  "d_plus_e": [
+   {
+    "year": 2022,
+    "share": 0.3320754716981132
+   },
+   {
+    "year": 2023,
+    "share": 0.34563456345634563
+   },
+   {
+    "year": 2024,
+    "share": 0.269
+   },
+   {
+    "year": 2025,
+    "share": 0.22068230277185502
+   },
+   {
+    "year": 2026,
+    "share": 0.011142061281337047
+   }
   ]
+ },
+ "tracks": {
+  "Backend & full-stack + AI module": {
+   "base": {
+    "cost_total": 2056.519234001957,
+    "company_cost": 2056.519234001957,
+    "partner_cost": 0.0,
+    "cost_pv_factor": 0.988156915513073,
+    "hires_needed": 61.70560173735945,
+    "bcr_program": 0.7714048426689393,
+    "cost_fixed": 112.22916666666669,
+    "cost_per_participant": 19.689375,
+    "mentor_per_month": 1.0631249999999999,
+    "conversion": 0.4759999999999999,
+    "hires": 47.599999999999994,
+    "absorbed": 47.599999999999994,
+    "retained": 40.459999999999994,
+    "v_recruit": 13.965186669333344,
+    "v_ramp": 16.967701803240015,
+    "v_risk": 2.395029513790669,
+    "pv_factor": 0.9310124446222229,
+    "value_per_hire": 33.32791798636402,
+    "hurdle_per_hire": 43.20418558827642,
+    "hurdle_months_salary": 2.370600032278541,
+    "cost_per_retained": 50.82845363326637,
+    "bcr": 0.7714048426689393,
+    "max_allowance": 3.41418459467058,
+    "min_conversion": 0.6170560173735945,
+    "needed_ramp_saving": 3.16412555058299
+   },
+   "inputs": {
+    "participants": 100,
+    "months": 3,
+    "allowance": 5,
+    "partner_share": 0.0,
+    "mentor_ratio": 12,
+    "mentor_time": 0.3,
+    "mentor_gross": 35,
+    "tools": 0.5,
+    "curriculum": 200,
+    "cohorts": 3,
+    "pm_fte": 0.5,
+    "pm_gross": 25,
+    "on_cost": 0.215,
+    "completion": 0.8,
+    "pass_rate": 0.7,
+    "accept_rate": 0.85,
+    "junior_shock": 0.0,
+    "absorption": 1.0,
+    "entry_salary": 15.0,
+    "cph_months": 1.0,
+    "ramp_external": 4,
+    "ramp_pilot": 2,
+    "ramp_gap": 0.5,
+    "attrition_external": 0.2,
+    "attrition_pilot": 0.15,
+    "discount_rate": 0.1
+   },
+   "scenarios": {
+    "Base": {
+     "company": 0.7714048426689393,
+     "programme": 0.7714048426689393
+    },
+    "Partner pays half the allowance (company view)": {
+     "company": 1.2060263265815758,
+     "programme": 0.7714048426689393
+    },
+    "Only half the hires fill planned openings": {
+     "company": 0.38570242133446964,
+     "programme": 0.38570242133446964
+    },
+    "Entry-level accessibility shock (data, 2022-25)": {
+     "company": 0.46284290560136354,
+     "programme": 0.4628429056013635
+    },
+    "Agency hiring is the alternative": {
+     "company": 1.314442821166244,
+     "programme": 1.3144428211662442
+    },
+    "Pilot ramp-up no better than external": {
+     "company": 0.3786720189342814,
+     "programme": 0.3786720189342814
+    }
+   },
+   "tornado": [
+    {
+     "input": "cph_months",
+     "low": 0.5,
+     "high": 2.6,
+     "bcr_low": 0.6017054743885316,
+     "bcr_high": 1.314442821166244
+    },
+    {
+     "input": "ramp_external",
+     "low": 3,
+     "high": 6,
+     "bcr_low": 0.5652201102082438,
+     "bcr_high": 1.1837743075903302
+    },
+    {
+     "input": "allowance",
+     "low": 3,
+     "high": 8.4,
+     "bcr_low": 1.083890207089799,
+     "bcr_high": 0.5176832520238107
+    },
+    {
+     "input": "partner_share",
+     "low": 0.0,
+     "high": 0.5,
+     "bcr_low": 0.7714048426689393,
+     "bcr_high": 1.2060263265815758
+    },
+    {
+     "input": "ramp_pilot",
+     "low": 1,
+     "high": 3,
+     "bcr_low": 0.9677712545362683,
+     "bcr_high": 0.5750384308016103
+    },
+    {
+     "input": "pass_rate",
+     "low": 0.5,
+     "high": 0.85,
+     "bcr_low": 0.5510034590492424,
+     "bcr_high": 0.936705880383712
+    },
+    {
+     "input": "absorption",
+     "low": 0.5,
+     "high": 1.0,
+     "bcr_low": 0.38570242133446964,
+     "bcr_high": 0.7714048426689393
+    },
+    {
+     "input": "junior_shock",
+     "low": 0.0,
+     "high": 0.4,
+     "bcr_low": 0.7714048426689393,
+     "bcr_high": 0.46284290560136354
+    },
+    {
+     "input": "months",
+     "low": 3,
+     "high": 5,
+     "bcr_low": 0.7714048426689393,
+     "bcr_high": 0.4651413367177985
+    },
+    {
+     "input": "entry_salary",
+     "low": 12.5,
+     "high": 17.5,
+     "bcr_low": 0.6428373688907828,
+     "bcr_high": 0.8999723164470957
+    },
+    {
+     "input": "completion",
+     "low": 0.65,
+     "high": 0.9,
+     "bcr_low": 0.6267664346685131,
+     "bcr_high": 0.8678304480025567
+    },
+    {
+     "input": "accept_rate",
+     "low": 0.7,
+     "high": 0.95,
+     "bcr_low": 0.6352745763155971,
+     "bcr_high": 0.8621583535711673
+    },
+    {
+     "input": "ramp_gap",
+     "low": 0.4,
+     "high": 0.6,
+     "bcr_low": 0.6850036214473146,
+     "bcr_high": 0.8578060638905641
+    },
+    {
+     "input": "mentor_time",
+     "low": 0.2,
+     "high": 0.5,
+     "bcr_low": 0.8129319481739827,
+     "bcr_high": 0.6998988044109677
+    },
+    {
+     "input": "attrition_external",
+     "low": 0.15,
+     "high": 0.25,
+     "bcr_low": 0.7159697156973395,
+     "bcr_high": 0.8268399696405393
+    },
+    {
+     "input": "attrition_pilot",
+     "low": 0.1,
+     "high": 0.2,
+     "bcr_low": 0.8268399696405393,
+     "bcr_high": 0.7159697156973395
+    },
+    {
+     "input": "tools",
+     "low": 0.2,
+     "high": 1.0,
+     "bcr_low": 0.8062720574543437,
+     "bcr_high": 0.719543756659972
+    },
+    {
+     "input": "mentor_ratio",
+     "low": 8,
+     "high": 15,
+     "bcr_low": 0.7165030210297149,
+     "bcr_high": 0.7957958878501227
+    },
+    {
+     "input": "mentor_gross",
+     "low": 25,
+     "high": 45,
+     "bcr_low": 0.8067278549785006,
+     "bcr_high": 0.7390453453846395
+    },
+    {
+     "input": "cohorts",
+     "low": 1,
+     "high": 5,
+     "bcr_low": 0.7249591533383791,
+     "bcr_high": 0.7814173984267904
+    },
+    {
+     "input": "discount_rate",
+     "low": 0.08,
+     "high": 0.15,
+     "bcr_low": 0.7803023986971134,
+     "bcr_high": 0.7502683720419621
+    },
+    {
+     "input": "pm_fte",
+     "low": 0.25,
+     "high": 1.0,
+     "bcr_low": 0.7799423917740579,
+     "bcr_high": 0.7548784632432076
+    },
+    {
+     "input": "curriculum",
+     "low": 100,
+     "high": 300,
+     "bcr_low": 0.783961281875726,
+     "bcr_high": 0.7592442870975836
+    },
+    {
+     "input": "pm_gross",
+     "low": 20,
+     "high": 30,
+     "bcr_low": 0.7747973344010107,
+     "bcr_high": 0.7680419298384822
+    }
+   ]
+  },
+  "Software testing + BA pathway": {
+   "base": {
+    "cost_total": 1799.5778493661517,
+    "company_cost": 1799.5778493661517,
+    "partner_cost": 0.0,
+    "cost_pv_factor": 0.988156915513073,
+    "hires_needed": 75.3439567632592,
+    "bcr_program": 0.7192016762573857,
+    "cost_fixed": 78.89583333333334,
+    "cost_per_participant": 17.4225,
+    "mentor_per_month": 0.6075,
+    "conversion": 0.541875,
+    "hires": 54.1875,
+    "absorbed": 54.1875,
+    "retained": 46.059374999999996,
+    "v_recruit": 11.637655557777785,
+    "v_ramp": 10.60481362702501,
+    "v_risk": 1.6423641405913905,
+    "pv_factor": 0.9310124446222229,
+    "value_per_hire": 23.884833325394183,
+    "hurdle_per_hire": 33.21020252578827,
+    "hurdle_months_salary": 2.186680001697993,
+    "cost_per_retained": 39.070826500927375,
+    "bcr": 0.7192016762573856,
+    "max_allowance": 3.2954176756971787,
+    "min_conversion": 0.7534395676325919,
+    "needed_ramp_saving": 2.8190287253086996
+   },
+   "inputs": {
+    "participants": 100,
+    "months": 3,
+    "allowance": 5,
+    "partner_share": 0.0,
+    "mentor_ratio": 15,
+    "mentor_time": 0.25,
+    "mentor_gross": 30,
+    "tools": 0.2,
+    "curriculum": 100,
+    "cohorts": 3,
+    "pm_fte": 0.5,
+    "pm_gross": 25,
+    "on_cost": 0.215,
+    "completion": 0.85,
+    "pass_rate": 0.75,
+    "accept_rate": 0.85,
+    "junior_shock": 0.0,
+    "absorption": 1.0,
+    "entry_salary": 12.5,
+    "cph_months": 1.0,
+    "ramp_external": 3,
+    "ramp_pilot": 1.5,
+    "ramp_gap": 0.5,
+    "attrition_external": 0.2,
+    "attrition_pilot": 0.15,
+    "discount_rate": 0.1
+   },
+   "scenarios": {
+    "Base": {
+     "company": 0.7192016762573856,
+     "programme": 0.7192016762573857
+    },
+    "Partner pays half the allowance (company view)": {
+     "company": 1.222775737236981,
+     "programme": 0.7192016762573857
+    },
+    "Only half the hires fill planned openings": {
+     "company": 0.3596008381286928,
+     "programme": 0.35960083812869287
+    },
+    "Entry-level accessibility shock (data, 2022-25)": {
+     "company": 0.6400894918690732,
+     "programme": 0.6400894918690732
+    },
+    "Agency hiring is the alternative": {
+     "company": 1.3079141757335573,
+     "programme": 1.3079141757335575
+    },
+    "Pilot ramp-up no better than external": {
+     "company": 0.39987770890758717,
+     "programme": 0.39987770890758717
+    }
+   },
+   "tornado": [
+    {
+     "input": "cph_months",
+     "low": 0.5,
+     "high": 2.6,
+     "bcr_low": 0.535229020171082,
+     "bcr_high": 1.3079141757335573
+    },
+    {
+     "input": "allowance",
+     "low": 3,
+     "high": 8.4,
+     "bcr_low": 1.0725755272547877,
+     "bcr_high": 0.4610010231350274
+    },
+    {
+     "input": "months",
+     "low": 2,
+     "high": 4,
+     "bcr_low": 1.073272912462708,
+     "bcr_high": 0.5397331544519498
+    },
+    {
+     "input": "partner_share",
+     "low": 0.0,
+     "high": 0.5,
+     "bcr_low": 0.7192016762573856,
+     "bcr_high": 1.222775737236981
+    },
+    {
+     "input": "ramp_external",
+     "low": 2,
+     "high": 4,
+     "bcr_low": 0.49567489911252666,
+     "bcr_high": 0.9427284534022446
+    },
+    {
+     "input": "absorption",
+     "low": 0.5,
+     "high": 1.0,
+     "bcr_low": 0.3596008381286928,
+     "bcr_high": 0.7192016762573856
+    },
+    {
+     "input": "pass_rate",
+     "low": 0.55,
+     "high": 0.9,
+     "bcr_low": 0.5274145625887495,
+     "bcr_high": 0.8630420115088628
+    },
+    {
+     "input": "ramp_pilot",
+     "low": 1,
+     "high": 2.5,
+     "bcr_low": 0.8256429987073185,
+     "bcr_high": 0.50631903135752
+    },
+    {
+     "input": "entry_salary",
+     "low": 10.0,
+     "high": 15.0,
+     "bcr_low": 0.5753613410059084,
+     "bcr_high": 0.8630420115088628
+    },
+    {
+     "input": "accept_rate",
+     "low": 0.7,
+     "high": 0.95,
+     "bcr_low": 0.5922837333884351,
+     "bcr_high": 0.8038136381700193
+    },
+    {
+     "input": "completion",
+     "low": 0.7,
+     "high": 0.95,
+     "bcr_low": 0.5922837333884351,
+     "bcr_high": 0.803813638170019
+    },
+    {
+     "input": "ramp_gap",
+     "low": 0.4,
+     "high": 0.6,
+     "bcr_low": 0.6489504034404301,
+     "bcr_high": 0.7894529490743413
+    },
+    {
+     "input": "attrition_external",
+     "low": 0.15,
+     "high": 0.25,
+     "bcr_low": 0.669748074180853,
+     "bcr_high": 0.7686552783339181
+    },
+    {
+     "input": "attrition_pilot",
+     "low": 0.1,
+     "high": 0.2,
+     "bcr_low": 0.7686552783339181,
+     "bcr_high": 0.669748074180853
+    },
+    {
+     "input": "junior_shock",
+     "low": 0.0,
+     "high": 0.11,
+     "bcr_low": 0.7192016762573856,
+     "bcr_high": 0.6400894918690732
+    },
+    {
+     "input": "mentor_time",
+     "low": 0.15,
+     "high": 0.4,
+     "bcr_low": 0.749191624581299,
+     "bcr_high": 0.6784635912841839
+    },
+    {
+     "input": "mentor_ratio",
+     "low": 10,
+     "high": 20,
+     "bcr_low": 0.6849297250219456,
+     "bcr_high": 0.7376568091476904
+    },
+    {
+     "input": "mentor_gross",
+     "low": 20,
+     "high": 40,
+     "bcr_low": 0.74402081125267,
+     "bcr_high": 0.6959849279875057
+    },
+    {
+     "input": "tools",
+     "low": 0.1,
+     "high": 0.5,
+     "bcr_low": 0.7312476246587889,
+     "bcr_high": 0.6853329103399943
+    },
+    {
+     "input": "cohorts",
+     "low": 1,
+     "high": 5,
+     "bcr_low": 0.6938036145234162,
+     "bcr_high": 0.7245060735239338
+    },
+    {
+     "input": "discount_rate",
+     "low": 0.08,
+     "high": 0.15,
+     "bcr_low": 0.7274971092856731,
+     "bcr_high": 0.6994955708970761
+    },
+    {
+     "input": "pm_fte",
+     "low": 0.25,
+     "high": 1.0,
+     "bcr_low": 0.7283123501102201,
+     "bcr_high": 0.7016474468208229
+    },
+    {
+     "input": "curriculum",
+     "low": 50,
+     "high": 150,
+     "bcr_low": 0.7258444210591626,
+     "bcr_high": 0.7126794142723953
+    },
+    {
+     "input": "pm_gross",
+     "low": 20,
+     "high": 30,
+     "bcr_low": 0.7228184559017421,
+     "bcr_high": 0.7156209110967869
+    }
+   ]
+  }
+ }
 }

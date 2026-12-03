@@ -1,0 +1,19 @@
+role_family,"Main (2025-26, reposts removed)",Reposts kept,2025 only,2026 only,Sources weighted equally,Only Source A (multi-tag),Without Source A (multi-tag),"Only Source E (single label, 2026 style)","Without Source E (single label, 2026 style)",Only Source D (single label),Without Source D (single label),Without Source C (dash),Without Source B (slash)
+Backend & full-stack development,1,1,4,1,2,2,1,1,3,1,1,1,1
+Frontend web development,2,2,1,3,1,3,2,8,1,2,3,2,2
+Mobile development,3,3,3,5,4,4,6,4,4,6,4,3,3
+AI application engineering,4,4,8,2,6,8,4,2,6,11,5,4,5
+Software testing,5,5,2,11,3,1,10,3,2,3,2,6,4
+Data analysis & BI,6,6,10,4,9,11,3,5,12,12,6,5,6
+Data science & ML research,7,7,17,10,5,15,5,9,17,17,8,7,10
+Data engineering & databases,8,8,9,9,7,16,7,6,7,10,11,9,9
+Business analysis,9,9,11,12,13,13,11,12,14,13,9,8,12
+Game development,10,11,5,7,10,10,9,7,10,14,7,10,11
+Software implementation & ERP,11,10,7,13,12,5,14,13,5,7,10,11,8
+DevOps & cloud,12,12,13,15,14,17,12,14,16,16,14,12,13
+IT bridge (BrSE / Comtor),13,13,6,17,17,7,17,17,8,5,16,15,7
+System & network administration,14,14,12,14,8,14,8,16,9,4,13,14,17
+Helpdesk & IT support,15,16,14,6,11,9,13,11,11,8,12,16,15
+Project & product management,16,15,15,16,16,12,15,18,15,18,15,17,14
+Cybersecurity,17,17,16,18,15,6,18,15,13,9,17,13,18
+Embedded & IoT,18,18,18,8,18,18,16,10,18,15,18,18,16

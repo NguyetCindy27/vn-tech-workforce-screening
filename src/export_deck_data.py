@@ -1,39 +1,67 @@
+"""Collect every number the deck shows into results/deck_data.json (single source for the slides)."""
 import json
 from pathlib import Path
 
-import pandas as pd
-from openpyxl import load_workbook
+import duckdb
+
+from hurdle import SCENARIOS, TRACKS, base, model, scenario, tornado
 
 ROOT = Path(__file__).resolve().parents[1]
-wb = load_workbook(ROOT / "model" / "EdTech_Investment_Model.xlsx", data_only=True)
+pp = (ROOT / "data/processed/postings.parquet").as_posix()
+sp = (ROOT / "data/processed/skills.parquet").as_posix()
+q = lambda s: duckdb.sql(s).df()
 
-summary = []
-for row in wb["Scenario_Summary"].iter_rows(min_row=5, values_only=True):
-    if row[0]:
-        summary.append(dict(zip(["model", "scenario", "rev_y3", "gm_y3", "ocf_y3", "cum_ncf", "peak_need", "fits", "payback", "exit", "roi_exit", "roi_cash"], row)))
+qual = {r.metric: r.value for r in q(f"SELECT * FROM '{(ROOT / 'data/processed/quality.csv').as_posix()}'").itertuples()}
+fam = q(f"SELECT * FROM '{(ROOT / 'results/family_scores.csv').as_posix()}' ORDER BY rank_Base")
+boot = q(f"SELECT * FROM '{(ROOT / 'results/rank_bootstrap.csv').as_posix()}'").set_index("role_family")
+main = f"(SELECT * FROM '{pp}' WHERE year >= 2025 AND NOT is_repost)"
+n_tech = int(q(f"SELECT count(*) n FROM {main} WHERE role_family NOT LIKE '%excluded%' AND role_family NOT LIKE '%unspecified%'").n[0])
 
-cum = {}
-ws = wb["Projections"]
-model = None
-for row in ws.iter_rows(min_row=4, values_only=True):
-    if row[0] and str(row[0]).startswith("Model "):
-        model = str(row[0])[6]
-    if row[0] == "Cumulative net cash flow":
-        cum[model] = {"Conservative": list(row[2:5]), "Base": list(row[5:8]), "Optimistic": list(row[8:11])}
+skill_groups = ["SQL & relational databases", "JavaScript / TypeScript", "Python", "Machine learning", "Docker, Kubernetes & CI/CD",
+                "Requirements & modelling", "Agile / Scrum & Jira", "Software testing"]
+sh = q(f"""WITH m AS {main}, f AS (SELECT role_family, count(*) n FROM m GROUP BY 1)
+           SELECT m.role_family, s.skill_group, count(*)::DOUBLE / any_value(f.n) share
+           FROM m JOIN '{sp}' s USING (posting_id) JOIN f USING (role_family)
+           WHERE m.role_family IN ('Backend & full-stack development','AI application engineering','Software testing','Business analysis')
+           GROUP BY 1, 2""")
+overlap = {f: {g: float(sh[(sh.role_family == f) & (sh.skill_group == g)].share.sum()) for g in skill_groups}
+           for f in sh.role_family.unique()}
 
-score = {}
-for row in wb["Scorecard"].iter_rows(min_row=5, max_row=12, max_col=5, values_only=True):
-    if row[0]:
-        score[row[0]] = list(row[1:5])
+src_d = q(f"""SELECT year, count(*) n, count(*) FILTER (WHERE role_family='Helpdesk & IT support') h FROM '{pp}'
+              WHERE NOT is_repost AND source_style LIKE 'Source D%' AND role_family NOT LIKE '%excluded%' GROUP BY 1 ORDER BY 1""")
+src_all = q(f"""SELECT year, count(*) n, count(*) FILTER (WHERE role_family='Helpdesk & IT support') h FROM '{pp}'
+                WHERE NOT is_repost AND source_style IN ('Source D (single label)','Source E (single label, 2026 style)')
+                AND role_family NOT LIKE '%excluded%' GROUP BY 1 ORDER BY 1""")
 
 out = {
-    "metrics": json.loads((ROOT / "results" / "headline_metrics.json").read_text()),
-    "summary": summary,
-    "cum": cum,
-    "score": score,
-    "salary": pd.read_csv(ROOT / "results" / "salary_by_experience.csv").to_dict("records"),
-    "skills": pd.read_csv(ROOT / "results" / "skill_demand.csv").to_dict("records"),
-    "segments": pd.read_csv(ROOT / "results" / "segment_summary.csv").fillna(0).to_dict("records"),
+    "quality": qual,
+    "n_tech_main": n_tech,
+    "families": [{
+        "name": r.role_family, "postings": int(r.postings), "entry": r.entry_share, "pay_mid": r.median_salary_mid,
+        "n_pay_mid": int(r.n_salary_mid), "build": r.buildability, "fit": r.fit, "total": r.total_Base, "rank": int(r.rank_Base),
+        "ranks": {k: int(getattr(r, f"rank_{k.replace('-', '_').replace(' ', '_')}", 0) or 0) for k in []},
+        "p_top3": float(boot.loc[r.role_family, "p_top3"]), "p_top5": float(boot.loc[r.role_family, "p_top5"]),
+    } for r in fam.itertuples()],
+    "rank_by_weight": {r.role_family: [int(r[i]) for i in range(len(r)) if False] for r in []},
+    "overlap": overlap,
+    "helpdesk_single_label": {
+        "source_d_only": [{"year": int(r.year), "share": r.h / r.n} for r in src_d.itertuples()],
+        "d_plus_e": [{"year": int(r.year), "share": r.h / r.n} for r in src_all.itertuples()],
+    },
+    "tracks": {},
 }
-(ROOT / "results" / "deck_data.json").write_text(json.dumps(out, indent=2, default=float), encoding="utf-8")
-print(json.dumps({k: out[k] for k in ("cum", "score")}, indent=1, default=float))
+for name, t in TRACKS.items():
+    out["tracks"][name] = {
+        "base": model(base(t)),
+        "inputs": base(t),
+        "scenarios": {s: {"company": model(scenario(t, s))["bcr"], "programme": model(scenario(t, s))["bcr_program"]} for s in SCENARIOS},
+        "tornado": [{"input": k, "low": lo, "high": hi, "bcr_low": a, "bcr_high": b} for k, lo, hi, a, b in tornado(t)],
+    }
+# ranks under each weight set
+ws = {}
+for r in fam.itertuples(index=False):
+    d = r._asdict()
+    ws[d["role_family"]] = {k.replace("rank_", ""): int(v) for k, v in d.items() if k.startswith("rank_")}
+out["rank_by_weight"] = ws
+(ROOT / "results" / "deck_data.json").write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+print(json.dumps({k: out[k] for k in ("n_tech_main", "helpdesk_single_label", "overlap")}, ensure_ascii=False, indent=1, default=float))

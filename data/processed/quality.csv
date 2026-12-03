@@ -1,0 +1,7 @@
+metric,value
+raw_rows,606878.0
+exact_duplicates_removed,53160.0
+reposts_flagged,34421.0
+clean_rows,519297.0
+salary_missing_share,0.03951110828678001
+experience_missing_share,0.0007876032405348

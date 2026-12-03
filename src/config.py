@@ -1,0 +1,50 @@
+"""Judgement inputs: rubric, strategic-fit gate and weight sets."""
+
+RUBRIC = {
+    "Backend & full-stack development": (2, 2, 2, "Code and projects can be graded; no prerequisites beyond CS basics; easy to practise on real projects"),
+    "Frontend web development": (2, 2, 2, "Same as backend"),
+    "Mobile development": (2, 2, 2, "Same as backend; emulators make practice cheap"),
+    "Software testing": (2, 2, 2, "Test cases and bug reports can be graded; practice on any real app at no risk"),
+    "Helpdesk & IT support": (2, 2, 2, "Standard labs and certifications; low-risk practice"),
+    "System & network administration": (2, 2, 1, "Labs and certifications exist; real systems carry risk, virtual labs needed"),
+    "Software implementation & ERP": (1, 1, 2, "Platform configuration can be graded but client work is judged subjectively; needs basic accounting/inventory process knowledge; free editions (e.g. Odoo) for practice"),
+    "DevOps & cloud": (2, 1, 1, "Labs and cloud certifications; needs solid Linux and networking; cloud practice costs money"),
+    "Cybersecurity": (1, 1, 1, "Many skills hard to grade objectively; deep prerequisites; needs isolated environments"),
+    "Data analysis & BI": (2, 1, 2, "SQL and dashboard tests can be graded; needs business context; open data for practice"),
+    "Data engineering & databases": (2, 1, 1, "Pipelines and queries can be tested; needs systems depth; infrastructure for practice"),
+    "AI application engineering": (2, 1, 2, "Working AI features (APIs, RAG, agents) can be graded; needs programming plus ML basics; hosted models and open weights make practice cheap"),
+    "Data science & ML research": (1, 0, 1, "Model quality is gradeable but research skill is not; needs years of maths and statistics; compute costs"),
+    "Business analysis": (0, 1, 1, "Core skills are communication and domain understanding, hard to grade; needs real stakeholders"),
+    "Project & product management": (0, 0, 0, "Needs real experience, real projects and decision rights"),
+    "IT bridge (BrSE / Comtor)": (1, 0, 1, "Needs Japanese at N2, which takes years to reach"),
+    "Embedded & IoT": (2, 1, 1, "Code can be graded; needs C/C++ and electronics; needs hardware"),
+    "Game development": (2, 2, 2, "Projects can be graded; no prerequisites; engines are free"),
+}
+FIT = {
+    "Backend & full-stack development": ("Core", "Software development"),
+    "Frontend web development": ("Core", "Software development"),
+    "Mobile development": ("Core", "Software development"),
+    "Software testing": ("Core", "Software development"),
+    "Software implementation & ERP": ("Core", "IT services and solutions"),
+    "DevOps & cloud": ("Core", "Infrastructure and cloud services"),
+    "Cybersecurity": ("Core", "IT services and security"),
+    "Data analysis & BI": ("Core", "Data and AI services"),
+    "Data engineering & databases": ("Core", "Data and AI services"),
+    "AI application engineering": ("Core", "Data and AI services"),
+    "Data science & ML research": ("Core", "Data and AI services; long-horizon talent, better suited to a degree programme than a short pilot"),
+    "Business analysis": ("Core", "Software development and solutions"),
+    "Project & product management": ("Core", "Software development and solutions"),
+    "IT bridge (BrSE / Comtor)": ("Core", "Offshore software services"),
+    "System & network administration": ("Conditional", "Only if the group runs infrastructure or managed services"),
+    "Embedded & IoT": ("Conditional", "Only if the group builds hardware or IoT products"),
+    "Game development": ("Conditional", "Only if the group has a game business"),
+    "Helpdesk & IT support": ("Non-core", "Mostly an internal support role in every industry; core only if the group sells outsourced IT support"),
+}
+WEIGHTS = {
+    "Base": [0.25, 0.25, 0.20, 0.15, 0.15],
+    "Equal": [0.20, 0.20, 0.20, 0.20, 0.20],
+    "Entry-first": [0.20, 0.30, 0.15, 0.10, 0.25],
+    "No judgement": [0.30, 0.30, 0.25, 0.15, 0.00],
+    "Pay-first": [0.20, 0.15, 0.35, 0.15, 0.15],
+}
+CRITERIA = ["Demand", "Entry openness", "Pay signal", "Transferability", "Buildability"]
