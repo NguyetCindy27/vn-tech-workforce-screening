@@ -86,7 +86,7 @@ pres.addSection({ title: "Mở đầu" });
   const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Mở đầu" });
   s.addText("Nghiên cứu thị trường và thẩm định dự án đào tạo nhân lực công nghệ", { placeholder: "title" });
   s.addText(`Dữ liệu: ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam, 2022–2026\nChủ đầu tư: tập đoàn công nghệ giả định`, { placeholder: "body" });
-  T(s, "Thực hiện: Trần Ánh Nguyệt  ·  Tháng 12/2026\nSố liệu thị trường có trích nguồn. Các tham số riêng của doanh nghiệp là giả định minh họa, cần kiểm chứng.", { x: 0.6, y: 4.45, w: 8.8, h: 0.7, fontSize: 12, color: C.accent4, objectName: "byline" });
+  T(s, "Thực hiện: Trần Ánh Nguyệt  ·  06/2026 – 10/2026\nSố liệu thị trường có trích nguồn. Các tham số riêng của doanh nghiệp là giả định minh họa.", { x: 0.6, y: 4.45, w: 8.8, h: 0.7, fontSize: 12, color: C.accent4, objectName: "byline" });
   s.addNotes("Hai câu hỏi chính: (1) nhóm kỹ năng nào nên được chọn để đào tạo, dựa trên dữ liệu tuyển dụng; (2) mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
@@ -252,7 +252,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
       { text: `Chi phí thực tế của chủ đầu tư ≤ ${vn(tb.hurdle_per_hire)} triệu/nhân sự được tuyển`, options: { bullet: true } },
     ], { headColor: C.accent2 });
   T(s, "Hạn chế của phân tích", { x: 0.5, y: 4.0, w: 9.0, h: 0.28, fontSize: 11.5, bold: true, color: C.text2, objectName: "lim-head" });
-  T(s, "Tin tuyển dụng phản ánh cơ hội trên thị trường, không phản ánh nhu cầu nội bộ của chủ đầu tư. Dữ liệu chỉ phản ánh giai đoạn 2025–2026 từ nhiều nguồn, cần cập nhật khi có dữ liệu mới. Các giả định về thời gian hội nhập, tỷ lệ nghỉ việc và tỷ lệ được tuyển chỉ kiểm chứng được qua khóa thí điểm. Mô hình xác định mức lợi ích tối thiểu cần đạt, không dự báo kết quả của chương trình.", { x: 0.5, y: 4.28, w: 9.0, h: 0.62, fontSize: 10.5, valign: "top", objectName: "lim-body" });
+  T(s, "Tin tuyển dụng phản ánh cơ hội trên thị trường, không phản ánh nhu cầu nội bộ của chủ đầu tư. Dữ liệu chỉ phản ánh giai đoạn 2025–2026 từ nhiều nguồn, cần cập nhật khi có dữ liệu mới. Các giả định về thời gian hội nhập, tỷ lệ nghỉ việc và tỷ lệ được tuyển sẽ được cập nhật bằng số liệu thực tế từ khóa thí điểm. Mô hình xác định mức lợi ích tối thiểu cần đạt, không dự báo kết quả của chương trình.", { x: 0.5, y: 4.28, w: 9.0, h: 0.62, fontSize: 10.5, valign: "top", objectName: "lim-body" });
   s.addNotes("Bước tiếp theo là thu thập dữ liệu nội bộ còn thiếu qua một khóa thí điểm quy mô nhỏ có đo lường. Chỉ mở rộng khi khóa thí điểm đạt các chỉ tiêu, sau đó mới xem xét chương trình Backend + AI.");
 }
 

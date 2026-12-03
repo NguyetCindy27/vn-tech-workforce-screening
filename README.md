@@ -199,4 +199,4 @@ model/           Excel workbook        deck/  Vietnamese deck (PPTX, PDF)
 - Fully loaded costs, BCR and ROI, isolating programme effects, intangibles kept separate: [Phillips, ROI Institute / SHRM](https://roiinstitute.net/wp-content/uploads/2023/06/Measuring-the-Impact-and-ROI-of-HR-Projects-and-Programs_Jack-Phillips-1.pdf)
 - Cost estimation, break-even and sensitivity analysis in project appraisal: Nguyễn Bạch Nguyệt, *Giáo trình Lập dự án đầu tư*, NXB Đại học Kinh tế Quốc dân; Từ Quang Phương, *Giáo trình Quản lý dự án*, NXB Đại học Kinh tế Quốc dân (2014)
 
-Author: Trần Ánh Nguyệt, 12/2026.
+Author: Trần Ánh Nguyệt, 06/2026 – 10/2026.
