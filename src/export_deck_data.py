@@ -33,8 +33,15 @@ src_all = q(f"""SELECT year, count(*) n, count(*) FILTER (WHERE role_family='Hel
                 WHERE NOT is_repost AND source_style IN ('Source D (single label)','Source E (single label, 2026 style)')
                 AND role_family NOT LIKE '%excluded%' GROUP BY 1 ORDER BY 1""")
 
+tsy = q(f"""SELECT source_style, year, count(*) n FROM '{pp}' WHERE NOT is_repost
+            AND role_family NOT LIKE '%excluded%' AND role_family NOT LIKE '%unspecified%' GROUP BY 1, 2 ORDER BY 1, 2""")
+tech_by_source = {}
+for r in tsy.itertuples():
+    tech_by_source.setdefault(r.source_style.split(" (")[0].replace("Source ", ""), {})[int(r.year)] = int(r.n)
+
 out = {
     "quality": qual,
+    "tech_by_source": tech_by_source,
     "n_tech_main": n_tech,
     "families": [{
         "name": r.role_family, "postings": int(r.postings), "entry": r.entry_share, "pay_mid": r.median_salary_mid,
