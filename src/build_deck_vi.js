@@ -31,8 +31,8 @@ pres.defineSlideMaster({
   title: "COVER",
   background: { color: HEX.navy },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 1.0, w: 8.8, h: 1.9, fontFace: "Cambria", fontSize: 30, bold: true, color: C.background1, valign: "bottom", align: "left" }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: 0.6, y: 3.05, w: 8.8, h: 1.0, fontFace: "Calibri", fontSize: 16, color: C.accent5, valign: "top" }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 1.3, w: 8.4, h: 1.8, fontFace: "Cambria", fontSize: 28, bold: true, color: C.background1, valign: "middle", align: "center" }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 3.5, w: 8.4, h: 0.6, fontFace: "Calibri", fontSize: 16, color: C.accent5, valign: "top", align: "center" }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
@@ -41,15 +41,11 @@ pres.defineSlideMaster({
   margin: [0.5, 0.5, 0.45, 0.5],
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.25, w: 9.0, h: 0.9, fontFace: "Cambria", fontSize: 21, bold: true, color: C.text2, valign: "middle", align: "left", margin: 0 }, text: "" } },
-    { text: { text: "Thẩm định dự án đào tạo nhân lực công nghệ  ·  chủ đầu tư giả định, tham số doanh nghiệp mang tính minh họa", options: { x: 0.5, y: 5.25, w: 7.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, margin: 0 } } },
   ],
   slideNumber: { x: 9.0, y: 5.25, w: 0.5, h: 0.25, fontFace: "Calibri", fontSize: 9, color: C.accent3, align: "right" },
 });
 
-const head = (slide, title, msg) => slide.addText([
-  { text: title, options: { breakLine: true } },
-  { text: msg, options: { fontSize: 13, bold: false, fontFace: "Calibri", color: HEX.orange } },
-], { placeholder: "title" });
+const head = (slide, title) => slide.addText(title, { placeholder: "title" });
 const T = (slide, text, opts) => slide.addText(text, { isTextBox: true, fontFace: "Calibri", color: C.text1, margin: 0, ...opts });
 const source = (slide, text) => T(slide, text, { x: 0.5, y: 4.9, w: 9.0, h: 0.3, fontSize: 9, color: C.accent3, valign: "bottom", objectName: "source" });
 const vn = (x, d = 0) => Number(x).toFixed(d).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, (m, o, s) => (s.indexOf(",") >= 0 && o > s.indexOf(",") ? "" : "."));
@@ -84,35 +80,33 @@ const chartBase = (extra) => ({
 pres.addSection({ title: "Mở đầu" });
 {
   const s = pres.addSlide({ masterName: "COVER", sectionTitle: "Mở đầu" });
-  s.addText("Nghiên cứu thị trường và thẩm định dự án đào tạo nhân lực công nghệ", { placeholder: "title" });
-  s.addText(`Dữ liệu: ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam, 2022–2026\nChủ đầu tư: tập đoàn công nghệ giả định`, { placeholder: "body" });
-  T(s, "Thực hiện: Trần Ánh Nguyệt  ·  06/2026 – 10/2026\nSố liệu thị trường có trích nguồn. Các tham số riêng của doanh nghiệp là giả định minh họa.", { x: 0.6, y: 4.45, w: 8.8, h: 0.7, fontSize: 12, color: C.accent4, objectName: "byline" });
+  s.addText("NGHIÊN CỨU THỊ TRƯỜNG VÀ THẨM ĐỊNH DỰ ÁN ĐÀO TẠO NHÂN LỰC CÔNG NGHỆ", { placeholder: "title" });
+  s.addText("Người thực hiện: Trần Ánh Nguyệt", { placeholder: "body" });
   s.addNotes("Hai câu hỏi chính: (1) nhóm kỹ năng nào nên được chọn để đào tạo, dựa trên dữ liệu tuyển dụng; (2) mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
-// 2. Summary -------------------------------------------------------------------------------------------
-pres.addSection({ title: "Tóm tắt kết luận" });
+// 2. Introduction ----------------------------------------------------------------------------------
 {
-  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Tóm tắt kết luận" });
-  head(s, "1. Tóm tắt kết luận", "Dữ liệu đủ để chọn nhóm kỹ năng, nhưng phương án hiện tại chưa đạt hòa vốn");
-  const be = fam("Backend & full-stack development"), te = fam("Software testing");
-  const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 26, bold: true, fontFace: "Cambria", color: col, objectName: "big-" + x });
-  card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Lựa chọn: Backend + AI, Kiểm thử + BA",
-    `Backend & full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
-  card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả: chưa đạt hòa vốn",
-    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên, không phải nhu cầu thị trường.`, { headColor: C.accent2 });
-  card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Kiến nghị: thí điểm trước, chưa mở rộng",
-    "Thí điểm một khóa Kiểm thử + BA do rủi ro thấp hơn, với điều kiện: đã duyệt vị trí tuyển dụng, có đối tác cùng chi trả phụ cấp, có bài kiểm tra đầu và cuối khóa, có nhóm đối chứng tuyển ngoài cùng kỳ.");
-  big(0.5, "Hạng 1 và 5", C.accent1); big(3.55, `B/C ${vn(bb.bcr, 2)} và ${vn(tb.bcr, 2)}`, C.accent2); big(6.6, "4 điều kiện", C.accent1);
-  source(s, `B/C: tỷ số lợi ích/chi phí theo quan điểm chủ đầu tư, quy mô 100 học viên, đã chiết khấu. B/C ≥ 1 là hòa vốn. Số liệu ghi theo thứ tự Backend + AI, Kiểm thử + BA.`);
-  s.addNotes("Ba nội dung: nhóm kỹ năng được chọn, lý do chưa nên đầu tư theo phương án hiện tại, bước tiếp theo. Kết luận là thí điểm có đo lường trước khi quyết định đầu tư, không phải từ chối đầu tư.");
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
+  head(s, "1. Mở đầu");
+  card(s, 0.5, 1.2, 2.9, 2.15, "c1", "Bối cảnh",
+    "Chủ đầu tư là một tập đoàn công nghệ (giả định) xem xét mở chương trình đào tạo ngắn hạn 3 tháng cho 100 học viên, sau đó tuyển học viên đạt yêu cầu vào các vị trí đang cần.");
+  card(s, 3.55, 1.2, 2.9, 2.15, "c2", "Mục tiêu",
+    "Xác định nhóm kỹ năng công nghệ nên đào tạo dựa trên dữ liệu tuyển dụng. Xác định lợi ích tối thiểu trên mỗi nhân sự để chương trình hòa vốn và đánh giá hiệu quả phương án.");
+  card(s, 6.6, 1.2, 2.9, 2.15, "c3", "Phạm vi và giả định",
+    `Dữ liệu: ${n0(Q.raw_rows)} tin tuyển dụng tại Việt Nam giai đoạn 2022–2026. Chi phí, tỷ lệ được tuyển và thời gian hội nhập là giả định minh họa. Hiệu quả tính theo quan điểm chủ đầu tư, lãi suất chiết khấu 10%/năm.`);
+  T(s, "Nội dung trình bày", { x: 0.5, y: 3.55, w: 9.0, h: 0.3, fontSize: 12, bold: true, fontFace: "Cambria", color: C.text2, objectName: "toc-head" });
+  const toc = ["2. Dữ liệu và phương pháp", "3. Xếp hạng nhóm nghề", "4. Lựa chọn phương án đào tạo", "5. Chi phí và lợi ích", "6. Phân tích độ nhạy và rủi ro", "7. Kết luận", "8. Kiến nghị"];
+  T(s, toc.slice(0, 4).map((t, i) => ({ text: t, options: { breakLine: i < 3 } })), { x: 0.5, y: 3.9, w: 4.4, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-a" });
+  T(s, toc.slice(4).map((t, i) => ({ text: t, options: { breakLine: i < 2 } })), { x: 5.0, y: 3.9, w: 4.5, h: 1.0, fontSize: 11.5, valign: "top", paraSpaceAfter: 2, objectName: "toc-b" });
+  s.addNotes("Hai câu hỏi chính: nhóm kỹ năng nào nên được chọn để đào tạo, và mỗi nhân sự được tuyển sau đào tạo cần mang lại lợi ích tối thiểu bao nhiêu để chương trình hòa vốn.");
 }
 
 // 3. Data --------------------------------------------------------------------------------------------
 pres.addSection({ title: "Phân tích thị trường" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
-  head(s, "2. Dữ liệu và phương pháp", "Dữ liệu gộp từ 5 trang tuyển dụng được làm sạch và tách theo nguồn trước khi phân tích");
+  head(s, "2. Dữ liệu và phương pháp");
   const steps = [
     [n0(Q.raw_rows), "tin tuyển dụng giai đoạn 2022–2026 (bộ dữ liệu Tinix)"],
     [n0(Q.exact_duplicates_removed), "tin trùng lặp hoàn toàn, đã loại bỏ"],
@@ -141,7 +135,7 @@ pres.addSection({ title: "Phân tích thị trường" });
 // 4. Ranking -----------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
-  head(s, "3. Xếp hạng nhóm nghề", "Backend & full-stack giữ vị trí dẫn đầu, 5 nhóm đầu đều thuộc phát triển và kiểm thử phần mềm");
+  head(s, "3. Xếp hạng nhóm nghề");
   const top = D.families.slice(0, 10).slice().reverse();
   s.addChart(pres.charts.BAR, [{ name: "Điểm tổng hợp (trọng số cơ sở)", labels: top.map((f) => VI[f.name]), values: top.map((f) => f.total) }], chartBase({
     x: 0.4, y: 1.25, w: 5.6, h: 3.6, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd",
@@ -160,7 +154,7 @@ pres.addSection({ title: "Phân tích thị trường" });
 // 5. Gate --------------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
-  head(s, "4. Lựa chọn phương án đào tạo", "Chọn 2 nhóm phù hợp với khóa đào tạo ngắn hạn, chưa chọn 3 nhóm còn lại");
+  head(s, "4. Lựa chọn phương án đào tạo");
   const ai = D.overlap["AI application engineering"], be = D.overlap["Backend & full-stack development"], te = D.overlap["Software testing"], ba = D.overlap["Business analysis"];
   const H = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, fontSize: 11 } });
   const r = (a, b, c, d, hl) => [a, b, c, d].map((t, i) => ({ text: t, options: { fontSize: 10, bold: i === 0 || i === 2, color: i === 2 ? (hl ? HEX.green : HEX.orange) : HEX.ink, fill: { color: hl ? "F3F7EE" : "FFFFFF" } } }));
@@ -181,7 +175,7 @@ pres.addSection({ title: "Phân tích thị trường" });
 pres.addSection({ title: "Hiệu quả chương trình" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "5. Chi phí và lợi ích", `Lợi ích ước tính trên mỗi nhân sự thấp hơn mức cần để hòa vốn ở cả hai chương trình`);
+  head(s, "5. Chi phí và lợi ích");
   const cats = ["Backend + AI", "Kiểm thử + BA"];
   s.addChart(pres.charts.BAR, [
     { name: "Lợi ích tối thiểu để hòa vốn", labels: cats, values: [bb.hurdle_per_hire, tb.hurdle_per_hire] },
@@ -206,7 +200,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
 // 7. Scenarios ---------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "6. Phân tích độ nhạy và rủi ro", "Kết quả phụ thuộc vào thiết kế chương trình nhiều hơn nhu cầu thị trường");
+  head(s, "6. Phân tích độ nhạy và rủi ro");
   const SC = Object.keys(B.scenarios);
   const SCVI = {
     "Base": "Phương án cơ sở", "Partner pays half the allowance (company view)": "Đối tác chi trả ½ phụ cấp",
@@ -232,12 +226,30 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   s.addNotes("B/C của hai chương trình gần bằng nhau nên chưa thể kết luận chương trình nào hiệu quả hơn. Kiểm thử được ưu tiên vì rủi ro thấp hơn: thiệt hại nhỏ hơn nếu không đạt và ít chịu ảnh hưởng khi cơ hội cho người mới giảm.");
 }
 
-// 8. Recommendation ----------------------------------------------------------------------------------
+// 8. Conclusion -------------------------------------------------------------------------------------------
 pres.addSection({ title: "Kết luận và kiến nghị" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
-  head(s, "7. Kết luận và kiến nghị", "Thí điểm một khóa Kiểm thử + BA, có điều kiện triển khai và chỉ tiêu đánh giá rõ ràng");
-  card(s, 0.5, 1.3, 4.35, 2.55, "cond", "Điều kiện triển khai",
+  head(s, "7. Kết luận");
+  const be = fam("Backend & full-stack development"), te = fam("Software testing");
+  const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
+  const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 26, bold: true, fontFace: "Cambria", color: col, objectName: "big-" + x });
+  card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
+    `Backend & full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần kiểm định bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
+  card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
+    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên, không phải nhu cầu thị trường.`, { headColor: C.accent2 });
+  card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Mức độ rủi ro",
+    `B/C của hai chương trình gần bằng nhau. Kiểm thử + BA có rủi ro thấp hơn do chi phí thấp hơn và ít chịu ảnh hưởng khi cơ hội cho người mới giảm (B/C còn ${vn(sTest.company, 2)} so với ${vn(sBe.company, 2)} của Backend + AI).`);
+  big(0.5, "Hạng 1 và 5", C.accent1); big(3.55, `B/C ${vn(bb.bcr, 2)} và ${vn(tb.bcr, 2)}`, C.accent2); big(6.6, "Kiểm thử + BA", C.accent1);
+  source(s, `B/C: tỷ số lợi ích/chi phí theo quan điểm chủ đầu tư, quy mô 100 học viên, đã chiết khấu. B/C ≥ 1 là hòa vốn. Số liệu ghi theo thứ tự Backend + AI, Kiểm thử + BA.`);
+  s.addNotes("Ba kết luận: nhóm kỹ năng được chọn, phương án hiện tại chưa đạt hòa vốn do chi phí, và Kiểm thử + BA có rủi ro thấp hơn.");
+}
+
+// 9. Recommendation ----------------------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
+  head(s, "8. Kiến nghị");
+  card(s, 0.5, 1.3, 4.35, 2.55, "cond", "Thí điểm một khóa Kiểm thử + BA khi đủ điều kiện",
     [
       { text: "Đã duyệt đủ vị trí tuyển dụng cho số nhân sự dự kiến", options: { bullet: true, breakLine: true } },
       { text: "Có đối tác cùng chi trả phụ cấp, hình thức pháp lý và mức chi trả đã được rà soát", options: { bullet: true, breakLine: true } },
