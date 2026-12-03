@@ -129,9 +129,9 @@ pres.addSection({ title: "Mở đầu" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Mở đầu" });
   head(s, "2. Sự cần thiết đầu tư");
   const stats = [
-    ["35%", "sinh viên CNTT đáp ứng ngay yêu cầu của doanh nghiệp sau khi tốt nghiệp; số còn lại cần 3–6 tháng đào tạo thêm", "TopDev, 2023"],
-    ["55,8%", "nhà tuyển dụng IT cho rằng khó khăn lớn nhất là chất lượng ứng viên thấp hơn mong đợi", "ITviec, nửa đầu năm 2024"],
-    ["38 ngày", "là thời gian trung bình để tuyển được một vị trí IT", "TopDev, 2023"],
+    ["55%", "doanh nghiệp cho rằng khó tuyển IT do thiếu ứng viên có kỹ năng cao; 34,3% cho rằng do nguồn cung ứng viên hạn chế", "TopCV, khảo sát quý 3/2025"],
+    ["49,6%", "doanh nghiệp gặp khó do phải cạnh tranh nhân sự IT với các công ty công nghệ lớn", "TopCV, khảo sát quý 3/2025"],
+    ["76,8%", "doanh nghiệp tuyển IT cấp trung và 62,2% tuyển cấp cao; nhu cầu tập trung vào người có kinh nghiệm", "ITviec, báo cáo 2025–2026"],
   ];
   stats.forEach(([num, txt, src], i) => {
     const y = 1.25 + i * 1.2;
@@ -140,8 +140,8 @@ pres.addSection({ title: "Mở đầu" });
     T(s, txt, { x: 2.15, y: y + 0.12, w: 2.7, h: 0.66, fontSize: 10.5, valign: "top", objectName: `stat-${i}-txt` });
     T(s, src, { x: 2.15, y: y + 0.78, w: 2.7, h: 0.22, fontSize: 8.5, italic: true, color: C.accent3, objectName: `stat-${i}-src` });
   });
-  card(s, 5.15, 1.25, 4.35, 1.55, "need", "Nguồn cung lớn nhưng chưa đáp ứng ngay yêu cầu",
-    "Mỗi năm có khoảng 50.000–57.000 sinh viên nhập học các ngành CNTT. Phần lớn cần đào tạo thêm sau khi tốt nghiệp. Chương trình tự đào tạo nhằm rút ngắn thời gian này và giảm phụ thuộc vào tuyển ngoài.", { size: 10.5 });
+  card(s, 5.15, 1.25, 4.35, 1.55, "need", "Thiếu người làm được việc ngay, không thiếu người mới",
+    "Doanh nghiệp ưu tiên nhân sự có kinh nghiệm và phải cạnh tranh để tuyển. Người mới tốt nghiệp nhiều nhưng chưa đáp ứng ngay yêu cầu. Tự đào tạo giúp có nhân sự làm được việc sớm hơn và giảm phụ thuộc vào tuyển ngoài.", { size: 10.5 });
   card(s, 5.15, 2.9, 4.35, 1.95, "role", "Vai trò của dữ liệu tuyển dụng thị trường",
     [
       { text: "Chủ đầu tư giả định chưa có số liệu tuyển dụng nội bộ, nên dữ liệu thị trường được dùng để:", options: { breakLine: true } },
@@ -149,8 +149,8 @@ pres.addSection({ title: "Mở đầu" });
       { text: "Ước tính lương nhân sự mới và chi phí khi tuyển ngoài", options: { bullet: true, breakLine: true } },
       { text: "Quy mô khóa do số vị trí cần tuyển nội bộ quyết định (mục 11)", options: { bullet: true } },
     ], { size: 10, headColor: C.accent2, top: 0.55 });
-  source(s, "Nguồn: TopDev, Báo cáo thị trường IT Việt Nam 2023; ITviec, Báo cáo lương và thị trường tuyển dụng IT 2024–2025.");
-  s.addNotes("Số liệu nguồn cung lấy từ báo cáo thị trường của TopDev và ITviec. Thị trường có nhiều người mới nhưng ít người làm được việc ngay, nên tự đào tạo là một phương án cần thẩm định. Dữ liệu tin tuyển dụng không thay thế nhu cầu nội bộ: nó dùng để chọn hướng kỹ năng và định giá phương án tuyển ngoài.");
+  source(s, "Nguồn: TopCV, Báo cáo thị trường tuyển dụng 2025–2026 (hơn 3.000 đáp viên, quý 3/2025; Tuổi Trẻ, 31/12/2025); ITviec, Báo cáo lương và thị trường tuyển dụng IT 2025–2026.");
+  s.addNotes("Số liệu lấy từ báo cáo 2025–2026 của TopCV và ITviec. Nguyên nhân khó tuyển chủ yếu là thiếu kỹ năng, không phải thiếu người. Nhu cầu nghiêng về người có kinh nghiệm cũng là rủi ro cho khóa đào tạo người mới; rủi ro này được đưa vào kịch bản 'Cơ hội cho người mới giảm'. Dữ liệu tin tuyển dụng không thay thế nhu cầu nội bộ: nó dùng để chọn hướng kỹ năng và định giá phương án tuyển ngoài.");
 }
 
 // 3. Data --------------------------------------------------------------------------------------------

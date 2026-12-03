@@ -46,16 +46,15 @@ Deliverables: [Vietnamese deck (PDF)](deck/VN_Tech_Workforce_Screening_Deck_VI.p
 
 ## Why train in-house: the supply side
 
-The case for a training programme rests on a supply problem, not only on demand. Market reports point to many new entrants but few who can work independently on day one:
+The case for a training programme rests on a supply problem, not only on demand. Recent market reports point to plenty of new entrants but a shortage of people who can work independently on day one:
 
-| Indicator | Figure | Source |
+| Indicator (2025–2026) | Figure | Source |
 |---|---|---|
-| New students entering IT majors each year | about 50,000–57,000 | TopDev, Vietnam IT Market Report 2023 |
-| IT students meeting employer requirements right after graduation | 35%; the rest need 3–6 months of extra training | TopDev, 2023 |
-| Employers whose biggest IT hiring difficulty is candidate quality below expectations | 55.8% (H1 2024; 86.1% in 2023) | ITviec, IT Salary & Recruitment Market Report 2024–2025 |
-| Average time to fill an IT position | 38 days (51 in 2022) | TopDev, 2023 |
+| Employers who say IT hiring is hard because candidates lack advanced skills | 55% (vs 34.3% who blame limited candidate supply) | TopCV, Recruitment Market Report 2025–2026 (3,000+ respondents, Q3 2025) |
+| Employers who struggle because they compete with large tech firms for talent | 49.6% | TopCV, 2025–2026 |
+| Employers hiring mid-level / senior IT staff | 76.8% / 62.2% | ITviec, IT Salary & Recruitment Market Report 2025–2026 |
 
-These are recruitment-platform surveys, not official statistics, so they set context rather than model inputs. The 3–6 month figure does inform the external ramp-up assumption (4 months for backend, 3 for testing).
+These are recruitment-platform surveys, not official statistics, so they set context rather than model inputs. They also cut both ways: demand leaning towards experienced staff is a risk for a programme that trains newcomers, which is why the model includes an entry-level accessibility shock scenario. The external ramp-up assumption (4 months for backend, 3 for testing) uses the commonly cited 3–6 month range for new engineers.
 
 **How the posting data is used.** The investor is hypothetical and has no internal hiring data, so other firms' postings are used for two things only:
 1. To choose skill segments with broad demand, so that a graduate who is not hired by the group can still find work elsewhere.
@@ -191,7 +190,7 @@ The KPIs sheet in the workbook links every threshold to the model.
 ## Limitations
 
 - **Postings are not vacancies.** They measure market opportunity, not a specific group's internal hiring need. That is why the first step is to collect internal hiring data, then run a validation cohort.
-- **Supply figures are secondary.** Graduate readiness and hiring difficulty come from recruitment-platform reports (TopDev, ITviec), not official statistics.
+- **Supply figures are secondary.** Hiring difficulty and demand by level come from recruitment-platform reports (TopCV, ITviec), not official statistics.
 - **Time and source mix.** 2025–2026 is a snapshot from mixed sources. The 2026 data covers only part of the year, and only 52% of its tech postings disclose a usable salary.
 - **Key assumptions are not yet measured.** Ramp-up time, attrition and conversion are assumptions until the first cohort measures them.
 - **Selection bias.** Pilot graduates may differ from average external hires. Hence the intake assessment and the matched comparison group.
@@ -217,8 +216,9 @@ model/           Excel workbook        deck/  Vietnamese deck (PPTX, PDF)
 
 ## Sources for benchmarks
 
-- Annual IT enrolment, graduate readiness (35% job-ready, 3–6 months of extra training) and average time to hire: [TopDev, Vietnam IT Market Report 2023](https://topdev.vn/TopDev_Vie_VietnamITMarketReport2023_VietnamTechTalentsReport.pdf)
-- Employers' main IT hiring difficulty (candidate quality, 55.8% in H1 2024): [ITviec, IT Salary & Recruitment Market Report 2024–2025](https://itviec.com/report/vietnam-it-salary-and-recruitment-market-2024-2025)
+- Reasons IT hiring is hard (55% skills shortage, 49.6% competition with large tech firms, 34.3% limited supply), TopCV Recruitment Market Report 2025–2026, as reported by [Tuổi Trẻ, 31 Dec 2025](https://tuoitre.vn/xu-huong-tuyen-dung-2026-uu-tien-hieu-suat-thay-vi-mo-rong-o-at-20251231083721431.htm) (the full report is not public)
+- IT hiring concentrated on mid-level (76.8%) and senior (62.2%) roles: [ITviec, IT Salary & Recruitment Market Report 2025–2026](https://itviec.com/report/vietnam-it-salary-and-recruitment-market)
+- Graduate readiness (65% of IT graduates need 3–6 months of in-company training), supporting the ramp-up range: [TopDev, Vietnam IT Market Report 2023](https://topdev.vn/TopDev_Vie_VietnamITMarketReport2023_VietnamTechTalentsReport.pdf)
 - Recruitment agency fees in Vietnam, typically 15–25% of first-year salary: [9cv9, 2026](https://blog.9cv9.com/how-much-do-recruitment-agencies-charge-in-vietnam-in-2026/)
 - Employer mandatory insurance of 21.5% on gross salary: [9cv9 Vietnam talent market briefing, 2026](https://blog.9cv9.com/wp-content/uploads/2026/08/vietnam_infographic.html)
 - New engineers take 3–6 months to fully ramp up (also TopDev 2023 for Vietnamese graduates, above): [The Engineering Executive's Primer, ch. 21 (O'Reilly)](https://www.oreilly.com/library/view/the-engineering-executives/9781098149475/ch21.html)
