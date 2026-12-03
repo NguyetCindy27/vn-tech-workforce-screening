@@ -154,31 +154,58 @@ pres.addSection({ title: "Phân tích thị trường" });
     T(s, head0, { x, y: 1.2, w: 4.3, h: 0.32, fontSize: 13, bold: true, color: C.text2, objectName: name + "-head" });
     items.forEach(([b1, rest], i) => {
       T(s, String(i + 1), { x, y: 1.62 + i * 0.64, w: 0.3, h: 0.3, fontSize: 13, bold: true, valign: "top", color: C.accent1, objectName: `${name}${i}-n` });
-      T(s, [{ text: b1 + " ", options: { bold: true, color: HEX.blue } }, { text: rest }], { x: x + 0.35, y: 1.62 + i * 0.64, w: 3.95, h: 0.6, fontSize: 10.5, valign: "top", objectName: `${name}${i}-t` });
+      T(s, [{ text: b1 + " ", options: { bold: true, color: HEX.navy } }, { text: rest }], { x: x + 0.35, y: 1.62 + i * 0.64, w: 3.95, h: 0.6, fontSize: 10.5, valign: "top", objectName: `${name}${i}-t` });
     });
   };
   col(0.5, "Làm sạch dữ liệu", [
-    ["Chuẩn hóa", "chữ tiếng Việt, mức lương và số năm kinh nghiệm về cùng một định dạng"],
-    [`Loại ${n0(Q.exact_duplicates_removed)} tin`, "trùng lặp hoàn toàn"],
-    [`Đánh dấu ${n0(Q.reposts_flagged)} tin`, "đăng lại (cùng công ty, chức danh, năm) để không đếm hai lần"],
-    ["Xác định nguồn", "của từng tin qua cách ghi nhãn ngành, chia thành 5 nguồn A–E"],
-    [`Giữ ${n0(D.n_tech_main)} tin`, "ngành công nghệ 2025–2026, chia thành 18 nhóm nghề; kiểm tra thủ công 100 tin (96% đúng tin công nghệ, 93% đúng nhóm nghề)"],
+    ["Chuẩn hóa dữ liệu:", "đưa mức lương và số năm kinh nghiệm về cùng đơn vị"],
+    ["Loại tin trùng lặp:", "bỏ các tin giống hệt nhau"],
+    ["Đánh dấu tin đăng lại:", "cùng công ty, chức danh, năm chỉ được đếm một lần"],
+    ["Xác định nguồn của từng tin:", "dựa vào cách ghi nhãn ngành của mỗi trang"],
+    ["Phân loại tin ngành công nghệ:", "chia thành 18 nhóm nghề theo chức danh, kiểm tra thủ công một mẫu ngẫu nhiên"],
   ], "c");
   col(5.2, "Phân tích", [
-    ["Chấm điểm", "18 nhóm nghề theo 5 tiêu chí có trọng số, thang 0–100"],
-    ["Kiểm tra độ ổn định", "của thứ hạng với 5 bộ trọng số, từng nguồn, từng năm và kiểm định bootstrap 300 lần theo công ty"],
-    ["Lựa chọn phương án", "theo khả năng đào tạo ngắn hạn và mức phù hợp với chủ đầu tư"],
-    ["Lập mô hình", "chi phí – lợi ích trên Excel, tính tỷ số B/C theo quan điểm chủ đầu tư"],
-    ["Phân tích độ nhạy", "bằng cách thay đổi lần lượt từng yếu tố đầu vào"],
+    ["Chấm điểm nhóm nghề:", "5 tiêu chí có trọng số, thang 0–100"],
+    ["Kiểm tra độ ổn định của thứ hạng:", "thay bộ trọng số, tách theo nguồn, theo năm, kiểm định bootstrap theo công ty"],
+    ["Lựa chọn phương án đào tạo:", "theo khả năng đào tạo ngắn hạn và mức phù hợp với chủ đầu tư"],
+    ["Lập mô hình chi phí – lợi ích:", "tính tỷ số B/C theo quan điểm chủ đầu tư"],
+    ["Phân tích độ nhạy và rủi ro:", "thay đổi lần lượt từng yếu tố đầu vào"],
   ], "a");
   source(s, "Mọi so sánh giữa các năm chỉ thực hiện trong cùng một nguồn, do cơ cấu nguồn thay đổi giữa các năm.");
-  s.addNotes("Hai nhóm bước: làm sạch dữ liệu để có tập tin công nghệ đáng tin cậy, sau đó phân tích theo trình tự xếp hạng, lựa chọn, đánh giá chi phí – lợi ích và phân tích độ nhạy.");
+  s.addNotes("Phần làm sạch tạo ra tập tin ngành công nghệ đáng tin cậy. Phần phân tích đi theo trình tự: xếp hạng nhóm nghề, kiểm tra độ ổn định, lựa chọn phương án, đánh giá chi phí – lợi ích và phân tích độ nhạy và rủi ro.");
+}
+
+// 3c. Data processing results ------------------------------------------------------------------------
+{
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
+  head(s, "4. Kết quả xử lý dữ liệu");
+  const flow = [
+    [n0(Q.raw_rows), "tin tuyển dụng ban đầu", C.accent1],
+    ["− " + n0(Q.exact_duplicates_removed), "tin trùng lặp hoàn toàn", C.accent3],
+    ["− " + n0(Q.reposts_flagged), "tin đăng lại", C.accent3],
+    [n0(Q.clean_rows), "tin sau làm sạch, mọi ngành nghề", C.accent1],
+    [n0(D.n_tech_main), "tin ngành công nghệ 2025–2026, chia thành 18 nhóm nghề", C.accent2],
+  ];
+  flow.forEach(([num, lab, col], i) => {
+    T(s, num, { x: 0.5, y: 1.25 + i * 0.6, w: 1.75, h: 0.5, fontSize: 20, bold: true, align: "right", color: col, objectName: `flow${i}-n` });
+    T(s, lab, { x: 2.4, y: 1.25 + i * 0.6, w: 2.3, h: 0.5, fontSize: 11, valign: "middle", objectName: `flow${i}-t` });
+  });
+  s.addShape(pres.shapes.LINE, { x: 0.6, y: 3.0, w: 4.0, h: 0, line: { color: "BFBFBF", width: 0.75 }, objectName: "flow-line" });
+  T(s, "Kiểm tra thủ công 100 tin ngẫu nhiên: 96% đúng là tin ngành công nghệ, 93% xếp đúng nhóm nghề. Các lỗi phát hiện đã được sửa trong quy tắc phân loại.", { x: 0.5, y: 4.3, w: 4.2, h: 0.6, fontSize: 10, italic: true, color: C.accent2, objectName: "audit-note" });
+  const fams = D.families.slice().sort((a, b) => a.postings - b.postings);
+  s.addChart(pres.charts.BAR, [{ name: "Số tin", labels: fams.map((f) => VI[f.name]), values: fams.map((f) => f.postings) }], chartBase({
+    x: 4.9, y: 1.15, w: 4.6, h: 3.75, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd", dataLabelFontSize: 7.5,
+    valAxisHidden: true, valGridLine: { style: "none" }, showLegend: false, catAxisLabelFontSize: 8, barGapWidthPct: 35,
+    showTitle: true, title: "Số tin theo nhóm nghề, 2025–2026", titleFontSize: 10.5, titleColor: "262626", objectName: "family-chart",
+  }));
+  source(s, "Nguồn: Tinix Vietnamese Job Descriptions, sau xử lý. Số tin nhóm nghề không gồm tin đăng lại.");
+  s.addNotes("Kết quả các bước làm sạch: từ 606.878 tin ban đầu còn 519.297 tin sau khi loại tin trùng và tin đăng lại. Tập dùng để phân tích là 5.838 tin ngành công nghệ năm 2025–2026. Backend & full-stack có nhiều tin nhất.");
 }
 
 // 4. Ranking -----------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
-  head(s, "4. Xếp hạng nhóm nghề");
+  head(s, "5. Xếp hạng nhóm nghề");
   const top = D.families.slice(0, 10).slice().reverse();
   s.addChart(pres.charts.BAR, [{ name: "Điểm tổng hợp (trọng số cơ sở)", labels: top.map((f) => VI[f.name]), values: top.map((f) => f.total) }], chartBase({
     x: 0.4, y: 1.25, w: 5.6, h: 3.6, barDir: "bar", chartColors: [HEX.blue], showValue: true, dataLabelFormatCode: "0", dataLabelPosition: "outEnd",
@@ -197,7 +224,7 @@ pres.addSection({ title: "Phân tích thị trường" });
 // 5. Gate --------------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
-  head(s, "5. Lựa chọn phương án đào tạo");
+  head(s, "6. Lựa chọn phương án đào tạo");
   const ai = D.overlap["AI application engineering"], be = D.overlap["Backend & full-stack development"], te = D.overlap["Software testing"], ba = D.overlap["Business analysis"];
   const H = (t) => ({ text: t, options: { bold: true, color: "FFFFFF", fill: { color: HEX.navy }, fontSize: 11 } });
   const r = (a, b, c, d, hl) => [a, b, c, d].map((t, i) => ({ text: t, options: { fontSize: 10, bold: i === 0 || i === 2, color: i === 2 ? (hl ? HEX.green : HEX.orange) : HEX.ink, fill: { color: hl ? "F3F7EE" : "FFFFFF" } } }));
@@ -218,7 +245,7 @@ pres.addSection({ title: "Phân tích thị trường" });
 pres.addSection({ title: "Hiệu quả chương trình" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "6. Chi phí và lợi ích");
+  head(s, "7. Chi phí và lợi ích");
   const cats = ["Backend + AI", "Kiểm thử + BA"];
   s.addChart(pres.charts.BAR, [
     { name: "Lợi ích tối thiểu để hòa vốn", labels: cats, values: [bb.hurdle_per_hire, tb.hurdle_per_hire] },
@@ -243,7 +270,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
 // 7. Scenarios ---------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "7. Phân tích độ nhạy và rủi ro");
+  head(s, "8. Phân tích độ nhạy và rủi ro");
   const SC = Object.keys(B.scenarios);
   const SCVI = {
     "Base": "Phương án cơ sở", "Partner pays half the allowance (company view)": "Đối tác chi trả ½ phụ cấp",
@@ -273,7 +300,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
 pres.addSection({ title: "Kết luận và kiến nghị" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
-  head(s, "8. Kết luận");
+  head(s, "9. Kết luận");
   const be = fam("Backend & full-stack development"), te = fam("Software testing");
   const sBe = B.scenarios["Entry-level accessibility shock (data, 2022-25)"], sTest = TS.scenarios["Entry-level accessibility shock (data, 2022-25)"];
   const big = (x, t, col) => T(s, t, { x: x + 0.18, y: 3.55, w: 2.54, h: 0.6, fontSize: 22, bold: true, fontFace: "Arial", color: col, objectName: "big-" + x });
@@ -291,7 +318,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
 // 9. Recommendation ----------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
-  head(s, "9. Kiến nghị");
+  head(s, "10. Kiến nghị");
   card(s, 0.5, 1.3, 4.35, 2.55, "cond", "Thí điểm một khóa Kiểm thử + BA khi đủ điều kiện",
     [
       { text: "Đã duyệt đủ vị trí tuyển dụng cho số nhân sự dự kiến", options: { bullet: true, breakLine: true } },
