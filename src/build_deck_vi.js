@@ -206,7 +206,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
 // 7. Scenarios ---------------------------------------------------------------------------------------
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Hiệu quả chương trình" });
-  head(s, "6. Phân tích độ nhạy", "Kết quả phụ thuộc vào thiết kế chương trình nhiều hơn nhu cầu thị trường");
+  head(s, "6. Phân tích độ nhạy và rủi ro", "Kết quả phụ thuộc vào thiết kế chương trình nhiều hơn nhu cầu thị trường");
   const SC = Object.keys(B.scenarios);
   const SCVI = {
     "Base": "Phương án cơ sở", "Partner pays half the allowance (company view)": "Đối tác chi trả ½ phụ cấp",
