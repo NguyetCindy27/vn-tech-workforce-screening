@@ -107,29 +107,33 @@ pres.addSection({ title: "Phân tích thị trường" });
 {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Phân tích thị trường" });
   head(s, "2. Dữ liệu và phương pháp");
+  T(s, "Các bước xử lý dữ liệu", { x: 0.5, y: 1.2, w: 4.3, h: 0.32, fontSize: 13, bold: true, color: C.text2, objectName: "steps-head" });
   const steps = [
-    [n0(Q.raw_rows), "tin tuyển dụng giai đoạn 2022–2026 (bộ dữ liệu Tinix)"],
-    [n0(Q.exact_duplicates_removed), "tin trùng lặp hoàn toàn, đã loại bỏ"],
-    [n0(Q.reposts_flagged), "tin đăng lại (cùng công ty, chức danh, năm), đã đánh dấu"],
-    [n0(D.n_tech_main), "tin ngành công nghệ 2025–2026 dùng để chấm điểm, chia thành 18 nhóm nghề"],
+    [`${n0(Q.raw_rows)} tin`, "tuyển dụng giai đoạn 2022–2026, gom từ 5 trang (bộ dữ liệu Tinix)"],
+    [`Loại ${n0(Q.exact_duplicates_removed)} tin`, "trùng lặp hoàn toàn"],
+    [`Đánh dấu ${n0(Q.reposts_flagged)} tin`, "đăng lại (cùng công ty, chức danh, năm)"],
+    ["Xác định trang nguồn", "của từng tin qua cách ghi nhãn ngành, do bộ dữ liệu không có cột này. Kết quả: 5 nguồn, ký hiệu A đến E"],
+    [`Giữ ${n0(D.n_tech_main)} tin`, "ngành công nghệ 2025–2026, chia thành 18 nhóm nghề. Kiểm tra thủ công 100 tin: 96% đúng tin công nghệ, 93% đúng nhóm nghề"],
   ];
-  steps.forEach(([big, lab], i) => {
-    T(s, big, { x: 0.5, y: 1.3 + i * 0.78, w: 1.55, h: 0.5, fontSize: 22, bold: true, fontFace: "Arial", color: i === 3 ? C.accent2 : C.accent1, objectName: `step${i}-num` });
-    T(s, lab, { x: 2.1, y: 1.3 + i * 0.78, w: 2.4, h: 0.62, fontSize: 11.5, valign: "middle", objectName: `step${i}-lab` });
+  steps.forEach(([b1, rest], i) => {
+    T(s, String(i + 1), { x: 0.5, y: 1.62 + i * 0.64, w: 0.3, h: 0.3, fontSize: 13, bold: true, valign: "top", color: i === 4 ? C.accent2 : C.accent1, objectName: `step${i}-n` });
+    T(s, [{ text: b1 + " ", options: { bold: true, color: i === 4 ? HEX.orange : HEX.blue } }, { text: rest }], { x: 0.85, y: 1.62 + i * 0.64, w: 3.95, h: 0.6, fontSize: 11, valign: "top", objectName: `step${i}-t` });
   });
+  T(s, "Ví dụ: vì sao phải tách nguồn", { x: 5.05, y: 1.2, w: 4.45, h: 0.32, fontSize: 13, bold: true, color: C.text2, objectName: "hd-head" });
+  T(s, "Nguồn D có tin từ 2022. Nguồn E chỉ xuất hiện từ năm 2026, cách ghi nhãn giống nguồn D nhưng gần như không có tin Helpdesk (9 trên 2.142 tin công nghệ).", { x: 5.05, y: 1.55, w: 4.45, h: 0.62, fontSize: 10.5, valign: "top", objectName: "hd-text" });
   const h = D.helpdesk_single_label;
   s.addChart(pres.charts.LINE, [
-    { name: "Gộp cả nguồn mới năm 2026", labels: h.d_plus_e.map((r) => String(r.year)), values: h.d_plus_e.map((r) => r.share) },
-    { name: "Chỉ một nguồn cố định", labels: h.source_d_only.map((r) => String(r.year)), values: h.source_d_only.map((r) => r.share) },
+    { name: "Gộp nguồn D và nguồn E", labels: h.d_plus_e.map((r) => String(r.year)), values: h.d_plus_e.map((r) => r.share) },
+    { name: "Chỉ nguồn D", labels: h.source_d_only.map((r) => String(r.year)), values: h.source_d_only.map((r) => r.share) },
   ], chartBase({
-    x: 4.8, y: 1.3, w: 4.7, h: 3.0, chartColors: [HEX.orange, HEX.blue], lineSize: 2, lineDataSymbolSize: 6,
-    showTitle: true, title: "Tỷ trọng tin Helpdesk trong tin ngành công nghệ", titleFontSize: 11, titleColor: "262626",
+    x: 5.0, y: 2.2, w: 4.5, h: 2.25, chartColors: [HEX.orange, HEX.blue], lineSize: 2, lineDataSymbolSize: 6,
+    showTitle: true, title: "Tỷ trọng tin Helpdesk trong tin ngành công nghệ", titleFontSize: 10, titleColor: "262626",
     showLegend: true, legendPos: "b", legendFontSize: 9, valAxisLabelFormatCode: "0%", valAxisMaxVal: 0.4, valAxisMinVal: 0,
     showValue: false, objectName: "helpdesk-chart",
   }));
-  T(s, "Năm 2026 có thêm một nguồn mới gần như không đăng tin Helpdesk. Gộp chung, tỷ trọng giảm từ 22% xuống 1%; trong nguồn cũ chỉ giảm xuống 9% (khoảng 180 tin).", { x: 4.8, y: 4.32, w: 4.7, h: 0.55, fontSize: 10.5, italic: true, color: C.accent2, objectName: "helpdesk-note" });
-  source(s, "Nguồn: Tinix Vietnamese Job Descriptions. Kiểm tra thủ công 100 tin ngẫu nhiên: 96% đúng tin công nghệ, 93% đúng nhóm nghề.");
-  s.addNotes("Các bước làm sạch: loại tin trùng hai bước, xác định nguồn từ cách đặt nhãn ngành, kiểm tra thủ công. Trường hợp Helpdesk cho thấy cần tách nguồn trước khi so sánh số liệu giữa các năm.");
+  T(s, "Gộp hai nguồn: 22% xuống 1%. Chỉ nguồn D: 22% xuống 9% (năm 2026 chỉ có khoảng 180 tin).", { x: 5.05, y: 4.45, w: 4.45, h: 0.45, fontSize: 9.5, italic: true, color: C.accent2, objectName: "helpdesk-note" });
+  source(s, "Nguồn: Tinix Vietnamese Job Descriptions (Hugging Face, 2026).");
+  s.addNotes("Bộ dữ liệu không ghi tên trang nguồn nên nguồn được suy ra từ cách ghi nhãn ngành. Nếu gộp nguồn E vào, tỷ trọng Helpdesk năm 2026 giảm mạnh do nguồn E gần như không đăng tin Helpdesk, không phải do thị trường thay đổi đột ngột.");
 }
 
 // 4. Ranking -----------------------------------------------------------------------------------------
