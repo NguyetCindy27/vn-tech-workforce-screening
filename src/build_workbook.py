@@ -337,6 +337,11 @@ def add_case(case, track, label, overrides=None):
 
 for t in TRACKS.values():
     add_case(f"base_{t}", t, "Base")
+SCEN_ID = {}   # short, language-neutral case codes for the scenario rows (KB = kịch bản)
+for t in TRACKS.values():
+    for s in SCENARIOS:
+        if s != "Base":
+            SCEN_ID[(t, s)] = f"KB_{len(SCEN_ID) + 1:02d}"
 for t in TRACKS.values():
     for s, ov in SCENARIOS.items():
         if s == "Base":
@@ -344,7 +349,7 @@ for t in TRACKS.values():
         o2 = {}
         for k, v in ov.items():
             o2[k] = ("same", "ramp_external") if (k == "ramp_pilot" and v is None) else ("high" if v is None else v)
-        add_case(f"scen_{t}_{s}", t, s, o2)
+        add_case(SCEN_ID[(t, s)], t, s, o2)
 TOR = {}
 for t in TRACKS.values():
     TOR[t] = tornado(t)
@@ -412,7 +417,7 @@ what = {
 for i, s in enumerate(SCENARIOS, start=5):
     ws.cell(row=i, column=1, value=s).font = font(bold=s == "Base")
     for t in TRACKS.values():
-        case = f"base_{t}" if s == "Base" else f"scen_{t}_{s}"
+        case = f"base_{t}" if s == "Base" else SCEN_ID[(t, s)]
         for j, name in enumerate(["bcr_company", "bcr_programme"]):
             c = ws.cell(row=i, column=2 + 2 * t + j, value=eng(case, name))
             c.font = font(GREEN)
@@ -499,8 +504,8 @@ widths(ws, [12, 38, 90, 22, 20])
 ws = wb.create_sheet("Cash flow")
 title(ws, "Cash flow of three cohorts run back to back (company view, M VND)",
       "Curriculum design paid at month 0; each cohort's running cost at its midpoint; its benefit 6 months after it ends. Reads every input from Engine.")
-CF_CASES = [("base_0", "Backend + AI, base"), ("scen_0_Partner pays half the allowance (company view)", "Backend + AI, partner pays half the allowance"),
-            ("base_1", "Testing + BA, base"), ("scen_1_Partner pays half the allowance (company view)", "Testing + BA, partner pays half the allowance")]
+CF_CASES = [("base_0", "Backend + AI, base"), (SCEN_ID[(0, "Partner pays half the allowance (company view)")], "Backend + AI, partner pays half the allowance"),
+            ("base_1", "Testing + BA, base"), (SCEN_ID[(1, "Partner pays half the allowance (company view)")], "Testing + BA, partner pays half the allowance")]
 E = lambda case, name: f"Engine!${colof[name]}${cases[case]}"
 NUM = "#,##0;(#,##0);-"
 RIGHT = Alignment(horizontal="right")
