@@ -19,7 +19,8 @@ FONTS = {   # Arial or a metric-compatible font; a rough estimate is used if non
 _cache = {}
 PT = 96 / 72          # pixels per point
 MDW = 7               # max digit width of the workbook's default font, in pixels
-SAFETY = 1.08         # Excel on Windows draws Arial slightly wider than the metric font
+MAX_SPAN_PX = 900      # widest merged text block, about 8 inches on screen
+SAFETY = 1.15         # Excel on Windows draws Arial wider than the metric font; leave room
 
 
 class _Rough:
@@ -71,19 +72,26 @@ def lines_needed(text, f, avail):
 
 
 def line_height(f):
-    return (f.sz or 10) * 1.28
+    return (f.sz or 10) * 1.32
 
 
 def is_header(c):
     return c.fill is not None and c.fill.fgColor is not None and str(c.fill.fgColor.rgb).endswith("1F3A5F")
 
 
+def _frozen_col(ws):
+    fp = ws.freeze_panes
+    if not fp:
+        return 1
+    letters = "".join(ch for ch in fp if ch.isalpha())
+    return ws[letters + "1"].column if letters else 1
+
+
 def polish(wb, footer="Page &P of &N"):
     for ws in wb.worksheets:
         maxc = ws.max_column
-        merged = {str(m) for m in ws.merged_cells.ranges}
+        fcol = _frozen_col(ws)                     # first scrolling column; never merge across it
         merged_cells = {c.coordinate for m in ws.merged_cells.ranges for row in ws[str(m)] for c in row} - {str(m).split(":")[0] for m in ws.merged_cells.ranges}
-        total_px = sum(col_px(ws, c) for c in range(1, maxc + 1))
         span_px = {}
         for m in ws.merged_cells.ranges:
             span_px[f"{L(m.min_col)}{m.min_row}"] = sum(col_px(ws, k) for k in range(m.min_col, m.max_col + 1))
@@ -95,30 +103,32 @@ def polish(wb, footer="Page &P of &N"):
                     continue
                 r, col = c.row, c.column
                 need = text_px(v, c.font)
-                if r <= 2:                                   # title and note: overflow, or wrap across the sheet
-                    if need > total_px and maxc > 1:
-                        rng = f"A{r}:{L(maxc)}{r}"
-                        if rng in merged or all(ws.cell(row=r, column=k).value is None for k in range(2, maxc + 1)):
-                            if rng not in merged:
-                                ws.merge_cells(rng)
-                            c.alignment = Alignment(wrap_text=True, vertical="top")
-                            heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, total_px) * line_height(c.font) + 3)
-                    continue
                 own = span_px.get(c.coordinate, col_px(ws, col))
                 if is_header(c):
                     c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=True)
-                    heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, own) * line_height(c.font) + 6, 30)
+                    heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, own) * line_height(c.font) + 8, 30)
                     continue
-                avail = own
-                if not c.alignment.wrap_text:                # text may run into empty cells on the right
-                    k = col + 1
-                    while k <= maxc and ws.cell(row=r, column=k).value in (None, ""):
-                        avail += col_px(ws, k)
-                        k += 1
-                if need <= avail:
+                if need <= own:
                     continue
+                # long text: if the rest of the row is empty, merge across it and wrap; otherwise wrap in its own cell
+                if c.coordinate not in span_px:
+                    limit = fcol - 1 if col < fcol <= maxc else maxc
+                    last, span = col, own
+                    target = min(need, MAX_SPAN_PX)          # a readable line length, not the whole sheet
+                    while span < target and last + 1 <= limit and ws.cell(row=r, column=last + 1).value in (None, "") and \
+                            f"{L(last + 1)}{r}" not in merged_cells:
+                        last += 1
+                        span += col_px(ws, last)
+                    rest_empty = all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1))
+                    if rest_empty and last > col:
+                        ws.merge_cells(start_row=r, start_column=col, end_row=r, end_column=last)
+                        own = sum(col_px(ws, k) for k in range(col, last + 1))
+                        span_px[c.coordinate] = own
+                        merged_cells |= {f"{L(k)}{r}" for k in range(col + 1, last + 1)}
                 c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="top", wrap_text=True, indent=c.alignment.indent)
-                heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, own) * line_height(c.font) + 3)
+                n = lines_needed(v, c.font, own)
+                if n > 1:
+                    heights[r] = max(heights.get(r, 0), n * line_height(c.font) + 4)
         for r, h in heights.items():
             if h > 15.5:
                 ws.row_dimensions[r].height = round(h, 1)
@@ -126,6 +136,7 @@ def polish(wb, footer="Page &P of &N"):
                     for x in ws[r]:
                         if x.coordinate not in merged_cells and x.value is not None and not (x.alignment.wrap_text and x.alignment.vertical == "top"):
                             x.alignment = Alignment(horizontal=x.alignment.horizontal, vertical="top", wrap_text=x.alignment.wrap_text, indent=x.alignment.indent)
+        total_px = sum(col_px(ws, k) for k in range(1, maxc + 1))
         # printing: A4 landscape, at most a few pages wide, header rows repeated
         ws.page_setup.orientation = "landscape"
         ws.page_setup.paperSize = ws.PAPERSIZE_A4
