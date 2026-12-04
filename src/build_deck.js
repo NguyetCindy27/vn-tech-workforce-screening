@@ -392,7 +392,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Kết luận và kiến nghị" });
   head(s, "12. Kiến nghị");
   const BL = (t, last) => ({ text: t, options: { bullet: true, breakLine: !last } });
-  card(s, 0.5, 1.25, 2.9, 2.7, "data", "1. Thu thập dữ liệu nội bộ",
+  card(s, 0.5, 1.25, 2.9, 2.7, "data", "1. Tổng hợp dữ liệu nội bộ",
     [BL("Số vị trí cần tuyển theo nhóm nghề trong 12 tháng"), BL("Thời gian tuyển một vị trí"), BL("Chi phí tuyển dụng thực tế trên một nhân sự"), BL("Thời gian hội nhập và tỷ lệ nghỉ việc năm đầu của nhân sự mới", true)], { size: 10.5 });
   card(s, 3.55, 1.25, 2.9, 2.7, "cond", "2. Thí điểm một khóa Kiểm thử + BA khi đủ điều kiện",
     [BL("Đủ vị trí tuyển dụng đã được duyệt cho số học viên dự kiến"), BL("Có đối tác cùng chi trả phụ cấp, hình thức pháp lý đã được rà soát"), BL("Có bài kiểm tra kỹ năng đầu và cuối khóa"), BL("Có nhóm đối chứng: nhân sự tuyển ngoài cùng kỳ", true)], { size: 10.5 });
@@ -400,7 +400,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
     [BL(`Tỷ lệ học viên được tuyển ≥ ${pct(tb.hires_needed / 100)}`), BL(`Thời gian hội nhập ngắn hơn tuyển ngoài ≥ ${vn(TS.inputs.ramp_external - TS.inputs.ramp_pilot, 1)} tháng`), BL(`Tỷ lệ nghỉ việc năm đầu ≤ ${pct(TS.inputs.attrition_pilot)}`), BL(`Chi phí của chủ đầu tư ≤ ${vn(tb.hurdle_per_hire)} triệu/nhân sự được tuyển`, true)], { size: 10.5, headColor: C.accent2 });
   T(s, "Hạn chế của phân tích", { x: 0.5, y: 4.05, w: 9.0, h: 0.28, fontSize: 11.5, bold: true, color: C.text2, objectName: "lim-head" });
   T(s, "Tin tuyển dụng phản ánh nhu cầu chung của thị trường, không thay thế số liệu tuyển dụng nội bộ của chủ đầu tư. Số liệu nguồn cung lấy từ báo cáo của nền tảng tuyển dụng, không phải thống kê chính thức. Dữ liệu chỉ phản ánh giai đoạn 2025–2026 từ nhiều nguồn. Các giả định về thời gian hội nhập, tỷ lệ nghỉ việc và tỷ lệ được tuyển sẽ được cập nhật bằng số liệu thực tế từ khóa thí điểm. Mô hình xác định mức lợi ích tối thiểu cần đạt, không dự báo kết quả của chương trình. Lợi ích kinh tế – xã hội (học viên không được tuyển vẫn có kỹ năng để làm việc nơi khác) chưa được định lượng.", { x: 0.5, y: 4.33, w: 9.0, h: 0.62, fontSize: 10, valign: "top", objectName: "lim-body" });
-  s.addNotes("Dữ liệu nội bộ được thu thập trước để xác định quy mô khóa và thay các giả định bằng số liệu thực tế. Sau đó thí điểm một khóa quy mô nhỏ có đo lường. Chỉ mở rộng khi khóa thí điểm đạt các chỉ tiêu, sau đó mới xem xét chương trình Backend + AI.");
+  s.addNotes("Dữ liệu nội bộ được tổng hợp trước để xác định quy mô khóa và thay các giả định bằng số liệu thực tế. Sau đó thí điểm một khóa quy mô nhỏ có đo lường. Chỉ mở rộng khi khóa thí điểm đạt các chỉ tiêu, sau đó mới xem xét chương trình Backend + AI.");
 }
 
 (async () => {
