@@ -16,7 +16,7 @@ OUT = ROOT / "model" / "VN_Tech_Workforce_Screening.xlsx"
 SHEETS = {
     "Read me": "Hướng dẫn", "Data quality": "Chất lượng dữ liệu", "Family metrics": "Chỉ số nhóm nghề", "Scoring": "Chấm điểm",
     "Robustness": "Độ ổn định", "Trend": "Xu hướng", "Inputs": "Thông số đầu vào", "Engine": "Bảng tính toán", "Hurdle": "Hòa vốn",
-    "Cash flow": "Dòng tiền", "Scenarios": "Kịch bản", "Sensitivity": "Độ nhạy", "Value check": "Kiểm tra lợi ích", "KPIs": "Chỉ tiêu thí điểm",
+    "Cash flow": "Dòng tiền", "Scenarios": "Kịch bản", "Sensitivity": "Độ nhạy", "Value check": "Minh họa lợi ích", "KPIs": "Chỉ tiêu thí điểm",
 }
 
 FAMILY = {
@@ -69,7 +69,7 @@ T = {
         "Phân tích tin tuyển dụng tại Việt Nam giai đoạn 2025–2026 (bộ dữ liệu Tinix Vietnamese Job Descriptions, giấy phép CC BY-NC 4.0). Các sheet: Chất lượng dữ liệu, Chỉ số nhóm nghề, Chấm điểm, Độ ổn định, Xu hướng.",
     "Part 2": "Phần 2",
     "Hurdle model per 100 participants for two tracks. Sheets: Inputs, Engine, Hurdle, Cash flow, Scenarios, Sensitivity, Value check, KPIs.":
-        "Mô hình chi phí – lợi ích cho 100 học viên của hai phương án đào tạo. Các sheet: Thông số đầu vào, Bảng tính toán, Hòa vốn, Dòng tiền, Kịch bản, Độ nhạy, Kiểm tra lợi ích, Chỉ tiêu thí điểm.",
+        "Mô hình chi phí – lợi ích cho 100 học viên của hai phương án đào tạo. Các sheet: Thông số đầu vào, Bảng tính toán, Hòa vốn, Dòng tiền, Kịch bản, Độ nhạy, Minh họa lợi ích, Chỉ tiêu thí điểm.",
     "Not a forecast": "Không phải dự báo",
     "Part 2 asks how much value each hire must create (the hurdle) and compares it with a value estimate built from inputs that still need validation. It does not predict that the pilot will succeed.":
         "Phần 2 xác định lợi ích tối thiểu mỗi nhân sự được tuyển phải mang lại để chương trình hòa vốn, rồi so sánh với lợi ích ước tính từ các thông số đầu vào. Mô hình không dự báo kết quả của chương trình thí điểm.",
@@ -280,7 +280,7 @@ T = {
 VI_WIDTHS = {
     "Hướng dẫn": {"A": 30}, "Thông số đầu vào": {"A": 30, "B": 26}, "Hòa vốn": {"A": 48, "D": 20},
     "Chấm điểm": {"A": 36, "B": 14}, "Bảng tính toán": {"C": 36},
-    "Kiểm tra lợi ích": {"A": 46}, "Chỉ tiêu thí điểm": {"A": 18, "B": 42, "C": 94, "E": 25}, "Dòng tiền": {"A": 10, "B": 46},
+    "Minh họa lợi ích": {"A": 46}, "Chỉ tiêu thí điểm": {"A": 18, "B": 42, "C": 94, "E": 25}, "Dòng tiền": {"A": 10, "B": 46},
     "Kịch bản": {"A": 40}, "Độ nhạy": {"A": 30, "H": 30},
 }
 

@@ -299,7 +299,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   step(2, "Lợi ích: phần tiết kiệm so với tuyển ngoài", `Chi phí tuyển dụng ${vn(bb.v_recruit)} và ${vn(tb.v_recruit)}, rút ngắn đào tạo hội nhập ${vn(bb.v_ramp)} và ${vn(tb.v_ramp)}, giảm nghỉ việc sớm ${vn(bb.v_risk)} và ${vn(tb.v_risk)} triệu. Không tính chênh lệch lương.`);
   step(3, "Lợi ích tối thiểu = chi phí / số nhân sự được tuyển", `Tương đương ${vn(bb.hurdle_months_salary, 1)} và ${vn(tb.hurdle_months_salary, 1)} tháng lương nhân sự mới (đã gồm 21,5% bảo hiểm doanh nghiệp đóng)`);
   source(s, "Lương nhân sự mới (từ dữ liệu): 15 và 12,5 triệu. Đào tạo hội nhập: tuyển ngoài 4 và 3 tháng (TopDev 2023: 3–6 tháng), học viên 2 và 1,5 tháng (giả định quan trọng nhất). Lãi suất chiết khấu 10%/năm.");
-  s.addNotes("Ba khoản lợi ích ứng với ba khoản chi phí tiết kiệm được: chi phí tuyển dụng, lương trả trong thời gian nhân sự chưa làm việc độc lập, chi phí tuyển người thay thế khi nghỉ việc sớm. Sheet 'Value check' trong file Excel có ví dụ tính toán.");
+  s.addNotes("Ba khoản lợi ích ứng với ba khoản chi phí tiết kiệm được: chi phí tuyển dụng, lương trả trong thời gian nhân sự chưa làm việc độc lập, chi phí tuyển người thay thế khi nghỉ việc sớm. Sheet “Minh họa lợi ích” trong file Excel có ví dụ tính toán.");
 }
 
 // 6b. Cash flow over three cohorts --------------------------------------------------------------------
