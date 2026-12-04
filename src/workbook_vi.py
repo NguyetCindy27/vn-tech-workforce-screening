@@ -16,7 +16,7 @@ OUT = ROOT / "model" / "VN_Tech_Workforce_Screening_VI.xlsx"
 SHEETS = {
     "Read me": "Hướng dẫn", "Data quality": "Chất lượng dữ liệu", "Family metrics": "Chỉ số nhóm nghề", "Scoring": "Chấm điểm",
     "Robustness": "Độ ổn định", "Trend": "Xu hướng", "Inputs": "Thông số đầu vào", "Engine": "Bảng tính toán", "Hurdle": "Hòa vốn",
-    "Cash flow": "Dòng tiền 3 khóa", "Scenarios": "Kịch bản", "Sensitivity": "Độ nhạy", "Value check": "Kiểm tra lợi ích", "KPIs": "Chỉ tiêu thí điểm",
+    "Cash flow": "Dòng tiền", "Scenarios": "Kịch bản", "Sensitivity": "Độ nhạy", "Value check": "Kiểm tra lợi ích", "KPIs": "Chỉ tiêu thí điểm",
 }
 
 FAMILY = {
@@ -69,7 +69,7 @@ T = {
         "Phân tích tin tuyển dụng tại Việt Nam giai đoạn 2025–2026 (bộ dữ liệu Tinix Vietnamese Job Descriptions, giấy phép CC BY-NC 4.0). Các sheet: Chất lượng dữ liệu, Chỉ số nhóm nghề, Chấm điểm, Độ ổn định, Xu hướng.",
     "Part 2": "Phần 2",
     "Hurdle model per 100 participants for two tracks. Sheets: Inputs, Engine, Hurdle, Cash flow, Scenarios, Sensitivity, Value check, KPIs.":
-        "Mô hình chi phí – lợi ích cho 100 học viên của hai phương án đào tạo. Các sheet: Thông số đầu vào, Bảng tính toán, Hòa vốn, Dòng tiền 3 khóa, Kịch bản, Độ nhạy, Kiểm tra lợi ích, Chỉ tiêu thí điểm.",
+        "Mô hình chi phí – lợi ích cho 100 học viên của hai phương án đào tạo. Các sheet: Thông số đầu vào, Bảng tính toán, Hòa vốn, Dòng tiền, Kịch bản, Độ nhạy, Kiểm tra lợi ích, Chỉ tiêu thí điểm.",
     "Not a forecast": "Không phải dự báo",
     "Part 2 asks how much value each hire must create (the hurdle) and compares it with a value estimate built from inputs that still need validation. It does not predict that the pilot will succeed.":
         "Phần 2 xác định lợi ích tối thiểu mỗi nhân sự được tuyển phải mang lại để chương trình hòa vốn, rồi so sánh với lợi ích ước tính từ các thông số đầu vào. Mô hình không dự báo kết quả của chương trình thí điểm.",
@@ -87,7 +87,7 @@ T = {
         "B/C theo quan điểm chủ đầu tư chỉ tính chi phí chủ đầu tư bỏ ra. B/C toàn chương trình tính chi phí của mọi bên, kể cả phần phụ cấp do đối tác chi trả. Chi phí chuyển sang đối tác không mất đi.",
     "Timing": "Thời điểm ghi nhận",
     "Measured from programme start: costs at the programme midpoint, benefits 6 months after the programme ends, both discounted at the annual rate in Inputs. The Cash flow sheet applies the same timing to three cohorts run back to back.":
-        "Tính từ ngày khóa học bắt đầu: chi phí ghi ở giữa khóa, lợi ích ghi 6 tháng sau khi khóa kết thúc, cả hai được chiết khấu theo lãi suất năm ở sheet Thông số đầu vào. Sheet Dòng tiền 3 khóa áp dụng cùng quy ước cho 3 khóa liên tiếp.",
+        "Tính từ ngày khóa học bắt đầu: chi phí ghi ở giữa khóa, lợi ích ghi 6 tháng sau khi khóa kết thúc, cả hai được chiết khấu theo lãi suất năm ở sheet Thông số đầu vào. Sheet Dòng tiền áp dụng cùng quy ước cho 3 khóa liên tiếp.",
     "Legal note": "Căn cứ pháp lý",
     "The 3-month base length is modelled as a design constraint for an on-the-job training arrangement (Labour Code 2019, Art. 61: practice periods up to 3 months; trainees who take part in work are paid as agreed). The actual legal classification and pay must be validated before implementation; this workbook is not legal advice.":
         "Thời lượng 3 tháng dựa trên quy định về học nghề, tập nghề để làm việc cho người sử dụng lao động (Điều 61 Bộ luật Lao động 2019: thời hạn tập nghề không quá 3 tháng; người học nghề, tập nghề trực tiếp hoặc tham gia lao động được trả lương theo thỏa thuận). Hình thức hợp đồng và mức chi trả cụ thể do bộ phận pháp chế của chủ đầu tư rà soát trước khi triển khai.",
@@ -191,7 +191,7 @@ T = {
         "Lãi suất chiết khấu năm. Tính từ ngày khóa học bắt đầu: chi phí ghi ở giữa khóa, lợi ích ghi 6 tháng sau khi khóa kết thúc",
     # Engine
     "Calculation engine: one row per case": "Bảng tính toán: mỗi dòng là một trường hợp",
-    "Every case recomputes the full model. Hurdle, Cash flow, Scenarios and Sensitivity read from here.": "Mỗi trường hợp tính lại toàn bộ mô hình. Các sheet Hòa vốn, Kịch bản, Độ nhạy và Dòng tiền 3 khóa lấy số liệu từ đây.",
+    "Every case recomputes the full model. Hurdle, Cash flow, Scenarios and Sensitivity read from here.": "Mỗi trường hợp tính lại toàn bộ mô hình. Các sheet Hòa vốn, Kịch bản, Độ nhạy và Dòng tiền lấy số liệu từ đây.",
     # Hurdle
     "Hurdle per 100 participants (base inputs)": "Lợi ích tối thiểu để hòa vốn, 100 học viên (thông số cơ sở)",
     "Hurdle = the value each absorbed hire must create for the company to break even. BCR = value per hire / hurdle.":
@@ -278,8 +278,9 @@ T = {
 }
 
 VI_WIDTHS = {
-    "Hướng dẫn": {"A": 30}, "Thông số đầu vào": {"A": 30, "B": 26}, "Hòa vốn": {"A": 48},
-    "Kiểm tra lợi ích": {"A": 46}, "Chỉ tiêu thí điểm": {"A": 16, "B": 42}, "Dòng tiền 3 khóa": {"A": 10, "B": 46},
+    "Hướng dẫn": {"A": 30}, "Thông số đầu vào": {"A": 30, "B": 26}, "Hòa vốn": {"A": 48, "D": 20},
+    "Chấm điểm": {"A": 36, "B": 14}, "Bảng tính toán": {"C": 36},
+    "Kiểm tra lợi ích": {"A": 46}, "Chỉ tiêu thí điểm": {"A": 18, "B": 42, "C": 94, "E": 25}, "Dòng tiền": {"A": 10, "B": 46},
     "Kịch bản": {"A": 40}, "Độ nhạy": {"A": 30, "H": 30},
 }
 

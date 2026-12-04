@@ -91,7 +91,10 @@ def line_height(f):
 
 
 def is_header(c):
-    return c.fill is not None and c.fill.fgColor is not None and str(c.fill.fgColor.rgb).endswith("1F3A5F")
+    if c.fill is None or c.fill.fgColor is None:
+        return False
+    rgb = str(c.fill.fgColor.rgb)
+    return rgb.endswith("DDE5F0") or rgb.endswith("1F3A5F")
 
 
 def _frozen_col(ws):
@@ -123,9 +126,16 @@ def polish(wb, footer="Page &P of &N"):
                     c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=True)
                     heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, own) * line_height(c.font) + 8, 30)
                     continue
-                if r <= 2 and c.coordinate not in span_px and need <= MAX_SPAN_PX and \
-                        all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1)):
-                    # sheet title or one-line note: let it run across the empty row instead of wrapping
+                rest_empty = all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1))
+                if r == 1 and c.coordinate not in span_px and rest_empty and (maxc > col or need <= own):
+                    # sheet title: keep on one line across empty cells
+                    c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=False)
+                    if (c.font.sz or 10) > 11:
+                        heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
+                    continue
+                if r == 2 and c.coordinate not in span_px and rest_empty and need <= MAX_SPAN_PX and \
+                        not (col < fcol <= maxc) and (maxc > col or need <= own):
+                    # one-line subtitle/note: let it run across empty cells unless blocked by freeze pane or last column
                     c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=False)
                     if (c.font.sz or 10) > 11:
                         heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
@@ -143,11 +153,6 @@ def polish(wb, footer="Page &P of &N"):
                             f"{L(last + 1)}{r}" not in merged_cells:
                         last += 1
                         span += col_px(ws, last)
-                    rest_empty = all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1))
-                    if rest_empty and last == col and need <= MAX_SPAN_PX:
-                        if (c.font.sz or 10) > 11:
-                            heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
-                        continue
                     if rest_empty and last > col:
                         ws.merge_cells(start_row=r, start_column=col, end_row=r, end_column=last)
                         own = sum(col_px(ws, k) for k in range(col, last + 1))
