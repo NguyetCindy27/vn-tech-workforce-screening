@@ -45,9 +45,21 @@ def _font(size, bold, italic):
     return _cache[key]
 
 
+def _wide(ch):
+    return ord(ch) >= 0x2E80          # CJK, kana, full-width forms: about one em wide
+
+
+def _length(fnt, text, size):
+    """Width in pixels; the metric font has no CJK glyphs, so count those as full-width."""
+    narrow = "".join(ch for ch in text if not _wide(ch))
+    wide = len(text) - len(narrow)
+    return fnt.getlength(narrow) + wide * size * PT
+
+
 def text_px(text, f):
-    fnt = _font(f.sz or 10, bool(f.b), bool(f.i))
-    return max(fnt.getlength(line) for line in str(text).split("\n")) * SAFETY
+    size = f.sz or 10
+    fnt = _font(size, bool(f.b), bool(f.i))
+    return max(_length(fnt, line, size) for line in str(text).split("\n")) * SAFETY
 
 
 def col_px(ws, col):
@@ -60,9 +72,12 @@ def lines_needed(text, f, avail):
     n = 0
     for para in str(text).split("\n"):
         line, count = "", 1
-        for word in para.split(" "):
-            trial = (line + " " + word).strip()
-            if fnt.getlength(trial) * SAFETY <= avail or not line:
+        words = []
+        for w in para.split(" "):
+            words += list(w) if sum(_wide(ch) for ch in w) > 3 else [w]
+        for word in words:
+            trial = (line + ("" if _wide(word[:1] or "a") else " ") + word).strip()
+            if _length(fnt, trial, f.sz or 10) * SAFETY <= avail or not line:
                 line = trial
             else:
                 count += 1
@@ -108,7 +123,16 @@ def polish(wb, footer="Page &P of &N"):
                     c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=True)
                     heights[r] = max(heights.get(r, 0), lines_needed(v, c.font, own) * line_height(c.font) + 8, 30)
                     continue
+                if r <= 2 and c.coordinate not in span_px and need <= MAX_SPAN_PX and \
+                        all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1)):
+                    # sheet title or one-line note: let it run across the empty row instead of wrapping
+                    c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="center", wrap_text=False)
+                    if (c.font.sz or 10) > 11:
+                        heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
+                    continue
                 if need <= own:
+                    if (c.font.sz or 10) > 11:
+                        heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
                     continue
                 # long text: if the rest of the row is empty, merge across it and wrap; otherwise wrap in its own cell
                 if c.coordinate not in span_px:
@@ -120,6 +144,10 @@ def polish(wb, footer="Page &P of &N"):
                         last += 1
                         span += col_px(ws, last)
                     rest_empty = all(ws.cell(row=r, column=k).value in (None, "") for k in range(col + 1, maxc + 1))
+                    if rest_empty and last == col and need <= MAX_SPAN_PX:
+                        if (c.font.sz or 10) > 11:
+                            heights[r] = max(heights.get(r, 0), line_height(c.font) + 6)
+                        continue
                     if rest_empty and last > col:
                         ws.merge_cells(start_row=r, start_column=col, end_row=r, end_column=last)
                         own = sum(col_px(ws, k) for k in range(col, last + 1))
@@ -127,8 +155,8 @@ def polish(wb, footer="Page &P of &N"):
                         merged_cells |= {f"{L(k)}{r}" for k in range(col + 1, last + 1)}
                 c.alignment = Alignment(horizontal=c.alignment.horizontal, vertical="top", wrap_text=True, indent=c.alignment.indent)
                 n = lines_needed(v, c.font, own)
-                if n > 1:
-                    heights[r] = max(heights.get(r, 0), n * line_height(c.font) + 4)
+                if n > 1 or (c.font.sz or 10) > 11:
+                    heights[r] = max(heights.get(r, 0), n * line_height(c.font) + (6 if (c.font.sz or 10) > 11 else 4))
         for r, h in heights.items():
             if h > 15.5:
                 ws.row_dimensions[r].height = round(h, 1)
