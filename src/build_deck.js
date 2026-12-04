@@ -333,7 +333,7 @@ pres.addSection({ title: "Hiệu quả chương trình" });
   card(s, 5.35, 3.2, 4.15, 1.62, "cf-note", "Lãi suất chiết khấu",
     `Với lãi suất từ 6% đến 20%/năm, B/C của phương án cơ sở chỉ thay đổi từ ${vn(lo(B), 2)} xuống ${vn(hi(B), 2)} (Backend + AI) và từ ${vn(lo(TS), 2)} xuống ${vn(hi(TS), 2)} (Kiểm thử + BA), vẫn dưới 1. Dòng tiền ngắn, dưới 18 tháng, nên kết luận ít phụ thuộc vào lãi suất.`, { size: 9.5, top: 0.45, headSize: 11 });
   source(s, "Ba khóa liên tiếp, mỗi khóa 3 tháng. Chi phí thiết kế chương trình chi ở tháng 0; chi phí mỗi khóa ghi ở giữa khóa; lợi ích ghi 6 tháng sau khi khóa kết thúc. IRR thấp hơn lãi suất chiết khấu 10% là không đạt.");
-  s.addNotes("Bảng dòng tiền ba khóa cho thấy cùng kết luận với tỷ số B/C: phương án cơ sở không hoàn vốn, NPV âm và IRR âm. Khi đối tác chi trả một nửa phụ cấp, NPV dương và chương trình hoàn vốn ở tháng 15, sau khi khóa thứ ba tạo ra lợi ích.");
+  s.addNotes("Bảng dòng tiền từ 3 khóa đào tạo cho thấy cùng kết luận với tỷ số B/C: phương án cơ sở không hoàn vốn, NPV âm và IRR âm. Khi đối tác chi trả một nửa phụ cấp, NPV dương và chương trình hoàn vốn ở tháng 15, sau khi khóa thứ ba tạo ra lợi ích.");
 }
 
 // 7. Scenarios ---------------------------------------------------------------------------------------
@@ -379,7 +379,7 @@ pres.addSection({ title: "Kết luận và kiến nghị" });
   card(s, 0.5, 1.3, 2.9, 3.0, "c1", "Nhóm kỹ năng được chọn",
     `Backend & Full-stack nằm trong top 3 ở ${pct(be.p_top3)} số lần tái chọn mẫu bootstrap. Kiểm thử nằm trong top 5 ở ${pct(te.p_top5)} số lần, ${pct(te.entry)} số tin nhận người dưới 1 năm kinh nghiệm.`);
   card(s, 3.55, 1.3, 2.9, 3.0, "c2", "Hiệu quả phương án",
-    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn; NPV của 3 khóa là ${neg(B.cashflow.base.npv / 1000, 2)} và ${neg(TS.cashflow.base.npv / 1000, 2)} tỷ đồng. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên.`, { headColor: C.accent2 });
+    `Lợi ích ước tính trên mỗi nhân sự chỉ đạt ${pct(bb.bcr)} (Backend + AI) và ${pct(tb.bcr)} (Kiểm thử + BA) mức cần để hòa vốn; NPV tính cho cả 3 khóa đào tạo là ${neg(B.cashflow.base.npv / 1000, 2)} và ${neg(TS.cashflow.base.npv / 1000, 2)} tỷ đồng. Nguyên nhân chính là chi phí, chủ yếu là phụ cấp học viên.`, { headColor: C.accent2 });
   card(s, 6.6, 1.3, 2.9, 3.0, "c3", "Mức độ rủi ro",
     `B/C của hai chương trình gần bằng nhau. Kiểm thử + BA có rủi ro thấp hơn do chi phí thấp hơn và ít chịu ảnh hưởng khi cơ hội cho người mới giảm (B/C còn ${vn(sTest.company, 2)} so với ${vn(sBe.company, 2)} của Backend + AI).`);
   big(0.5, "Hạng 1 và 5", C.accent1); big(3.55, `B/C ${vn(bb.bcr, 2)} và ${vn(tb.bcr, 2)}`, C.accent2); big(6.6, "Kiểm thử + BA", C.accent1);

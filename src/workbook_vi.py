@@ -263,7 +263,7 @@ T = {
     "Programme length": "Thời lượng khóa học", "Base months (3-month cap for on-the-job practice to be validated legally)": "Số tháng ở phương án cơ sở (thời hạn tập nghề không quá 3 tháng theo Điều 61 Bộ luật Lao động 2019)",
     "Curriculum reuse": "Dùng lại chương trình đào tạo", "Cohorts over which design cost is spread": "Số khóa được phân bổ chi phí thiết kế", "Yearly": "Hằng năm",
     # Cash flow
-    "Cash flow of three cohorts run back to back (company view, M VND)": "Dòng tiền của 3 khóa liên tiếp (quan điểm chủ đầu tư, triệu đồng)",
+    "Cash flow of three cohorts run back to back (company view, M VND)": "Dòng tiền từ 3 khóa đào tạo liên tiếp (quan điểm chủ đầu tư, triệu đồng)",
     "Curriculum design paid at month 0; each cohort's running cost at its midpoint; its benefit 6 months after it ends. Reads every input from Engine.":
         "Chi phí thiết kế chương trình chi ở tháng 0; chi phí mỗi khóa ghi ở giữa khóa; lợi ích ghi 6 tháng sau khi khóa kết thúc. Mọi thông số lấy từ sheet Bảng tính toán.",
     "Indicator": "Chỉ tiêu", "Backend + AI, base": "Backend + AI, cơ sở", "Backend + AI, partner pays half the allowance": "Backend + AI, đối tác chi trả ½ phụ cấp",
