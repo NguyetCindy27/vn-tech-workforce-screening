@@ -4,7 +4,7 @@
 
 **Answer in one line.** The job-posting data is clear enough to choose segments: **backend & full-stack development (with an AI-application module)** and **software testing (with a pathway to business analysis)**. On the current design, though, neither track clears its hurdle (benefit-cost ratio 0.77 and 0.72; NPV of three cohorts −1.38 and −1.48 bn VND at 10%), and cost rather than market demand is the bottleneck. The recommendation is to collect the group's internal hiring data first, then run a small, measured validation cohort for testing, not a full-scale investment.
 
-Deliverables: [Vietnamese deck, 13 slides (PDF)](deck/VN_Tech_Workforce_Screening_Deck_VI.pdf) · Excel workbook with live formulas, in [English](model/VN_Tech_Workforce_Screening.xlsx) and [Vietnamese](model/VN_Tech_Workforce_Screening_VI.xlsx) · SQL and Python pipeline in this repo.
+Deliverables: [Deck, 13 slides in Vietnamese (PDF)](deck/VN_Tech_Workforce_Screening_Deck.pdf) · Excel workbook with live formulas, in [Vietnamese](model/VN_Tech_Workforce_Screening.xlsx) and [English](model/VN_Tech_Workforce_Screening_EN.xlsx) · SQL and Python pipeline in this repo.
 
 > The group is hypothetical. Company-specific parameters are assumptions, tagged in the workbook's Inputs sheet so that they can be replaced with internal data. The appraisal is at pre-feasibility level. Nothing here is legal advice.
 
@@ -227,14 +227,14 @@ pip install duckdb pandas numpy openpyxl pillow
 python src/build_data.py path/to/data.parquet   # SQL pipeline -> data/processed/
 python src/analyze.py                           # Part 1 scores, robustness, bootstrap -> results/
 python src/hurdle.py                            # Part 2 model in Python (prints base, scenarios, tornado)
-python src/build_workbook.py                    # Excel workbook with live formulas -> model/
-python src/workbook_vi.py                        # Vietnamese copy of the workbook, same formulas
-python src/export_deck_data.py && node src/build_deck_vi.js   # deck (needs pptxgenjs)
+python src/build_workbook.py                    # English workbook with live formulas -> model/..._EN.xlsx
+python src/workbook_vi.py                        # Vietnamese workbook (main file), same formulas -> model/
+python src/export_deck_data.py && node src/build_deck.js   # deck (needs pptxgenjs)
 ```
 
 ```
 sql/    01_clean.sql  02_tech_roles.sql  03_role_families.sql  04_skills.sql
-src/    build_data.py  analyze.py  config.py (rubric, fit gate, weights)  hurdle.py  build_workbook.py  workbook_vi.py  xl_layout.py  export_deck_data.py  build_deck_vi.js
+src/    build_data.py  analyze.py  config.py (rubric, fit gate, weights)  hurdle.py  build_workbook.py  workbook_vi.py  xl_layout.py  export_deck_data.py  build_deck.js
 data/processed/  tech postings and skill flags (derived from the CC BY-NC dataset)
 results/         family scores, robustness, bootstrap, trend, audit sample, deck data
 model/           Excel workbooks (English, Vietnamese)        deck/  Vietnamese deck (PPTX, PDF)

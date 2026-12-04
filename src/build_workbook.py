@@ -1,6 +1,6 @@
 """Build the Excel workbook: Part 1 data and scoring, Part 2 hurdle model with live formulas.
 
-Usage: python src/build_workbook.py  ->  model/VN_Tech_Workforce_Screening.xlsx
+Usage: python src/build_workbook.py  ->  model/VN_Tech_Workforce_Screening_EN.xlsx
 Inputs in blue, cross-sheet links in green, formulas in black, key assumptions shaded yellow.
 """
 from pathlib import Path
@@ -15,7 +15,7 @@ from xl_layout import polish
 from hurdle import INPUTS, SCENARIOS, TRACKS, base, model, tornado
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "model" / "VN_Tech_Workforce_Screening.xlsx"
+OUT = ROOT / "model" / "VN_Tech_Workforce_Screening_EN.xlsx"
 
 F = "Arial"
 BLUE, GREEN, BLACK, GREY = "0000FF", "008000", "000000", "666666"

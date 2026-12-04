@@ -6,7 +6,7 @@ const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js
 
 const ROOT = path.resolve(__dirname, "..");
 const D = JSON.parse(fs.readFileSync(path.join(ROOT, "results", "deck_data.json"), "utf8"));
-const OUT = path.join(ROOT, "deck", "VN_Tech_Workforce_Screening_Deck_VI.pptx");
+const OUT = path.join(ROOT, "deck", "VN_Tech_Workforce_Screening_Deck.pptx");
 
 const THEME = {
   name: "Workforce Screening",

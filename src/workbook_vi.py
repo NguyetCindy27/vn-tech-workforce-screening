@@ -1,6 +1,6 @@
 """Vietnamese version of the workbook: translate every visible label, rename sheets, keep formulas live.
 
-Usage: python src/workbook_vi.py  (run after build_workbook.py; reads model/VN_Tech_Workforce_Screening.xlsx, writes ..._VI.xlsx)
+Usage: python src/workbook_vi.py  (run after build_workbook.py; reads model/VN_Tech_Workforce_Screening_EN.xlsx, writes model/VN_Tech_Workforce_Screening.xlsx)
 """
 import re
 from pathlib import Path
@@ -10,8 +10,8 @@ from openpyxl import load_workbook
 from xl_layout import polish
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "model" / "VN_Tech_Workforce_Screening.xlsx"
-OUT = ROOT / "model" / "VN_Tech_Workforce_Screening_VI.xlsx"
+SRC = ROOT / "model" / "VN_Tech_Workforce_Screening_EN.xlsx"
+OUT = ROOT / "model" / "VN_Tech_Workforce_Screening.xlsx"
 
 SHEETS = {
     "Read me": "Hướng dẫn", "Data quality": "Chất lượng dữ liệu", "Family metrics": "Chỉ số nhóm nghề", "Scoring": "Chấm điểm",
